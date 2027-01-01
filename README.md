@@ -101,8 +101,9 @@ kelime başa döner, aynı derste bir kez daha ve ertesi gün yine sorulur.
 - **Süre:** 8. dakikada kelimeler kesilip cümlelere geçilir, 10. dakikada ders biter.
   Ekran başından kalkarsan bir soru en fazla 1 dakika sayılır.
 - **Birikme:** Günü gelen kelime 20'yi geçerse o gün 2 yeni kelime gelir, 40'ı geçerse hiç gelmez.
-- **Yazım:** `ä ö ü ß` için ekranda buton var; `ae oe ue ss` de kabul edilir. Tek harflik
-  hatada bir hak daha verilir.
+- **Yazım:** `ä ö ü ß` için ekranda buton var; `ae oe ue ss` de kabul edilir. Ufak
+  yazım hatası (Waser) doğru sayılır ve doğru yazımı gösterilir. Yanlış artikel, yanlış ek
+  (trinkt, trinke yerine) ya da başka bir kelime yazım hatası sayılmaz.
 - **Yarıda kapatırsan** ders kaldığın yerden devam eder. Seri, ders tamamlanınca sayılır.
 - **Cümlede** doğru cevabın listede yoksa "Benim cevabım da doğru" de.
 

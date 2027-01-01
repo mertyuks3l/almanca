@@ -116,8 +116,8 @@ class LessonPage(Gtk.Box):
 
     # --- steps ---
 
-    def start(self, lesson, words):
-        self.lesson, self.words = lesson, words
+    def start(self, lesson, words, known=frozenset()):
+        self.lesson, self.words, self.known = lesson, words, known
         self.nouns = {f for w in words if w.is_noun for f in w.forms}
         self._next()
 
@@ -335,7 +335,10 @@ class LessonPage(Gtk.Box):
         if self.step.kind == ASK:
             result = check.check_word(self.step.item, self.entry.get_text(), self.words)
         elif self.step.typed:
-            result = check.check_sentence(self.step.item, self.entry.get_text())
+            # A grammar gap asks for the exact form
+            strict = self.step.kind == QUESTION and not self.step.item.open_answer
+            result = check.check_sentence(self.step.item, self.entry.get_text(),
+                                          known=self.known, strict=strict)
         else:
             text = " ".join(t.get_label() for t in self.placed)
             result = check.check_sentence(self.step.item, text, typed=False)
@@ -350,7 +353,7 @@ class LessonPage(Gtk.Box):
                 if self.entry:
                     self.entry.grab_focus_without_selecting()
                 return
-        self._judge(result.status == check.RIGHT, result.message)
+        self._judge(result.status == check.RIGHT, result.message, result.typo)
 
     def _give_up(self):
         if self.pending is None:
@@ -360,7 +363,7 @@ class LessonPage(Gtk.Box):
         self.pending = True
         self._main_clicked()
 
-    def _judge(self, right, message):
+    def _judge(self, right, message, typo=False):
         self.pending = right
         if self.entry:
             self.entry.set_editable(False)
@@ -403,12 +406,14 @@ class LessonPage(Gtk.Box):
                 extra.append(label("Bu da olur: " + "  /  ".join(item.answers[1:]), "dim-label"))
             if item.note:
                 extra.append(label(item.note))
-        self._show_feedback("right" if right else "wrong", message, extra)
+        self._show_feedback("right" if right else "wrong", message, extra, typo)
         self.main.grab_focus()
 
-    def _show_feedback(self, kind, message, extra=()):
+    def _show_feedback(self, kind, message, extra=(), typo=False):
         # A new panel each time: a reused one keeps the height of its old text
         title = {"right": "✓ Doğru", "wrong": "✗ Yanlış", "retry": "Bir daha dene"}[kind]
+        if typo:
+            title = "✓ Doğru sayıldı"
         panel = box(label(title, "heading"), spacing=8)
         panel.add_css_class("panel")
         panel.add_css_class(kind)

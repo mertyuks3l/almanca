@@ -10,7 +10,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk  # noqa: E402
 
-from . import APP_ID, paths, reminder  # noqa: E402
+from . import APP_ID, check, paths, reminder  # noqa: E402
 from .content import (load_dialogues, load_grammar, load_phrases,  # noqa: E402
                       load_sentences, load_words)
 from .lesson import Lesson  # noqa: E402
@@ -262,6 +262,9 @@ class Window(Adw.ApplicationWindow):
         self.problems += more
         self.studio.dialogues, more = load_dialogues(paths.data_dir() / "diyaloglar.csv")
         self.problems += more
+        studio = self.studio
+        self.known = check.known_words(self.words, studio.sentences, studio.phrases,
+                                       *studio.dialogues.values())
 
     def refresh_streak(self, today):
         days = self.store.finished_days()
@@ -396,7 +399,7 @@ class Window(Adw.ApplicationWindow):
         self.lesson = build()
         self.back.set_visible(True)
         self.stack.set_visible_child_name("lesson")
-        self.lesson_page.start(self.lesson, self.words)
+        self.lesson_page.start(self.lesson, self.words, self.known)
 
     # --- daily lesson ---
 
@@ -404,7 +407,7 @@ class Window(Adw.ApplicationWindow):
         self.refresh_home()  # the day or the lists may have changed
         self.back.set_visible(True)
         self.stack.set_visible_child_name("lesson")
-        self.lesson_page.start(self.lesson, self.words)
+        self.lesson_page.start(self.lesson, self.words, self.known)
 
     def show_done(self):
         lesson = self.lesson

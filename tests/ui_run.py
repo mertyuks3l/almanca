@@ -215,9 +215,14 @@ def drive(window):
                 assert p.pending is False and "artikel yanlış" in feedback(p)[1]
                 shot(window, "4-wrong")
             else:
-                p.entry.set_text(item.german)
+                slip = item.forms[0] == "Milch"
+                p.entry.set_text("die Milhc" if slip else item.german)
                 p.entry.emit("activate")
                 assert p.pending is True, item
+                if slip:
+                    assert feedback(p)[:2] == ["✓ Doğru sayıldı",
+                                               "Ufak bir yazım hatası: Milhc değil, Milch."]
+                    shot(window, "5-typo")
                 if step.again:
                     shot(window, "5-right")
             p.main.emit("clicked")

@@ -88,13 +88,74 @@ class Check(unittest.TestCase):
                       check.check_word(BY_FORM["Wasser"], "die Wasser").message)
 
     def test_near_misses(self):
-        self.assertEqual(ask("Wasser", "das Waser"), "retry")
-        self.assertEqual(ask("Wasser", "das Wassre"), "retry")
+        self.assertEqual(ask("Hund", "der Hunt"), "retry")     # short: another chance
         self.assertEqual(ask("Hut", "der Hat"), "wrong")       # too short to forgive
         self.assertEqual(ask("bekommen", "nehmen"), "retry")   # also "almak"
         self.assertEqual(ask("Mutter", "die Butter"), "wrong")  # another real word
         self.assertEqual(ask("Wasser", "xyz"), "wrong")
         self.assertEqual(ask("gut", "  "), "retry")
+
+
+class Typos(unittest.TestCase):
+    KNOWN = check.known_words(WORDS, SENTENCES)
+
+    def word(self, form, answer):
+        r = check.check_word(BY_FORM[form], answer, WORDS)
+        return r.status, r.typo
+
+    def sentence(self, target, answer, **options):
+        s = next(s for s in SENTENCES if target in s.answers)
+        r = check.check_sentence(s, answer, known=self.KNOWN, **options)
+        return r.status, r.typo
+
+    def test_slips_are_accepted_and_shown(self):
+        for form, answer in (("Wasser", "das Waser"), ("Wasser", "das Wassre"),
+                             ("Wasser", "das Wassser"), ("Milch", "die Milhc"),
+                             ("Milch", "dei Milch"), ("trinken", "trnken"),
+                             ("sprechen", "sprehcen"), ("Mädchen", "das Maedhcen")):
+            self.assertEqual(self.word(form, answer), ("right", True), answer)
+        self.assertEqual(check.check_word(BY_FORM["Wasser"], "das Waser", WORDS).message,
+                         "Ufak bir yazım hatası: Waser değil, Wasser.")
+        for answer in ("Ich tirnke Wasser", "Ihc trinke Wasser.", "ich trinke Waser"):
+            self.assertEqual(self.sentence("Ich trinke Wasser.", answer), ("right", True), answer)
+
+    def test_german_mistakes_are_not_typos(self):
+        for form, answer, status in (
+                ("Wasser", "die Waser", "wrong"),      # article
+                ("Wasser", "Waser", "retry"),          # article missing
+                ("trinken", "trinke", "retry"),        # conjugated
+                ("Katze", "die Katzen", "retry"),      # plural
+                ("schön", "schon", "retry"),           # another word
+                ("Mutter", "die Butter", "wrong"),
+                ("gehen", "sehen", "wrong"),
+                ("Wasser", "das Wsaer", "wrong")):     # two slips
+            self.assertEqual(self.word(form, answer), (status, False), answer)
+        for target, answer in (("Ich trinke Wasser.", "Ich trinkt Wasser"),
+                               ("Ich trinke Wasser.", "Ich trinken Wasser"),
+                               ("Ich habe einen Hund.", "Ich habe einem Hund"),
+                               ("Ich habe einen Hund.", "Ich habe eine Hund"),
+                               ("Meine Mutter ist hier.", "Deine Mutter ist hier"),
+                               ("Meine Mutter ist hier.", "Keine Mutter ist hier"),
+                               ("Ich trinke Wasser.", "Ihc tirnke Wasser")):
+            self.assertNotEqual(self.sentence(target, answer)[0], "right", answer)
+        self.assertNotEqual(self.sentence("Ich trinke Wasser.", "Ich tirnke Wasser",
+                                          strict=True)[0], "right")
+
+    def test_no_listed_word_passes_for_another(self):
+        # Only spellings one edit apart could be confused at all
+        folded = [(w, check.fold(w.forms[0])) for w in WORDS]
+        close = [(a, b) for a, x in folded for b, y in folded if check.one_typo_apart(x, y)]
+        self.assertGreater(len(close), 20)
+        for a, b in close:
+            typed = f"{a.article} {b.forms[0]}".strip()
+            self.assertNotEqual(check.check_word(a, typed, WORDS).status, "right", (a, b))
+
+    def test_other_vowel_in_a_sentence(self):
+        for target, answer in (("Mein Chef spricht Deutsch.", "Mein Chef sprecht Deutsch"),
+                               ("Mein Chef spricht Deutsch.", "Mein Chef sprichst Deutsch")):
+            self.assertNotEqual(self.sentence(target, answer)[0], "right", answer)
+        self.assertEqual(self.sentence("Mein Chef spricht Deutsch.", "Mein Chef spircht Deutsch"),
+                         ("right", True))
 
 
 class Lessons(unittest.TestCase):

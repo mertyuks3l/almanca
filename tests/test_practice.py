@@ -159,7 +159,7 @@ class Grammar(Base):
             self.assertTrue(g.turkish and g.note, g)
             # Typed, every wrong option must really count as wrong
             for w in g.wrong:
-                self.assertNotEqual(check.check_sentence(g, w).status, "right", g)
+                self.assertNotEqual(check.check_sentence(g, w, strict=True).status, "right", g)
             self.assertEqual(len({g.answers[0], *g.wrong}), 1 + len(g.wrong), g)
 
     def test_choose_then_type(self):
