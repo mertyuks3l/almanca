@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Almanca
+Comment=Günlük Almanca dersi
+Exec=@LAUNCHER@
+Icon=com.mert_yuksel.Almanca
+Categories=Education;Languages;
+StartupWMClass=com.mert_yuksel.Almanca
+StartupNotify=true
