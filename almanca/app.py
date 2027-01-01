@@ -219,7 +219,7 @@ class Window(Adw.ApplicationWindow):
         nothing = self.lesson.is_empty and not (words or sentences)
         if state.done:
             self.today_title.set_label("Bugünün dersi tamam ✓")
-            self.today_text.set_label("Yarın yeni kelimelerle devam.")
+            self.today_text.set_label("Yarın yeni kelimelerle devam. Bugün daha fazlası için serbest çalış.")
         elif nothing:
             self.today_title.set_label("Kelime bulunamadı")
             self.today_text.set_label("Menüden listeyi açıp kontrol et.")

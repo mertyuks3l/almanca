@@ -6,6 +6,7 @@ Python ve GTK4 ile yazıldı, internetsiz çalışır.
 - Her gün 5 yeni kelime, en fazla 20 tekrar ve 4 cümle
 - İsimler hep artikeliyle sorulur: der, die, das
 - İngilizce benzerler gösterilir (Haus, house), yanıltıcı olanlar ayrıca işaretlenir (bekommen, "become" değil)
+- Serbest çalışma: tabirler, diyaloglar, dilbilgisi, ek kelime ve cümle; istediğin kadar
 - Güncel ve en uzun seri
 - Seçtiğin saatte bildirim; uygulama kapalıyken de gelir, ders bittiyse gelmez
 
@@ -60,6 +61,21 @@ kelime başa döner, aynı derste bir kez daha ve ertesi gün yine sorulur.
 - **Yarıda kapatırsan** ders kaldığın yerden devam eder. Seri, ders tamamlanınca sayılır.
 - **Cümlede** doğru cevabın listede yoksa "Benim cevabım da doğru" de.
 
+## Serbest çalışma
+
+Ana ekranda, günlük dersin altında. Günde kaç kez istersen; seriyi uzatmaz da bozmaz da.
+
+- **Kelime ve cümle:** zorlandığın kelimeler, hızlı der/die/das turu, 8 ek cümle, 5 yeni kelime daha
+- **Tabirler:** günlük kalıplar ve deyimler. Önce tanırsın, sonra kutucuklarla kurar, en sonunda yazarsın.
+- **Dilbilgisi:** kısa anlatım, ardından boşluk doldurma
+- **Diyaloglar:** sıra sana gelince uygun cevabı seçersin, sonraki seferlerde yazarsın
+
+Seçeneklere `1`, `2`, `3`, `4` tuşlarıyla da basabilirsin.
+
+Burada doğru bildiğin kelimenin tekrar aralığı uzamaz; yanlış bildiğin en geç ertesi günkü derse
+gelir. Tabirler, dilbilgisi ve diyaloglar kendi tekrar sırasını tutar ve günlük derste sorulmaz.
+Ek yeni kelimeler önümüzdeki günlerin tekrarını artırır.
+
 ## Hatırlatma
 
 Saati ana ekrandan seç. Uçbirimden de olur:
@@ -99,6 +115,9 @@ Her şey `~/.local/share/almanca/` klasöründe:
 | --- | --- |
 | `kelimeler.csv` | kelimeler |
 | `cumleler.csv` | cümleler |
+| `tabirler.csv` | tabirler ve deyimler |
+| `dilbilgisi.csv` | konu anlatımları ve boşluk doldurma soruları |
+| `diyaloglar.csv` | diyaloglar |
 | `ilerleme.db` | ilerleme, seri ve ayarlar (SQLite) |
 
 CSV dosyalarını uygulamanın menüsünden, LibreOffice ile ya da bir metin editörüyle aç.
@@ -120,6 +139,17 @@ Hatalı satır atlanır ve ana ekranda satır numarasıyla gösterilir.
 
 `cumleler.csv`: `numara`, `turkce`, `almanca` (doğru cevaplar `|` ile ayrılır, ilki gösterilir),
 `kelimeler` (cümlede geçen kelimeler, boşlukla; hepsini gördüğünde cümle sorulur) ve `aciklama`.
+
+`tabirler.csv`: `numara`, `konu`, `almanca` (`|` ile birden fazla), `kelimesi` (kelimesi kelimesine
+çevirisi), `turkce`, `benzer` (İngilizce benzeri) ve `aciklama`.
+
+`dilbilgisi.csv`: `numara`, `konu`, `soru` (boşluk `___` ile, sonda parantez içinde ipucu),
+`cevap`, `yanlis` (yanlış seçenekler, `|` ile), `turkce` ve `aciklama`. `soru` boşsa satır konu
+anlatımıdır ve `aciklama` metni turun başında gösterilir.
+
+`diyaloglar.csv`: `numara`, `diyalog`, `kisi`, `almanca`, `turkce`, `yanlis` ve `aciklama`. Satırlar
+konuşma sırasıyla yazılır. `kisi` sütununda `ben` yazan satırları sen söylersin; onlarda `yanlis`
+zorunludur.
 
 Yeni kelimeler dosyadaki sırayla gelir. Virgül içeren metni tırnak içine al.
 
@@ -150,3 +180,5 @@ verdiğin klasöre kaydeder (`kwin` gerekir):
 ```bash
 tests/hidden.sh /tmp/almanca-resimler --dark
 ```
+
+Serbest çalışma için sonuna `--serbest` ekle.
