@@ -43,7 +43,7 @@ fi
 mkdir -p "$lib" "$(dirname "$bin")" "$apps" "$icons"
 rm -rf "$lib/almanca"
 cp -r almanca "$lib/almanca"
-find "$lib" -name __pycache__ -type d -prune -exec rm -rf {} +
+find "$lib/almanca" -name __pycache__ -type d -prune -exec rm -rf {} +
 
 cat >"$bin" <<'SH'
 #!/bin/sh

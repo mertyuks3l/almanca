@@ -40,6 +40,12 @@ def voice_dir() -> Path:
     return Path.home() / ".local/lib/almanca/ses"
 
 
+def recorded_dir() -> Path:
+    """Clips prepared in advance: liste.json {text: file}, slower copies in yavas/.
+    With the user's data, because they can't simply be made again."""
+    return data_dir() / "sesler"
+
+
 def sound_dir() -> Path:
     """Clips that were already spoken. Safe to delete."""
     if os.environ.get("ALMANCA_VERI"):

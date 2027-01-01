@@ -1,5 +1,6 @@
 """The voice with a pretend Piper and a pretend player: makes no sound."""
 
+import json
 import os
 import tempfile
 import time
@@ -141,6 +142,49 @@ class Speaking(unittest.TestCase):
         with mock.patch.object(speaker, "CACHE_LIMIT", new.stat().st_size):
             self.speaker.close()
         self.assertEqual((old.exists(), new.exists()), (False, True))
+
+    def record(self, *texts, slow=True):
+        folder = self.home / "sesler"
+        (folder / "yavas").mkdir(parents=True)
+        for i, text in enumerate(texts):
+            (folder / f"{i}.ogg").write_text("")
+            if slow:
+                (folder / "yavas" / f"{i}.ogg").write_text("")
+        (folder / "liste.json").write_text(json.dumps({t: f"{i}.ogg" for i, t in enumerate(texts)}))
+        self.speaker = Speaker(self.errors.append)
+        self.addCleanup(self.speaker.close)
+        return folder
+
+    def test_a_prepared_clip_comes_first(self):
+        folder = self.record("das Wasser.")
+        self.assertEqual(self.hear("das Wasser"), folder / "0.ogg")
+        self.assertEqual(self.hear("das Wasser", slow=True), folder / "yavas/0.ogg")
+        self.assertIsNone(self.speaker.worker)  # Piper was not needed
+        self.assertEqual(self.hear("das Brot").parent, self.home / "ses-onbellek")
+
+    def test_a_missing_clip_is_read_by_piper(self):
+        folder = self.record("eins.", "zwei.", slow=False)
+        (folder / "1.ogg").unlink()
+        self.assertEqual(self.hear("eins"), folder / "0.ogg")
+        for text, slow in (("eins", True), ("zwei", False)):
+            self.assertEqual(self.hear(text, slow).parent, self.home / "ses-onbellek")
+        self.assertEqual(self.errors, [])
+
+    def test_a_prepared_clip_silences_the_wanted_one(self):
+        folder = self.record("zwei.")
+        self.speaker.say("eins")
+        self.hear("zwei")
+        until(lambda: self.speaker.clip("eins.", False).exists())
+        until(lambda: False, 0.2)
+        self.assertEqual(self.played(), [str(folder / "0.ogg")])
+
+    def test_unusable_clips(self):
+        folder = self.record("eins.")
+        with mock.patch.object(speaker.shutil, "which",
+                               lambda name: f"/usr/bin/{name}" if name == "aplay" else None):
+            self.assertEqual(Speaker().recorded, {})
+        (folder / "liste.json").write_text("{")
+        self.assertEqual(Speaker().recorded, {})
 
     def test_without_a_voice(self):
         with mock.patch.dict(os.environ, {"ALMANCA_SES": str(self.home / "leer")}):

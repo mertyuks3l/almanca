@@ -3,7 +3,7 @@
     python -m tests.ui_run <folder for the pictures> [--dark] [--serbest] [--seviye=A2] [--ses]
 
 --serbest plays free practice instead of the daily lesson, --seviye picks its level.
---ses uses the installed voice; the clips are made but not played.
+--ses uses the installed voice and your prepared clips; nothing is really played.
 
 Uses a temporary data folder, never your own progress. tests/hidden.sh runs it
 without showing a window (needs kwin).
@@ -18,6 +18,9 @@ from pathlib import Path
 os.environ["ALMANCA_VERI"] = tempfile.mkdtemp()
 if SOUND := "--ses" in sys.argv:
     os.environ["ALMANCA_SES"] = str(Path.home() / ".local/lib/almanca/ses")
+    recorded = Path.home() / ".local/share/almanca/sesler"
+    if recorded.is_dir():
+        (Path(os.environ["ALMANCA_VERI"]) / "sesler").symlink_to(recorded)
     players = Path(tempfile.mkdtemp())
     (players / "pw-play").write_text('#!/bin/sh\necho "$1" >>"$ALMANCA_VERI/played"\n')
     (players / "pw-play").chmod(0o755)
@@ -333,7 +336,8 @@ def drive(window):
                     shot(window, "5-right")
             check_sound(p)
             if SOUND and asked == 1:  # the answer really gets to the player
-                clip = str(window.speaker.clip(speakable(p.heard), False))
+                text = speakable(p.heard)
+                clip = str(window.speaker.recording(text, False) or window.speaker.clip(text, False))
                 for _ in range(100):
                     if clip in played():
                         break

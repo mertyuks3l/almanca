@@ -1,5 +1,6 @@
-"""Reads German aloud with Piper, offline. The voice is optional: without it
-`available` is False and the app shows no sound buttons."""
+"""Reads German aloud, offline: a clip prepared in advance if there is one for
+the text, else Piper. Piper is optional: without it `available` is False and the
+app shows no sound buttons."""
 
 import hashlib
 import json
@@ -43,7 +44,23 @@ class Speaker:
         self.player = next(filter(None, map(shutil.which, PLAYERS)), None)
         self.available = bool(self.model and self.python.exists() and self.player)
         self.cache = paths.sound_dir()
+        self.recorded = self._recorded_clips()
         self.worker = self.playing = self.wanted = None
+
+    def _recorded_clips(self):
+        if self.player is None or self.player.endswith("aplay"):
+            return {}  # aplay would play the compressed clips as noise
+        try:
+            return json.loads((paths.recorded_dir() / "liste.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+
+    def recording(self, text, slow):
+        """The prepared clip for this text, or None."""
+        if text not in self.recorded:
+            return None
+        path = paths.recorded_dir() / ("yavas" if slow else "") / self.recorded[text]
+        return path if path.is_file() else None
 
     def clip(self, text, slow):
         name = hashlib.sha256(f"{self.model.name}\n{slow}\n{text}".encode()).hexdigest()
@@ -59,6 +76,10 @@ class Speaker:
             return
         self.stop()
         text = speakable(text)
+        recording = self.recording(text, slow)
+        if recording:
+            self._play(recording)
+            return
         path = self.clip(text, slow)
         if path.exists():
             os.utime(path)  # recently used clips are kept longest
