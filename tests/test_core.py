@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from unittest import mock
 
 from almanca import check, lesson, paths, reminder
 from almanca.content import load_sentences, load_words
@@ -249,6 +250,14 @@ class Reminder(unittest.TestCase):
         self.assertNotIn("serin", self.at(19)[1])
         self.store.save_day(DAY - timedelta(1), 400, 4, True)
         self.assertIn("1 günlük serin", self.at(19)[1])
+
+    def test_without_systemd_nothing_is_written(self):
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(reminder, "has_systemd", return_value=False), \
+                mock.patch.object(reminder, "unit_dir", return_value=Path(folder)):
+            self.assertIn("systemd", reminder.problem())
+            self.assertRaises(RuntimeError, reminder.schedule, self.store, True, "19:00")
+            self.assertEqual(list(Path(folder).iterdir()), [])
 
     def test_times(self):
         self.assertEqual(reminder.read_time("7:05"), "07:05")

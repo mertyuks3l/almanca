@@ -130,11 +130,22 @@ class Window(Adw.ApplicationWindow):
         view.add_top_bar(self.banner)
         self.set_content(view)
 
+        # The stylesheet's dark colours hang on this class
+        self.theme = Adw.StyleManager.get_default()
+        self.theme_handler = self.theme.connect("notify::dark", self.follow_theme)
+        self.follow_theme()
+
         self.connect("close-request", self.on_close)
         # The window may stay open for days, and the lists may be edited meanwhile
         self.connect("notify::is-active", lambda *_: self.is_active() and self.refresh_home())
         self.minute = GLib.timeout_add_seconds(60, self.on_minute)
         self.show_home()
+
+    def follow_theme(self, *_):
+        if self.theme.get_dark():
+            self.add_css_class("dark-mode")
+        else:
+            self.remove_css_class("dark-mode")
 
     # --- reminder ---
 
@@ -156,9 +167,9 @@ class Window(Adw.ApplicationWindow):
         group.add_css_class("boxed-list")
         group.append(self.reminder_switch)
         group.append(row)
-        if not reminder.available():
+        if problem := reminder.problem():
             group.set_sensitive(False)
-            self.reminder_switch.set_subtitle("Çalışması için önce ./kur.sh ile kur")
+            self.reminder_switch.set_subtitle(problem)
         return group
 
     def time_spin(self, value, highest, step, name):
@@ -437,6 +448,7 @@ class Window(Adw.ApplicationWindow):
             GLib.source_remove(self.reminder_timeout)
             self.apply_reminder()
         self.closed = True
+        self.theme.disconnect(self.theme_handler)
         GLib.source_remove(self.minute)
         self.store.close()
         return False
@@ -456,15 +468,6 @@ class App(Adw.Application):
         css.load_from_path(str(paths.PACKAGE / "style.css"))
         Gtk.StyleContext.add_provider_for_display(
             Gdk.Display.get_default(), css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
-        # The stylesheet's dark section doesn't follow libadwaita by itself
-        manager = Adw.StyleManager.get_default()
-
-        def follow_theme(*_):
-            css.set_property("prefers-color-scheme",
-                             Gtk.InterfaceColorScheme.DARK if manager.get_dark()
-                             else Gtk.InterfaceColorScheme.LIGHT)
-        manager.connect("notify::dark", follow_theme)
-        follow_theme()
 
     def do_activate(self):
         (self.get_active_window() or Window(self)).present()

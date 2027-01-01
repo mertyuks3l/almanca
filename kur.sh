@@ -8,20 +8,35 @@ bin="$HOME/.local/bin/almanca"
 apps="$HOME/.local/share/applications"
 icons="$HOME/.local/share/icons/hicolor/scalable/apps"
 
-if ! /usr/bin/python3 - <<'PY'
+# Says what is wrong: a missing package and an old one need different advice
+if ! problem=$(/usr/bin/python3 - 2>/dev/null <<'PY'
 import sys
+if sys.version_info < (3, 11):
+    sys.exit(print("eski Python %d.%d 3.11" % sys.version_info[:2]) or 1)
 try:
     import gi
     gi.require_version("Gtk", "4.0")
     gi.require_version("Adw", "1")
-    from gi.repository import Adw
+    from gi.repository import Adw, Gtk
 except (ImportError, ValueError):
-    sys.exit(1)
-sys.exit((Adw.MAJOR_VERSION, Adw.MINOR_VERSION) < (1, 7))
+    sys.exit(print("eksik") or 1)
+if (Adw.MAJOR_VERSION, Adw.MINOR_VERSION) < (1, 7):
+    sys.exit(print("eski libadwaita %d.%d 1.7" % (Adw.MAJOR_VERSION, Adw.MINOR_VERSION)) or 1)
 PY
+)
 then
-    echo "Eksik paket var. Şunu çalıştırıp yeniden dene:" >&2
-    echo "  sudo pacman -S --needed python python-gobject gtk4 libadwaita" >&2
+    case "$problem" in
+    eski*)
+        set -- $problem
+        echo "$2 sürümün eski: $3 kurulu, en az $4 gerekli." >&2
+        echo "Paketi yeniden kurmak yetmez; dağıtımının daha yeni bir sürümü gerekir" >&2
+        echo "(ör. Debian 13, Ubuntu 26.04, Fedora 44)." >&2 ;;
+    *)
+        echo "Eksik paket var. Dağıtımına uyan komutu çalıştırıp yeniden dene:" >&2
+        echo "  Arch:          sudo pacman -S --needed python python-gobject gtk4 libadwaita" >&2
+        echo "  Fedora:        sudo dnf install python3-gobject gtk4 libadwaita" >&2
+        echo "  Debian/Ubuntu: sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1" >&2 ;;
+    esac
     exit 1
 fi
 
@@ -42,9 +57,12 @@ cp "data/$id.svg" "$icons/"
 if command -v update-desktop-database >/dev/null; then update-desktop-database -q "$apps" || true; fi
 
 # Keeps the saved time; 19:00 the first time
-"$bin" --hatirlatma
+if ! "$bin" --hatirlatma; then
+    echo "Uyarı: günlük bildirim bu bilgisayarda çalışmayacak (systemd kullanıcı servisi gerekir)." >&2
+    echo "Dersler ve seri bundan etkilenmez." >&2
+fi
 
 echo "Kuruldu: $bin"
-if ! grep -qs 'bin/almanca' "$HOME/.config/hypr/"*; then
-    echo "Açılışta başlaması için README'deki autostart satırını ekle."
+if ! grep -qs 'bin/almanca' "$HOME/.config/hypr/"* && [ ! -e "$HOME/.config/autostart/$id.desktop" ]; then
+    echo "Açılışta başlaması için README'deki otomatik başlatma adımına bak."
 fi

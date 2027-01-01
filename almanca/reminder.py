@@ -2,6 +2,7 @@
 the notification. The app itself doesn't have to be running."""
 
 import os
+import shutil
 import signal
 import subprocess
 import time
@@ -48,9 +49,18 @@ def unit_dir() -> Path:
     return Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "systemd/user"
 
 
-def available() -> bool:
-    """The timer needs the installed command. Test folders never touch it."""
-    return LAUNCHER.exists() and not os.environ.get("ALMANCA_VERI")
+def has_systemd() -> bool:
+    return shutil.which("systemctl") is not None and Path("/run/systemd/system").exists()
+
+
+def problem() -> str:
+    """Why the reminder can't be set here; empty when it can."""
+    if not has_systemd():
+        return "systemd olmadığı için bu bilgisayarda çalışmaz"
+    # Test folders must never touch the real timer
+    if not LAUNCHER.exists() or os.environ.get("ALMANCA_VERI"):
+        return "Çalışması için önce ./kur.sh ile kur"
+    return ""
 
 
 def read_time(text: str) -> str:
@@ -73,6 +83,8 @@ def systemctl(*arguments, check=True):
 def schedule(store, on: bool, at: str) -> None:
     """Writes and starts the timer, or removes it."""
     at = read_time(at)
+    if not has_systemd():
+        raise RuntimeError("systemd bulunamadı")
     folder = unit_dir()
     if (folder / TIMER).exists():
         systemctl("disable", "--now", TIMER, check=False)

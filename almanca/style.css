@@ -32,8 +32,6 @@
 .slots { min-height: 52px; padding: 8px; border-radius: 12px; border: 2px dashed alpha(currentColor, .25); }
 .tile { font-size: 1.1rem; padding: 6px 14px; }
 
-@media (prefers-color-scheme: dark) {
-  .der { color: #82b6f5; }
-  .die { color: #ff8f8f; }
-  .das { color: #78d9a5; }
-}
+.dark-mode .der { color: #82b6f5; }
+.dark-mode .die { color: #ff8f8f; }
+.dark-mode .das { color: #78d9a5; }

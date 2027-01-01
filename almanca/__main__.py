@@ -1,4 +1,5 @@
 import argparse
+import subprocess
 import sys
 
 
@@ -38,7 +39,7 @@ def set_reminder(value):
             return 2
     try:
         reminder.schedule(store, on, at)
-    except (OSError, RuntimeError) as error:
+    except (OSError, RuntimeError, subprocess.SubprocessError) as error:
         print(f"Hatırlatma ayarlanamadı: {error}", file=sys.stderr)
         return 1
     print(f"Hatırlatma: her gün {at}" if on else "Hatırlatma kapalı")
