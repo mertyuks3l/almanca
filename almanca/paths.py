@@ -30,6 +30,23 @@ def db_file() -> Path:
     return data_dir() / "ilerleme.db"
 
 
+def voice_dir() -> Path:
+    """Piper and the German voice, installed separately."""
+    custom = os.environ.get("ALMANCA_SES")
+    if custom:
+        return Path(custom)
+    if os.environ.get("ALMANCA_VERI"):  # tests stay silent unless they ask for it
+        return data_dir() / "ses"
+    return Path.home() / ".local/lib/almanca/ses"
+
+
+def sound_dir() -> Path:
+    """Clips that were already spoken. Safe to delete."""
+    if os.environ.get("ALMANCA_VERI"):
+        return data_dir() / "ses-onbellek"
+    return Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "almanca/ses"
+
+
 def prepare() -> None:
     """Create the data folder and copy the starter lists. Never overwrites."""
     data_dir().mkdir(parents=True, exist_ok=True)

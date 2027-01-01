@@ -11,7 +11,7 @@ systemctl --user clean --what=state almanca-hatirlat.timer 2>/dev/null || true
 rm -f "$units/almanca-hatirlat.timer" "$units/almanca-hatirlat.service"
 systemctl --user daemon-reload 2>/dev/null || true
 
-rm -rf "$HOME/.local/lib/almanca"
+rm -rf "$HOME/.local/lib/almanca" "${XDG_CACHE_HOME:-$HOME/.cache}/almanca"
 rm -f "$HOME/.local/bin/almanca" \
       "$HOME/.local/share/applications/$id.desktop" \
       "${XDG_CONFIG_HOME:-$HOME/.config}/autostart/$id.desktop" \

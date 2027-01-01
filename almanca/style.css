@@ -35,3 +35,5 @@
 .dark-mode .der { color: #82b6f5; }
 .dark-mode .die { color: #ff8f8f; }
 .dark-mode .das { color: #78d9a5; }
+
+.sound { min-height: 28px; padding: 2px 8px; }

@@ -7,7 +7,8 @@ from gi.repository import Adw, Gdk, GObject, Gtk
 
 from . import check
 from .lesson import ASK, BUILD, SHOW
-from .practice import QUESTION, Info
+from .practice import PHRASE, QUESTION, Info
+from .speaker import word_text
 
 
 def label(text="", *classes, wrap=True, center=False, selectable=False):
@@ -33,21 +34,33 @@ def clear(container):
         container.remove(child)
 
 
-def german_label(word, size, center=False):
+def german_label(word, size, center=False, sound=None):
     """The word with its article in the gender's colour."""
     row = box(vertical=False, spacing=10,
               halign=Gtk.Align.CENTER if center else Gtk.Align.START)
     if word.article:
         row.append(label(word.article, size, word.article, wrap=False))
     row.append(label(" / ".join(word.forms), size))
+    if sound:
+        row.append(sound)
     return row
 
 
-def conversation(lines):
-    """Speech bubbles: the other one on the left, you on the right."""
+def with_sound(widget, sound):
+    """The text with its listening buttons, or just the text."""
+    if not sound:
+        return widget
+    widget.set_hexpand(True)
+    return box(widget, sound, vertical=False, spacing=10)
+
+
+def conversation(lines, sound=lambda text: None):
+    """Speech bubbles: the other one on the left, you on the right.
+    sound makes the listening buttons for a line."""
     talk = box(spacing=8)
     for line in lines:
-        bubble = box(label(line.answers[0], "heading"), label(line.turkish, "dim-label"),
+        bubble = box(with_sound(label(line.answers[0], "heading"), sound(line.answers[0])),
+                     label(line.turkish, "dim-label"),
                      spacing=2, halign=Gtk.Align.END if line.mine else Gtk.Align.START)
         if not line.mine:
             bubble.prepend(label(line.speaker, "caption", "dim-label"))
@@ -74,8 +87,10 @@ def word_notes(word):
 class LessonPage(Gtk.Box):
     __gsignals__ = {"finished": (GObject.SignalFlags.RUN_FIRST, None, ())}
 
-    def __init__(self):
+    def __init__(self, speaker):
         super().__init__(orientation=Gtk.Orientation.VERTICAL)
+        self.speaker = speaker
+        self.heard = ""  # what Ctrl+R repeats
         self.lesson = self.step = self.pending = None
         self.retried = False
 
@@ -110,6 +125,9 @@ class LessonPage(Gtk.Box):
         digits = Gtk.EventControllerKey()
         digits.connect("key-pressed", self._digit_pressed)
         self.add_controller(digits)
+        replay = Gtk.EventControllerKey()
+        replay.connect("key-pressed", self._replay_pressed)
+        self.add_controller(replay)
         self.append(self.progress)
         self.append(scroller)
         self.append(Adw.Clamp(maximum_size=656, child=buttons))
@@ -118,6 +136,7 @@ class LessonPage(Gtk.Box):
 
     def start(self, lesson, words, known=frozenset()):
         self.lesson, self.words, self.known = lesson, words, known
+        self.speaker.warm_up()
         self.nouns = {f for w in words if w.is_noun for f in (*w.forms, w.plural) if f}
         self._next()
 
@@ -126,12 +145,49 @@ class LessonPage(Gtk.Box):
         if self.pending is not None:
             self._save_pending()
         self.step = None
+        self._hush()
 
     def _save_pending(self):
         right, self.pending = self.pending, None
         self.lesson.complete_step(right, time.monotonic() - self.started)
 
+    # --- sound ---
+
+    def _sound(self, text):
+        """Buttons that read the text aloud; None without a voice. Only for
+        German that may be known already, never for an answer still to give."""
+        if not self.speaker.available:
+            return None
+        self.heard = text
+        buttons = box(vertical=False, spacing=2, valign=Gtk.Align.CENTER)
+        normal = Gtk.Button(icon_name="audio-volume-high-symbolic", tooltip_text="Dinle (Ctrl+R)")
+        slow = Gtk.Button(label="Yavaş", tooltip_text="Yavaş dinle (Ctrl+Shift+R)")
+        for button, slowly in ((normal, False), (slow, True)):
+            button.set_focus_on_click(False)  # Enter still means "Devam"
+            button.set_valign(Gtk.Align.CENTER)
+            button.add_css_class("flat")
+            button.add_css_class("sound")
+            button.connect("clicked", lambda _, slowly=slowly: self._say(text, slowly))
+            buttons.append(button)
+        return buttons
+
+    def _say(self, text, slow):
+        self.heard = text
+        self.speaker.say(text, slow)
+
+    def _replay_pressed(self, _controller, key, _code, state):
+        if Gdk.keyval_to_lower(key) != Gdk.KEY_r or not state & Gdk.ModifierType.CONTROL_MASK:
+            return False
+        if self.heard:
+            self._say(self.heard, bool(state & Gdk.ModifierType.SHIFT_MASK))
+        return True
+
+    def _hush(self):
+        self.heard = ""
+        self.speaker.stop()
+
     def _next(self):
+        self._hush()
         self.step = self.lesson.next()
         self.progress.set_fraction(self.lesson.progress)
         if self.step is None:
@@ -153,16 +209,20 @@ class LessonPage(Gtk.Box):
         word = self.step.item
         if isinstance(word, Info):
             self.phase.set_label(word.title)
-            for text, style in ((word.heading, "prompt"), (word.text, "title-3"),
+            heading = label(word.heading, "prompt")
+            # The heading of a grammar topic or a dialogue is no German to learn
+            self.body.append(with_sound(heading, self._sound(word.heading))
+                             if self.step.deck == PHRASE else heading)
+            for text, style in ((word.text, "title-3"),
                                 (word.note, "body")):
                 if text:
                     self.body.append(label(text, style))
             if word.context:
-                self.body.append(conversation(word.context))
+                self.body.append(conversation(word.context, self._sound))
             self.main.grab_focus()
             return
         self.phase.set_label("Yeni kelime")
-        self.body.append(german_label(word, "german"))
+        self.body.append(german_label(word, "german", sound=self._sound(word_text(word))))
         meaning = word.turkish + (f"\n{word.english}" if word.english else "")
         self.body.append(label(meaning, "title-3"))
         if word.plural:
@@ -220,7 +280,7 @@ class LessonPage(Gtk.Box):
         question = self.step.item
         self.phase.set_label(question.title)
         if question.context:
-            self.body.append(conversation(question.context))
+            self.body.append(conversation(question.context, self._sound))
         if question.prompt:
             self.body.append(label(question.prompt, "prompt"))
         if question.hint:
@@ -386,7 +446,7 @@ class LessonPage(Gtk.Box):
         self.accept.set_visible(not right and open_answer)
         extra = []
         if self.step.kind == QUESTION and not item.word:
-            extra.append(label(item.solution or item.answers[0], "answer", selectable=True))
+            extra.append(self._answer(item.solution or item.answers[0]))
             if item.turkish:
                 extra.append(label(item.turkish, "dim-label"))
             if item.answers[1:] and self.step.typed:
@@ -395,19 +455,22 @@ class LessonPage(Gtk.Box):
                 extra.append(label(item.note))
         elif self.step.kind in (ASK, QUESTION):
             item = getattr(item, "word", None) or item
-            extra.append(german_label(item, "answer"))
+            extra.append(german_label(item, "answer", sound=self._sound(word_text(item))))
             facts = [item.turkish, item.english,
                      f"çoğulu: die {item.plural}" if item.plural else ""]
             extra.append(label("  ·  ".join(f for f in facts if f), "dim-label"))
             extra += word_notes(item)
         else:
-            extra.append(label(item.answers[0], "answer", selectable=True))
+            extra.append(self._answer(item.answers[0]))
             if item.answers[1:]:
                 extra.append(label("Bu da olur: " + "  /  ".join(item.answers[1:]), "dim-label"))
             if item.note:
                 extra.append(label(item.note))
         self._show_feedback("right" if right else "wrong", message, extra, typo)
         self.main.grab_focus()
+
+    def _answer(self, text):
+        return with_sound(label(text, "answer", selectable=True), self._sound(text))
 
     def _show_feedback(self, kind, message, extra=(), typo=False):
         # A new panel each time: a reused one keeps the height of its old text

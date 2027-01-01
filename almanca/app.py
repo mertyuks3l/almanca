@@ -15,6 +15,7 @@ from .content import LEVELS, load_level  # noqa: E402
 from .lesson import Lesson  # noqa: E402
 from .lesson_page import LessonPage, box, clear, german_label, label  # noqa: E402
 from .practice import DIALOGUE, GRAMMAR, PHRASE, Studio  # noqa: E402
+from .speaker import Speaker  # noqa: E402
 from .store import WORD, Store  # noqa: E402
 from .streak import streak  # noqa: E402
 
@@ -117,7 +118,8 @@ class Window(Adw.ApplicationWindow):
                          for title, subtitle, section in self.sections())), spacing=10)
         self.home = box(series, self.build_levels(), today, practice, known, self.build_reminder(), spacing=18)
 
-        self.lesson_page = LessonPage()
+        self.speaker = Speaker(lambda text: self.alert("Ses çalınamadı", text))
+        self.lesson_page = LessonPage(self.speaker)
         self.lesson_page.connect("finished", lambda _: self.show_done())
         self.done = box(spacing=18)
         self.practice_list = box(spacing=18)
@@ -472,6 +474,7 @@ class Window(Adw.ApplicationWindow):
         self.closed = True
         self.theme.disconnect(self.theme_handler)
         GLib.source_remove(self.minute)
+        self.speaker.close()
         self.store.close()
         return False
 

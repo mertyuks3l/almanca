@@ -1,8 +1,9 @@
 """Drives the real window through a lesson and saves pictures of it.
 
-    python -m tests.ui_run <folder for the pictures> [--dark] [--serbest] [--seviye=A2]
+    python -m tests.ui_run <folder for the pictures> [--dark] [--serbest] [--seviye=A2] [--ses]
 
 --serbest plays free practice instead of the daily lesson, --seviye picks its level.
+--ses uses the installed voice; the clips are made but not played.
 
 Uses a temporary data folder, never your own progress. tests/hidden.sh runs it
 without showing a window (needs kwin).
@@ -15,6 +16,12 @@ from datetime import date, timedelta
 from pathlib import Path
 
 os.environ["ALMANCA_VERI"] = tempfile.mkdtemp()
+if SOUND := "--ses" in sys.argv:
+    os.environ["ALMANCA_SES"] = str(Path.home() / ".local/lib/almanca/ses")
+    players = Path(tempfile.mkdtemp())
+    (players / "pw-play").write_text('#!/bin/sh\necho "$1" >>"$ALMANCA_VERI/played"\n')
+    (players / "pw-play").chmod(0o755)
+    os.environ["PATH"] = f"{players}:{os.environ['PATH']}"
 
 from almanca import app as ui, check  # noqa: E402
 from almanca.app import Adw, GLib, Gtk  # noqa: E402
@@ -106,6 +113,51 @@ def press(widget):
     widget.emit("clicked")
 
 
+def sound_buttons(widget):
+    found, todo = [], [widget]
+    while todo:
+        w = todo.pop(0)
+        if w.has_css_class("sound"):
+            found.append(w)
+        child = w.get_first_child()
+        while child:
+            todo.append(child)
+            child = child.get_next_sibling()
+    return found
+
+
+def played():
+    log = Path(os.environ["ALMANCA_VERI"]) / "played"
+    return log.read_text().split() if log.exists() else []
+
+
+def hear(action):
+    """Runs the action and waits for the clip it plays."""
+    before = len(played())
+    action()
+    for _ in range(100):
+        if len(played()) > before:
+            break
+        wait(50)
+    assert len(played()) == before + 1, "nothing was played"
+    wait(50)
+    return Path(played()[-1])
+
+
+def check_sound(p):
+    """Right after a step is drawn: an open question gives nothing away."""
+    step = p.step
+    context = getattr(step.item, "context", ())
+    buttons = len(sound_buttons(p.body)) + len(sound_buttons(p.feedback))
+    if not SOUND:
+        assert not buttons and not p.heard
+    elif step.kind != "show" and p.pending is None:
+        assert buttons == 2 * len(context), (buttons, step)
+        assert p.heard == (context[-1].answers[0] if context else "")
+    elif step.kind != "show":
+        assert sound_buttons(p.feedback) and p.heard, step
+
+
 def play(window, name=None):
     """Plays the open round; the first question is answered wrong.
     Takes one picture of each kind of step."""
@@ -116,6 +168,7 @@ def play(window, name=None):
         kind = f"{step.kind}-{'typed' if step.typed else 'choice'}"
         new_kind = name and kind not in pictured
         pictured.add(kind)
+        check_sound(p)
         if new_kind:
             shot(window, f"{name}-{kind}")
         if step.kind == "show":
@@ -142,6 +195,7 @@ def play(window, name=None):
                 p.entry.set_text(item.german if step.kind == "ask" else item.answers[0])
                 p.entry.emit("activate")
             assert p.pending is True, item
+        check_sound(p)
         if new_kind:
             shot(window, f"{name}-{kind}-answered")
         press(p.main)
@@ -208,12 +262,26 @@ def drive(window):
         step, item = p.step, p.step.item
         if step.kind == "show":
             seen += 1
+            check_sound(p)
             if seen == 1:
                 shot(window, "2-new")
+                if SOUND:
+                    normal, slow = sound_buttons(p.body)
+                    first = hear(lambda: press(normal))
+                    slower = hear(lambda: press(slow))
+                    assert slower.stat().st_size > 1.2 * first.stat().st_size
+                    r, ctrl = ui.Gdk.KEY_r, ui.Gdk.ModifierType.CONTROL_MASK
+                    shift = ui.Gdk.ModifierType.SHIFT_MASK
+                    assert hear(lambda: p._replay_pressed(None, r, 0, ctrl)) == first
+                    assert hear(lambda: p._replay_pressed(
+                        None, ui.Gdk.KEY_R, 0, ctrl | shift)) == slower
+                    assert not p._replay_pressed(None, r, 0, ui.Gdk.ModifierType(0))
+                    assert p.main.has_focus() or window.get_focus() is p.main
             p.main.emit("clicked")
             continue
         if step.kind == "ask":
             asked += 1
+            check_sound(p)
             p.main.emit("clicked")
             assert p.pending is None, "an empty answer must not count"
             if item.is_noun and not step.again and item.forms[0] == "Wasser":
@@ -240,6 +308,7 @@ def drive(window):
             p.main.emit("clicked")
             continue
         built += 1
+        check_sound(p)
         words = check.tiles(item, p.nouns)
         if built == 1:
             build(p, words[:1])
