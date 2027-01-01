@@ -27,6 +27,8 @@ from almanca import app as ui, check  # noqa: E402
 from almanca.app import Adw, GLib, Gtk  # noqa: E402
 from gi.repository import Gsk  # noqa: E402
 from almanca.lesson import ASK, Step  # noqa: E402
+from almanca.practice import PHRASE  # noqa: E402
+from almanca.speaker import speakable  # noqa: E402
 
 SHOTS = Path(sys.argv[1])
 SHOTS.mkdir(parents=True, exist_ok=True)
@@ -144,6 +146,15 @@ def hear(action):
     return Path(played()[-1])
 
 
+said = []
+
+
+def note_speech(window):
+    """Notes what the app says, by itself or after a click."""
+    say = window.speaker.say
+    window.speaker.say = lambda text, slow=False: (said.append(text), say(text, slow))
+
+
 def check_sound(p):
     """Right after a step is drawn: an open question gives nothing away."""
     step = p.step
@@ -156,6 +167,12 @@ def check_sound(p):
         assert p.heard == (context[-1].answers[0] if context else "")
     elif step.kind != "show":
         assert sound_buttons(p.feedback) and p.heard, step
+    # By itself it reads new words and phrases, and answers once they are given
+    aloud = SOUND and p.auto_read and (
+        p.pending is not None if step.kind != "show"
+        else hasattr(step.item, "forms") or step.deck == PHRASE)
+    assert said == ([p.heard] if aloud else []), (said, p.heard, step)
+    said.clear()
 
 
 def play(window, name=None):
@@ -214,6 +231,7 @@ def practice(window):
             if not n:
                 shot(window, f"p{number}-done")
                 window.start_round(window.round)  # one more round, left halfway
+                said.clear()
             window.go_back()
             assert window.stack.get_visible_child_name() == "practice"
         window.go_back()
@@ -234,6 +252,7 @@ def drive_practice(window):
     for back in range(4):
         window.store.save_day(today - timedelta(days=back), 400, 4, True)
     window.refresh_home()
+    note_speech(window)
     practice(window)
     window.close()
     print(f"arayüz testi tamam (serbest çalışma, {level})")
@@ -256,7 +275,12 @@ def drive(window):
         window.go_back()
     shot(window, "1-home-level")
     window.level_buttons.set_active_name("A1")
-    window.start.emit("clicked")
+    note_speech(window)
+    assert window.sound_switch.get_mapped() == SOUND
+    if SOUND:
+        first_word = hear(lambda: window.start.emit("clicked"))
+    else:
+        window.start.emit("clicked")
     seen, asked, built = 0, 0, 0
     while p.step:
         step, item = p.step, p.step.item
@@ -268,6 +292,7 @@ def drive(window):
                 if SOUND:
                     normal, slow = sound_buttons(p.body)
                     first = hear(lambda: press(normal))
+                    assert first == first_word
                     slower = hear(lambda: press(slow))
                     assert slower.stat().st_size > 1.2 * first.stat().st_size
                     r, ctrl = ui.Gdk.KEY_r, ui.Gdk.ModifierType.CONTROL_MASK
@@ -277,6 +302,7 @@ def drive(window):
                         None, ui.Gdk.KEY_R, 0, ctrl | shift)) == slower
                     assert not p._replay_pressed(None, r, 0, ui.Gdk.ModifierType(0))
                     assert p.main.has_focus() or window.get_focus() is p.main
+                    said.clear()
             p.main.emit("clicked")
             continue
         if step.kind == "ask":
@@ -305,10 +331,21 @@ def drive(window):
                     shot(window, "5-typo")
                 if step.again:
                     shot(window, "5-right")
+            check_sound(p)
+            if SOUND and asked == 1:  # the answer really gets to the player
+                clip = str(window.speaker.clip(speakable(p.heard), False))
+                for _ in range(100):
+                    if clip in played():
+                        break
+                    wait(50)
+                assert played()[-1] == clip
             p.main.emit("clicked")
             continue
         built += 1
         check_sound(p)
+        if built == 3 and SOUND:  # switched off: only the buttons speak
+            window.sound_switch.set_active(False)
+            assert window.store.setting("otomatik_okuma") == "0" and not p.auto_read
         words = check.tiles(item, p.nouns)
         if built == 1:
             build(p, words[:1])
@@ -321,6 +358,7 @@ def drive(window):
         else:
             build(p, words)
         p.main.emit("clicked")
+        check_sound(p)
         if built == 2:
             assert p.pending is False and p.accept.get_visible()
             shot(window, "7-sentence-wrong")
@@ -335,6 +373,8 @@ def drive(window):
     assert "4 gün" in window.longest.get_label()
     assert not window.start.get_visible()
     shot(window, "9-home-done")
+    window.home.get_ancestor(Gtk.ScrolledWindow).get_vadjustment().set_value(10_000)
+    shot(window, "9-home-settings")
 
     # Letter buttons: at the cursor, capital at the start of a noun
     p.step = Step(ASK, next(w for w in window.words if w.is_noun))
@@ -348,6 +388,19 @@ def drive(window):
     p._put_letter("ü")
     assert p.entry.get_text() == "Tü r"
     p.step = None
+    if SOUND:
+        # The setting lasts; a failure stops only the automatic reading, until the next start
+        again = ui.Window(window.get_application())
+        assert not again.sound_switch.get_active() and not again.lesson_page.auto_read
+        again.sound_switch.set_active(True)
+        assert again.lesson_page.auto_read
+        told = []
+        again.alert = lambda *text: told.append(text)
+        again.sound_failed("Deneme")
+        assert told == [("Ses çalınamadı", "Deneme")]
+        assert not again.lesson_page.auto_read and again.sound_switch.get_active()
+        again.on_close(None)  # close() does nothing for a window never shown
+        again.destroy()
     window.close()
     print("arayüz testi tamam (günlük ders)")
 

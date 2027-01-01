@@ -116,10 +116,12 @@ class Window(Adw.ApplicationWindow):
             label("İstediğin kadar. Seriyi etkilemez.", "dim-label"),
             boxed_list(*(list_row(title, subtitle, lambda s=section: self.show_section(s))
                          for title, subtitle, section in self.sections())), spacing=10)
-        self.home = box(series, self.build_levels(), today, practice, known, self.build_reminder(), spacing=18)
+        self.speaker = Speaker(self.sound_failed)
+        self.home = box(series, self.build_levels(), today, practice, known, self.build_sound(),
+                        self.build_reminder(), spacing=18)
 
-        self.speaker = Speaker(lambda text: self.alert("Ses çalınamadı", text))
         self.lesson_page = LessonPage(self.speaker)
+        self.lesson_page.auto_read = self.sound_switch.get_active()
         self.lesson_page.connect("finished", lambda _: self.show_done())
         self.done = box(spacing=18)
         self.practice_list = box(spacing=18)
@@ -168,6 +170,27 @@ class Window(Adw.ApplicationWindow):
             self.add_css_class("dark-mode")
         else:
             self.remove_css_class("dark-mode")
+
+    # --- sound ---
+
+    def build_sound(self):
+        self.sound_switch = Adw.SwitchRow(
+            title="Otomatik okuma", active=self.store.setting("otomatik_okuma", "1") == "1",
+            subtitle="Yeni kelimeyi ve cevabını verdikten sonra doğrusunu seslendirir")
+        self.sound_switch.connect("notify::active", self.sound_changed)
+        group = boxed_list(self.sound_switch)
+        group.set_visible(self.speaker.available)
+        return group
+
+    def sound_changed(self, *_):
+        on = self.sound_switch.get_active()
+        self.store.set_setting("otomatik_okuma", "1" if on else "0")
+        self.lesson_page.auto_read = on
+
+    def sound_failed(self, text):
+        # Not the same message at every step: until the next start only the buttons try
+        self.lesson_page.auto_read = False
+        self.alert("Ses çalınamadı", text)
 
     # --- reminder ---
 

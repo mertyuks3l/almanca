@@ -17,13 +17,20 @@ PIPER = """
 from types import SimpleNamespace
 class SynthesisConfig:
     def __init__(self, length_scale): self.length_scale = length_scale
+class PiperConfig:
+    def from_dict(values): return SimpleNamespace(**values)
 class PiperVoice:
-    config = SimpleNamespace(sample_rate=1000)
-    def load(model): return PiperVoice()
+    def __init__(self, config, session): self.config = config
     def synthesize(self, text, syn_config):
         if "kaputt" in text: raise ValueError("geht nicht")
         if "Absturz" in text: raise SystemExit(1)
         yield SimpleNamespace(audio_int16_bytes=bytes(int(200 * syn_config.length_scale) * 2))
+"""
+
+ONNX = """
+class SessionOptions:
+    def add_session_config_entry(self, name, value): pass
+def InferenceSession(model, sess_options, providers): return None
 """
 
 
@@ -63,7 +70,9 @@ class Speaking(unittest.TestCase):
         bin = self.home / "ses/venv/bin"
         bin.mkdir(parents=True)
         (self.home / "ses/piper_tts.py").write_text(PIPER)
+        (self.home / "ses/onnxruntime.py").write_text(ONNX)
         (self.home / "ses/test.onnx").write_text("")
+        (self.home / "ses/test.onnx.json").write_text('{"sample_rate": 1000}')
         self.script(bin / "python", f'PYTHONPATH="{self.home}/ses" exec python3 "$@"')
         self.script(self.home / "pw-play", f'echo "$1" >>"{self.home}/played"')
         environment = mock.patch.dict(os.environ, {

@@ -91,6 +91,7 @@ class LessonPage(Gtk.Box):
         super().__init__(orientation=Gtk.Orientation.VERTICAL)
         self.speaker = speaker
         self.heard = ""  # what Ctrl+R repeats
+        self.auto_read = True
         self.lesson = self.step = self.pending = None
         self.retried = False
 
@@ -175,6 +176,11 @@ class LessonPage(Gtk.Box):
         self.heard = text
         self.speaker.say(text, slow)
 
+    def _read_by_itself(self):
+        """For a new word or phrase and for the answer, once it was given."""
+        if self.auto_read and self.heard:
+            self._say(self.heard, False)
+
     def _replay_pressed(self, _controller, key, _code, state):
         if Gdk.keyval_to_lower(key) != Gdk.KEY_r or not state & Gdk.ModifierType.CONTROL_MASK:
             return False
@@ -211,8 +217,10 @@ class LessonPage(Gtk.Box):
             self.phase.set_label(word.title)
             heading = label(word.heading, "prompt")
             # The heading of a grammar topic or a dialogue is no German to learn
-            self.body.append(with_sound(heading, self._sound(word.heading))
-                             if self.step.deck == PHRASE else heading)
+            if self.step.deck == PHRASE:
+                heading = with_sound(heading, self._sound(word.heading))
+                self._read_by_itself()
+            self.body.append(heading)
             for text, style in ((word.text, "title-3"),
                                 (word.note, "body")):
                 if text:
@@ -230,6 +238,7 @@ class LessonPage(Gtk.Box):
         for note in word_notes(word):
             self.body.append(note)
         self.main.grab_focus()
+        self._read_by_itself()
 
     def _ask_word(self):
         word, step = self.step.item, self.step
@@ -468,6 +477,7 @@ class LessonPage(Gtk.Box):
                 extra.append(label(item.note))
         self._show_feedback("right" if right else "wrong", message, extra, typo)
         self.main.grab_focus()
+        self._read_by_itself()
 
     def _answer(self, text):
         return with_sound(label(text, "answer", selectable=True), self._sound(text))
