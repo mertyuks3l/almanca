@@ -154,7 +154,7 @@ def practice(window):
         shot(window, f"p{number}-list")
         for n, row in enumerate(rows(window)):
             rows(window)[row].emit("activated")
-            play(window, f"p{number}-{n}" if n < 3 else None)
+            play(window, f"p{number}-{n}" if n < (3 if not number else 1) else None)
             if not n:
                 shot(window, f"p{number}-done")
                 window.start_round(window.round)  # one more round, left halfway

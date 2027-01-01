@@ -11,13 +11,16 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk  # noqa: E402
 
 from . import APP_ID, paths, reminder  # noqa: E402
-from .content import load_sentences, load_words  # noqa: E402
+from .content import load_phrases, load_sentences, load_words  # noqa: E402
 from .lesson import Lesson  # noqa: E402
 from .lesson_page import LessonPage, box, clear, german_label, label  # noqa: E402
-from .practice import Studio  # noqa: E402
+from .practice import PHRASE, Studio  # noqa: E402
 from .store import WORD, Store  # noqa: E402
 from .streak import streak  # noqa: E402
 
+LISTS = (("Kelime listesini düzenle", "kelimeler"),
+         ("Cümle listesini düzenle", "cumleler"),
+         ("Tabir listesini düzenle", "tabirler"))
 WEEKDAYS = ("Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz")
 
 
@@ -67,13 +70,14 @@ class Window(Adw.ApplicationWindow):
                                visible=False)
         self.back.connect("clicked", lambda _: self.go_back())
         menu = Gio.Menu()
-        menu.append("Kelime listesini düzenle", "win.words")
-        menu.append("Cümle listesini düzenle", "win.sentences")
+        for title, name in LISTS:
+            menu.append(title, f"win.{name}")
         header = Adw.HeaderBar()
         header.pack_start(self.back)
         header.pack_end(Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu,
                                        tooltip_text="Menü"))
-        for name, file in (("words", paths.words_file()), ("sentences", paths.sentences_file())):
+        for _, name in LISTS:
+            file = paths.data_dir() / f"{name}.csv"
             action = Gio.SimpleAction.new(name, None)
             action.connect("activate", lambda *_, file=file: self.open_file(file))
             self.add_action(action)
@@ -237,6 +241,8 @@ class Window(Adw.ApplicationWindow):
         self.studio.words = self.words
         self.studio.sentences, more = load_sentences(paths.sentences_file())
         self.problems += more
+        self.studio.phrases, more = load_phrases(paths.data_dir() / "tabirler.csv")
+        self.problems += more
 
     def refresh_streak(self, today):
         days = self.store.finished_days()
@@ -293,6 +299,7 @@ class Window(Adw.ApplicationWindow):
         return (
             ("Kelime ve cümle", "Zor kelimeler, der/die/das, ek cümleler, yeni kelimeler",
              self.word_section),
+            ("Tabirler", "Kalıplar ve deyimler, konu konu", self.phrase_section),
         )
 
     def show_section(self, section):
@@ -326,6 +333,21 @@ class Window(Adw.ApplicationWindow):
                      else "Listedeki bütün kelimeleri gördün",
                      lambda: self.start_round(studio.new_word_round), bool(unseen)),
         ]
+
+    def count_text(self, deck, items):
+        seen, due = self.studio.counts(deck, items)
+        text = f"{seen} / {len(items)} görüldü"
+        return f"{text}, {due} tekrar zamanı gelen" if due else text
+
+    def phrase_section(self):
+        studio = self.studio
+        rows = [list_row("Karışık tur", self.count_text(PHRASE, studio.phrases),
+                         lambda: self.start_round(studio.phrase_round), bool(studio.phrases))]
+        for topic in studio.phrase_topics():
+            items = [p for p in studio.phrases if p.topic == topic]
+            rows.append(list_row(topic, self.count_text(PHRASE, items), lambda topic=topic:
+                                 self.start_round(lambda: studio.phrase_round(topic))))
+        return "Tabirler", "Önce tanırsın, sonra kutucuklarla kurar, en sonunda yazarsın.", rows
 
     def start_round(self, build):
         self.round = build

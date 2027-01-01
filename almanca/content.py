@@ -46,6 +46,26 @@ class Sentence:
     note: str
 
 
+@dataclass(frozen=True)
+class Phrase:
+    id: str
+    topic: str
+    answers: tuple[str, ...]
+    literal: str
+    turkish: str
+    cognate: str
+    extra: str
+
+    keep_case = True  # see check.tiles
+
+    @property
+    def note(self) -> str:
+        return "\n".join(line for line in (
+            self.literal and f"Kelimesi kelimesine: {self.literal}",
+            self.cognate and f"İngilizce benzeri: {self.cognate}",
+            self.extra) if line)
+
+
 def _rows(path, required, problems):
     try:
         # utf-8-sig: LibreOffice and Excel may add a BOM
@@ -82,6 +102,31 @@ def _rows(path, required, problems):
 
 def _split(text, separator=None):
     return tuple(p.strip() for p in text.split(separator) if p.strip())
+
+
+def _numbered(path, required, answer, problems):
+    """Rows with a key and accepted answers; repeats and empty ones reported."""
+    used = set()
+    for line, row in _rows(path, required, problems):
+        answers = _split(row[answer], "|")
+        key = row.get("numara") or row[answer]
+        where = f"{path.name}, satır {line}"
+        if key in used:
+            problems.append(f"{where}: {key} numarası ikinci kez kullanılmış")
+        elif not answers:
+            problems.append(f"{where}: {answer} boş")
+        else:
+            used.add(key)
+            yield line, key, answers, row
+
+
+def load_phrases(path):
+    problems = []
+    phrases = [Phrase(key, row["konu"], answers, row.get("kelimesi", ""), row["turkce"],
+                      row.get("benzer", ""), row.get("aciklama", ""))
+               for _, key, answers, row in
+               _numbered(path, ("konu", "almanca", "turkce"), "almanca", problems)]
+    return phrases, problems
 
 
 def load_words(path):

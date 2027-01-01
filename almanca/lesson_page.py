@@ -7,7 +7,7 @@ from gi.repository import Adw, Gdk, GObject, Gtk
 
 from . import check
 from .lesson import ASK, BUILD, SHOW
-from .practice import QUESTION
+from .practice import QUESTION, Info
 
 
 def label(text="", *classes, wrap=True, center=False, selectable=False):
@@ -133,6 +133,14 @@ class LessonPage(Gtk.Box):
 
     def _show_word(self):
         word = self.step.item
+        if isinstance(word, Info):
+            self.phase.set_label(word.title)
+            for text, style in ((word.heading, "prompt"), (word.text, "title-3"),
+                                (word.note, "body")):
+                if text:
+                    self.body.append(label(text, style))
+            self.main.grab_focus()
+            return
         self.phase.set_label("Yeni kelime")
         self.body.append(german_label(word, "german"))
         meaning = word.turkish + (f"\n{word.english}" if word.english else "")

@@ -15,6 +15,7 @@ from .lesson import ASK, BUILD, SHOW, STEP_LIMIT, Step
 from .store import SENTENCE, WORD
 
 QUESTION = "question"
+PHRASE = "tabir"
 ROUND = 10
 NEW_WORDS = 5
 
@@ -34,6 +35,15 @@ class Question:
     word: object = None             # shows this word's details afterwards
     shuffle: bool = True
     open_answer: bool = False       # "my answer is right too" makes sense
+
+
+@dataclass(frozen=True)
+class Info:
+    """Something to read before the questions."""
+    title: str
+    heading: str
+    text: str = ""
+    note: str = ""
 
 
 class Round:
@@ -89,7 +99,7 @@ class Studio:
     def __init__(self, store, rng=random):
         self.store, self.rng = store, rng
         self.asked = Counter()
-        self.words, self.sentences = [], []
+        self.words, self.sentences, self.phrases = [], [], []
 
     def _round(self, title, steps):
         for step in steps:
@@ -104,6 +114,23 @@ class Studio:
         self.rng.shuffle(items)
         items.sort(key=lambda i: (self.asked[deck, i.id], key(i)))
         return items[:count]
+
+    def _due_and_new(self, deck, items, due_count, new_count, total):
+        """Due cards, then new ones in file order, then others to fill up."""
+        cards, today = self.store.cards(deck), date.today()
+        due = sorted((i for i in items if i.id in cards and cards[i.id].due <= today),
+                     key=lambda i: cards[i.id].due)[:due_count]
+        new = [i for i in items if i.id not in cards][:new_count]
+        rest = [i for i in items if i.id in cards and i not in due]
+        # A mostly new round stays short; old cards only fill an empty one
+        missing = total - len(due) - 2 * len(new)
+        return due + self._pick(deck, rest, max(0, missing)), new
+
+    def counts(self, deck, items):
+        """(seen, due) for the lists."""
+        cards, today = self.store.cards(deck), date.today()
+        seen = [cards[i.id] for i in items if i.id in cards]
+        return len(seen), sum(c.due <= today for c in seen)
 
     # --- words and sentences ---
 
@@ -157,3 +184,38 @@ class Studio:
         self.rng.shuffle(asked)
         return self._round("Yeni kelimeler", [Step(SHOW, w, new=True, deck=WORD) for w in new]
                            + [Step(ASK, w, new=True, deck=WORD) for w in asked])
+
+    # --- phrases ---
+
+    def phrase_topics(self):
+        return list(dict.fromkeys(p.topic for p in self.phrases))
+
+    def phrase_round(self, topic=None):
+        """New phrases are shown and then recognised; later they are put
+        together from tiles and in the end typed."""
+        items = [p for p in self.phrases if topic in (None, p.topic)]
+        old, new = self._due_and_new(PHRASE, items, 6, 4, ROUND)
+        cards = self.store.cards(PHRASE)
+        asked = old + new
+        self.rng.shuffle(asked)
+        steps = [Step(SHOW, Info("Yeni tabir", p.answers[0], p.turkish, p.note), deck=PHRASE)
+                 for p in new]
+        for phrase in asked:
+            box = cards[phrase.id].box if phrase.id in cards else 0
+            if box == 0:
+                steps.append(Step(QUESTION, self._phrase_question(phrase), typed=False,
+                                  new=phrase in new, deck=PHRASE))
+            else:
+                short = len(phrase.answers[0].split()) <= 2
+                steps.append(Step(BUILD, phrase, typed=short or box >= 3, deck=PHRASE))
+        return self._round(topic or "Tabirler", steps)
+
+    def _phrase_question(self, phrase):
+        others = [p for p in self.phrases if p.turkish != phrase.turkish]
+        near = [p for p in others if p.topic == phrase.topic]
+        pool = near if len(near) >= 3 else others
+        wrong = self.rng.sample(pool, min(3, len(pool)))
+        return Question(
+            id=phrase.id, title="Almancası hangisi?", prompt=phrase.turkish,
+            answers=phrase.answers, options=(phrase.answers[0], *(p.answers[0] for p in wrong)),
+            note=phrase.note, turkish=phrase.turkish)

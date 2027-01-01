@@ -1,0 +1,95 @@
+numara,konu,almanca,kelimesi,turkce,benzer,aciklama
+1,Selam ve tanışma,Guten Morgen!,iyi sabah,Günaydın!,Good morning,
+2,Selam ve tanışma,Guten Tag!,iyi gün,İyi günler!,Good day,"Gündüz karşılaşınca söylenir, merhaba yerine geçer."
+3,Selam ve tanışma,Guten Abend!,iyi akşam,İyi akşamlar!,Good evening,
+4,Selam ve tanışma,Gute Nacht!,iyi gece,İyi geceler!,Good night,"Yatmadan önce söylenir, karşılaşınca değil."
+5,Selam ve tanışma,Wie geht's?|Wie geht es dir?,nasıl gidiyor,Nasılsın?,How's it going?,
+6,Selam ve tanışma,Mir geht's gut.|Mir geht es gut.|Es geht mir gut.,bana iyi gidiyor,İyiyim.,,"""Ich bin gut"" bu anlamda kullanılmaz."
+7,Selam ve tanışma,Und dir?,ve sana,Ya sen? (Nasılsın sorusuna karşılık),,
+8,Selam ve tanışma,Wie heißt du?,nasıl adlanıyorsun,Adın ne?,,Resmî hali: Wie heißen Sie?
+9,Selam ve tanışma,Woher kommst du?,nereden geliyorsun,Nerelisin?,,Cevabı: Ich komme aus der Türkei.
+10,Selam ve tanışma,Freut mich!,beni sevindirir,Memnun oldum!,,
+11,Selam ve tanışma,Herzlich willkommen!,yürekten hoş geldin,Hoş geldiniz!,Welcome,
+12,Selam ve tanışma,Auf Wiedersehen!,yeniden görmek üzere,Hoşça kalın!,,Resmî vedalaşma. Telefonda: Auf Wiederhören!
+13,Selam ve tanışma,Tschüss!|Tschüs!,,Bay bay!,,Samimi vedalaşma.
+14,Selam ve tanışma,Bis morgen!,yarına kadar,Yarın görüşürüz!,,
+15,Selam ve tanışma,Bis später!,daha sonraya kadar,Sonra görüşürüz!,,
+16,Selam ve tanışma,Schönes Wochenende!,güzel hafta sonu,İyi hafta sonları!,weekend,
+17,Günlük konuşma,Alles klar!,her şey net,"Tamam, anlaşıldı!",All clear,
+18,Günlük konuşma,Keine Ahnung.|Ich habe keine Ahnung.,hiç fikir yok,Hiçbir fikrim yok.,,
+19,Günlük konuşma,Kein Problem.,problem yok,Sorun değil.,No problem,
+20,Günlük konuşma,Macht nichts.|Das macht nichts.,bir şey yapmaz,"Önemli değil, olur öyle.",,Biri özür dileyince söylenir.
+21,Günlük konuşma,Genau!,tam,Aynen öyle!,,Konuşurken onaylamak için çok sık duyarsın.
+22,Günlük konuşma,Na klar!|Klar!,e net,Tabii ki!,,
+23,Günlük konuşma,"Moment mal!|Einen Moment!|Einen Moment, bitte!",bir an,Bir dakika!,Just a moment,
+24,Günlük konuşma,Ach so!,,"Ha, şimdi anladım!",,
+25,Günlük konuşma,Wirklich?|Echt?,gerçekten,Gerçekten mi?,,
+26,Günlük konuşma,Schade!,,Ne yazık!,,
+27,Günlük konuşma,Viel Glück!,çok şans,Bol şans!,Good luck,
+28,Günlük konuşma,Viel Spaß!,çok eğlence,İyi eğlenceler!,,
+29,Günlük konuşma,Es tut mir leid.|Tut mir leid.,bana acı verir,"Üzgünüm, özür dilerim.",,Küçük şeyler için: Entschuldigung!
+30,Günlük konuşma,Das stimmt.|Stimmt.,,Bu doğru.,,
+31,Günlük konuşma,Das ist mir egal.,bu bana eşit,Benim için fark etmez.,,Sert duyulabilir. Yumuşağı: Mir ist beides recht.
+32,Günlük konuşma,Warum nicht?,neden değil,Neden olmasın?,Why not?,
+33,Günlük konuşma,Lass mich in Ruhe!,beni huzurda bırak,Beni rahat bırak!,,
+34,Dil ve anlaşma,"Langsamer, bitte.|Bitte langsamer.",daha yavaş lütfen,"Daha yavaş, lütfen.",,
+35,Dil ve anlaşma,Können Sie das wiederholen?|Können Sie das bitte wiederholen?,bunu tekrarlayabilir misiniz,Tekrar eder misiniz?,,
+36,Dil ve anlaşma,Was bedeutet das?|Was heißt das?,bu ne anlama geliyor,Bu ne demek?,,
+37,Dil ve anlaşma,Wie sagt man das auf Deutsch?,bu Almancada nasıl söylenir,Bunun Almancası ne?,,auf Deutsch = Almanca olarak.
+38,Dil ve anlaşma,Sprechen Sie Englisch?,İngilizce konuşuyor musunuz,İngilizce biliyor musunuz?,Do you speak English?,
+39,Dil ve anlaşma,Ich spreche nur ein bisschen Deutsch.|Ich spreche nur ein wenig Deutsch.,sadece biraz Almanca konuşuyorum,Sadece biraz Almanca biliyorum.,,
+40,Dil ve anlaşma,Können Sie mir helfen?|Können Sie mir bitte helfen?,bana yardım edebilir misiniz,Bana yardım eder misiniz?,Can you help me?,helfen Dativ ister: mir.
+41,Restoran,Haben Sie einen Tisch frei?,boş bir masanız var mı,Boş masanız var mı?,free,
+42,Restoran,"Die Speisekarte, bitte.",yemek kartı lütfen,"Menü, lütfen.",,"""das Menü"" Almancada sabit menü demektir."
+43,Restoran,Ich hätte gern einen Kaffee.|Ich hätte gerne einen Kaffee.,bir kahvem olsun isterdim,Bir kahve rica ediyorum.,,Sipariş vermenin en kibar yolu: Ich hätte gern ...
+44,Restoran,Guten Appetit!,iyi iştah,Afiyet olsun!,appetite,Yemeğe başlamadan önce söylenir.
+45,Restoran,Prost!,,Şerefe!,,
+46,Restoran,Es schmeckt gut.|Das schmeckt gut.,tadı iyi,Tadı güzel.,,
+47,Restoran,Ich bin satt.,ben tokum,Doydum.,,
+48,Restoran,"Zahlen, bitte!|Die Rechnung, bitte!",ödemek lütfen,Hesabı alabilir miyim?,,
+49,Restoran,Zusammen oder getrennt?,birlikte mi ayrılmış mı,"Hesap birlikte mi, ayrı mı?",together,Garson sorar. Almanya'da ayrı ödemek çok yaygındır.
+50,Restoran,Stimmt so.,böyle doğru,Üstü kalsın.,,
+51,Restoran,"Zum Mitnehmen, bitte.",birlikte götürmek için,"Paket olsun, lütfen.",,Karşıtı: Zum Hieressen.
+52,Alışveriş,Wie viel kostet das?|Was kostet das?,bu ne kadar tutuyor,Bu ne kadar? (fiyat),cost,
+53,Alışveriş,Ich schaue nur.|Ich schaue mich nur um.,sadece bakıyorum,Sadece bakıyorum.,,
+54,Alışveriş,Das ist zu teuer.,bu fazla pahalı,Bu fazla pahalı.,,"zu teuer = fazla pahalı, sehr teuer = çok pahalı."
+55,Alışveriş,Haben Sie das auch in Blau?,bu sizde mavi de var mı,Bunun mavisi var mı?,,
+56,Alışveriş,Kann ich das anprobieren?|Kann ich das mal anprobieren?,bunu üstümde deneyebilir miyim,Bunu giyip deneyebilir miyim?,,
+57,Alışveriş,Ich nehme das.|Das nehme ich.,bunu alıyorum,Bunu alıyorum.,,
+58,Alışveriş,Kann ich mit Karte zahlen?|Kann ich mit Karte bezahlen?,kartla ödeyebilir miyim,Kartla ödeyebilir miyim?,card,
+59,Alışveriş,"Eine Tüte, bitte.",bir poşet lütfen,"Bir poşet, lütfen.",,
+60,Yol ve ulaşım,"Entschuldigung, wo ist die Toilette?","özür, tuvalet nerede","Affedersiniz, tuvalet nerede?",toilet,
+61,Yol ve ulaşım,Wie komme ich zum Bahnhof?,gara nasıl gelirim,Tren garına nasıl giderim?,,zum = zu + dem.
+62,Yol ve ulaşım,Gehen Sie geradeaus.,düz gidin,Düz gidin.,,
+63,Yol ve ulaşım,Biegen Sie links ab.,sola sapın,Sola dönün.,,"abbiegen ayrılabilen fiildir, ab sona gider."
+64,Yol ve ulaşım,Ist hier frei?|Ist der Platz frei?|Ist dieser Platz frei?|Ist hier noch frei?,burada boş mu,Burası boş mu?,free,Trende ya da kafede oturmadan önce sorulur.
+65,Yol ve ulaşım,Ich habe mich verlaufen.,yanlış yürüdüm,Kayboldum.,,
+66,Yol ve ulaşım,"Einmal nach Berlin, bitte.",bir kez Berlin'e lütfen,"Berlin'e bir bilet, lütfen.",,
+67,Yol ve ulaşım,Wann fährt der nächste Zug?,sonraki tren ne zaman gidiyor,Bir sonraki tren ne zaman?,next,
+68,Yol ve ulaşım,Der Zug hat Verspätung.,trenin gecikmesi var,Tren rötarlı.,,
+69,Yol ve ulaşım,Gute Reise!,iyi yolculuk,İyi yolculuklar!,,
+70,Sağlık,Gesundheit!,sağlık,Çok yaşa! (hapşırana),,Cevabı: Danke!
+71,Sağlık,Gute Besserung!,iyi iyileşme,Geçmiş olsun!,,
+72,Sağlık,Mir ist schlecht.|Mir ist übel.,bana kötü,Midem bulanıyor.,,
+73,Sağlık,Mir ist kalt.,bana soğuk,Üşüyorum.,cold,"""Ich bin kalt"" deme, ""soğuk biriyim"" anlamına gelir."
+74,Sağlık,Ich habe Fieber.,ateşim var,Ateşim var.,fever,
+75,Sağlık,Ich brauche einen Arzt.,bir doktora ihtiyacım var,Bana bir doktor lazım.,,der Arzt → einen Arzt (Akkusativ).
+76,Sağlık,Ich habe einen Termin.,bir randevum var,Randevum var.,,
+77,Sağlık,Rufen Sie bitte einen Krankenwagen!|Bitte rufen Sie einen Krankenwagen!|Rufen Sie einen Krankenwagen!,lütfen hasta arabası çağırın,Lütfen ambulans çağırın!,,Almanya'da acil numara 112.
+78,Deyimler,Ich drücke dir die Daumen.,sana başparmaklarımı sıkıyorum,Senin için şans diliyorum.,I keep my fingers crossed,"Almanlar parmak çaprazlamaz, başparmağını yumruğunun içine alır."
+79,Deyimler,Ich verstehe nur Bahnhof.,sadece tren garı anlıyorum,Hiçbir şey anlamıyorum (konudan).,It's all Greek to me,
+80,Deyimler,Das ist mir Wurst.|Das ist mir wurst.,bu bana sosis,Umurumda değil.,,Samimi ortamda kullanılır.
+81,Deyimler,Ich habe die Nase voll.,burnum dolu,Bıktım artık!,,
+82,Deyimler,Da liegt der Hund begraben.,köpek orada gömülü,Asıl mesele orada.,,
+83,Deyimler,Hast du Tomaten auf den Augen?,gözlerinde domates mi var,"Kör müsün, görmüyor musun?",,Samimi ve şakacı.
+84,Deyimler,Ich habe einen Bärenhunger.,bir ayı açlığım var,Kurt gibi açım.,,
+85,Deyimler,Das ist nur ein Katzensprung.|Das ist ein Katzensprung.,bu sadece bir kedi sıçrayışı,Orası iki adımlık yer.,,
+86,Deyimler,Schwein gehabt!,domuz sahibi oldun,"Ucuz atlattın, şanslıydın!",,Domuz Almancada uğur simgesidir.
+87,Deyimler,Es regnet in Strömen.,ırmaklar halinde yağıyor,Bardaktan boşanırcasına yağıyor.,It's raining cats and dogs,
+88,Deyimler,Übung macht den Meister.,alıştırma ustayı yapar,Yapa yapa ustalaşılır.,Practice makes perfect,
+89,Deyimler,Aller Anfang ist schwer.,her başlangıç ağırdır,Her işin başı zordur.,,
+90,Deyimler,"Ende gut, alles gut.","son iyi, her şey iyi",Sonu iyi biten her şey iyidir.,All's well that ends well,
+91,Deyimler,Morgenstund hat Gold im Mund.|Morgenstunde hat Gold im Mund.,sabah saatinin ağzında altın var,Erken kalkan yol alır.,The early bird catches the worm,
+92,Deyimler,"Wer zuerst kommt, mahlt zuerst.",önce gelen önce öğütür,İlk gelen kazanır.,"First come, first served",Değirmen sırasından gelir: mahlen = öğütmek.
+93,Deyimler,"Alles hat ein Ende, nur die Wurst hat zwei.","her şeyin bir sonu var, sadece sosisin iki",Her şeyin bir sonu vardır.,,
+94,Deyimler,Nur über meine Leiche!,sadece cesedimin üstünden,Cesedimi çiğnemeden olmaz!,Over my dead body,

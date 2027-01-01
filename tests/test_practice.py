@@ -2,14 +2,15 @@ import random
 import unittest
 from datetime import date, timedelta
 
-from almanca import paths
-from almanca.content import load_sentences, load_words
+from almanca import check, paths
+from almanca.content import load_phrases, load_sentences, load_words
 from almanca.lesson import Lesson
-from almanca.practice import Studio
+from almanca.practice import PHRASE, Studio
 from almanca.store import SENTENCE, WORD, Store
 
 WORDS = load_words(paths.SEED / "kelimeler.csv")[0]
 SENTENCES = load_sentences(paths.SEED / "cumleler.csv")[0]
+PHRASES, PHRASE_PROBLEMS = load_phrases(paths.SEED / "tabirler.csv")
 TODAY = date.today()
 TOMORROW = TODAY + timedelta(1)
 
@@ -28,6 +29,7 @@ class Base(unittest.TestCase):
         self.addCleanup(self.store.close)
         self.studio = Studio(self.store, random.Random(3))
         self.studio.words, self.studio.sentences = WORDS, SENTENCES
+        self.studio.phrases = PHRASES
 
     def know(self, count, box=1, last=TODAY - timedelta(1)):
         for w in WORDS[:count]:
@@ -90,6 +92,51 @@ class Words(Base):
     def test_nothing_seen_yet(self):
         self.assertEqual(play(self.studio.word_round()), [])
         self.assertEqual(play(self.studio.article_round()), [])
+
+
+class Phrases(Base):
+    def test_starter_file(self):
+        self.assertEqual(PHRASE_PROBLEMS, [])
+        self.assertGreaterEqual(len(PHRASES), 80)
+        self.assertEqual(len({p.turkish for p in PHRASES}), len(PHRASES))
+        for p in PHRASES:
+            for a in p.answers:
+                self.assertEqual(check.check_sentence(p, a).status, "right")
+            built = " ".join(check.tiles(p, set()))
+            self.assertEqual(check.check_sentence(p, built, typed=False).status, "right", p)
+
+    def test_first_round(self):
+        steps = play(self.studio.phrase_round())
+        self.assertEqual([s.kind for s in steps], ["show"] * 4 + ["question"] * 4)
+        for s in steps[4:]:
+            self.assertEqual(len(set(s.item.options)), 4)
+            self.assertEqual(s.item.options[0], s.item.answers[0])
+        self.assertEqual(len(self.store.cards(PHRASE)), 4)
+        self.assertEqual(self.store.cards(WORD), {})
+
+    def test_from_choosing_to_typing(self):
+        phrase = next(p for p in PHRASES if p.answers[0].startswith("Ich drücke"))
+        self.studio.phrases = [phrase]
+        seen = []
+        for box in (1, 2, 3):
+            self.store.grade(PHRASE, phrase.id, True, TODAY - timedelta(60))
+            self.assertEqual(self.store.cards(PHRASE)[phrase.id].box, box)
+            step = self.studio.phrase_round().next()
+            seen.append((step.kind, step.typed))
+        self.assertEqual(seen, [("build", False), ("build", False), ("build", True)])
+
+    def test_same_day_repeats_do_not_lengthen(self):
+        self.studio.phrases = PHRASES[:4]
+        play(self.studio.phrase_round())
+        for _ in range(3):
+            steps = play(self.studio.phrase_round())
+            self.assertEqual(len(steps), 4)
+        self.assertEqual({c.box for c in self.store.cards(PHRASE).values()}, {1})
+
+    def test_topic(self):
+        steps = play(self.studio.phrase_round("Deyimler"))
+        ids = {s.item.id for s in steps if s.kind == "question"}
+        self.assertEqual({p.topic for p in PHRASES if p.id in ids}, {"Deyimler"})
 
 
 if __name__ == "__main__":

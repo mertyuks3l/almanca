@@ -89,6 +89,8 @@ def check_sentence(sentence, answer: str, typed=True) -> Result:
     targets = [fold(a) for a in sentence.answers]
     if given in targets:
         return Result(RIGHT)
+    if typed and any(_umlaut_missing(given, a) for a in sentence.answers):
+        return Result(RETRY, "Çok yakın: bir harfin üstünde noktalar olmalı (ä ö ü).")
     if typed and any(len(t) >= 8 and one_typo_apart(given, t) for t in targets):
         return Result(RETRY, "Çok yakın: bir harf hatası var, bir daha bak.")
     return Result(WRONG)
@@ -99,6 +101,6 @@ def tiles(sentence, nouns) -> list[str]:
     unless it is a noun, so that it doesn't give its place away."""
     words = [w for w in (re.sub(r"[.,!?;:]", "", p)
                          for p in sentence.answers[0].split()) if w]
-    if words and words[0] not in nouns:
+    if words and words[0] not in nouns and not getattr(sentence, "keep_case", False):
         words[0] = words[0][0].lower() + words[0][1:]
     return words
