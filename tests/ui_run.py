@@ -1,0 +1,179 @@
+"""Drives the real window through a lesson and saves pictures of it.
+
+    python -m tests.ui_run <folder for the pictures> [--dark]
+
+Uses a temporary data folder, never your own progress. tests/hidden.sh runs it
+without showing a window (needs kwin).
+"""
+
+import os
+import sys
+import tempfile
+from pathlib import Path
+
+os.environ["ALMANCA_VERI"] = tempfile.mkdtemp()
+
+from almanca import app as ui, check  # noqa: E402
+from almanca.app import Adw, GLib, Gtk  # noqa: E402
+from gi.repository import Gsk  # noqa: E402
+from almanca.lesson import ASK, Step  # noqa: E402
+
+SHOTS = Path(sys.argv[1])
+SHOTS.mkdir(parents=True, exist_ok=True)
+
+
+def shot(window, name):
+    paintable = Gtk.WidgetPaintable.new(window)
+    node = None
+    wait(250)
+    for _ in range(20):  # empty while a layout is still pending
+        wait(100)
+        snapshot = Gtk.Snapshot()
+        paintable.snapshot(snapshot, window.get_width(), window.get_height())
+        if node := snapshot.to_node():
+            break
+    renderer = Gsk.CairoRenderer()
+    renderer.realize(None)
+    renderer.render_texture(node, None).save_to_png(str(SHOTS / f"{name}.png"))
+    renderer.unrealize()
+    check_heights(window.stack.get_visible_child())
+
+
+def wait(ms):
+    loop = GLib.MainLoop()
+    GLib.timeout_add(ms, loop.quit)
+    loop.run()
+
+
+def feedback(p):
+    texts, todo = [], [p.feedback]
+    while todo:
+        w = todo.pop(0)
+        if isinstance(w, Gtk.Label):
+            texts.append(w.get_label())
+        child = w.get_first_child()
+        while child:
+            todo.append(child)
+            child = child.get_next_sibling()
+    return texts
+
+
+def build(p, words):
+    for word in words:
+        tile = p.pool.get_first_child()
+        while tile.get_label() != word:
+            tile = tile.get_next_sibling()
+        tile.emit("clicked")
+
+
+def check_heights(widget):
+    """Nothing may be squeezed below the height its text needs."""
+    child = widget.get_first_child()
+    while child:
+        if child.get_mapped() and child.get_width() > 0:
+            _, outer = child.compute_bounds(child)  # with padding, like measure()
+            # measure() counts margins, the bounds don't; +2: rounding may wrap text
+            width = (int(outer.size.width) + 2
+                     + child.get_margin_start() + child.get_margin_end())
+            need = (child.measure(Gtk.Orientation.VERTICAL, width)[0]
+                    - child.get_margin_top() - child.get_margin_bottom())
+            assert outer.size.height >= need, (child, outer.size.height, need)
+            check_heights(child)
+        child = child.get_next_sibling()
+
+
+def drive(window):
+    Gtk.Settings.get_default().set_property("gtk-enable-animations", False)
+    p = window.lesson_page
+    shot(window, "1-home")
+    window.start.emit("clicked")
+    seen, asked, built = 0, 0, 0
+    while p.step:
+        step, item = p.step, p.step.item
+        if step.kind == "show":
+            seen += 1
+            if seen == 1:
+                shot(window, "2-new")
+            p.main.emit("clicked")
+            continue
+        if step.kind == "ask":
+            asked += 1
+            p.main.emit("clicked")
+            assert p.pending is None, "an empty answer must not count"
+            if item.is_noun and not step.again and item.forms[0] == "Wasser":
+                p.entry.set_text("Wasser")
+                p.entry.emit("activate")
+                assert p.pending is None and "Artikeliyle" in feedback(p)[1]
+                shot(window, "3-retry")
+                p._put_article("die")
+                assert p.entry.get_text() == "die Wasser"
+                p.entry.emit("activate")
+                assert p.pending is False and "artikel yanlış" in feedback(p)[1]
+                shot(window, "4-wrong")
+            else:
+                p.entry.set_text(item.german)
+                p.entry.emit("activate")
+                assert p.pending is True, item
+                if step.again:
+                    shot(window, "5-right")
+            p.main.emit("clicked")
+            continue
+        built += 1
+        words = check.tiles(item, p.nouns)
+        if built == 1:
+            build(p, words[:1])
+            p.main.emit("clicked")
+            assert p.pending is None, "unused tiles left"
+            shot(window, "6-tiles")
+            build(p, words[1:])
+        elif built == 2:
+            build(p, words[::-1])
+        else:
+            build(p, words)
+        p.main.emit("clicked")
+        if built == 2:
+            assert p.pending is False and p.accept.get_visible()
+            shot(window, "7-sentence-wrong")
+            p.accept.emit("clicked")
+            continue
+        assert p.pending is True, item
+        p.main.emit("clicked")
+    assert (seen, asked, built) == (5, 6, 4), (seen, asked, built)
+    shot(window, "8-done")
+    window.show_home()
+    assert not window.start.get_visible()
+    shot(window, "9-home-done")
+
+    # Letter buttons: at the cursor, capital at the start of a noun
+    p.step = Step(ASK, next(w for w in window.words if w.is_noun))
+    p._ask_word()
+    p.entry.set_text("die bung")
+    p.entry.set_position(4)
+    p._put_letter("ü")
+    assert p.entry.get_text() == "die Übung", p.entry.get_text()
+    p.entry.set_text("T r")
+    p.entry.set_position(1)
+    p._put_letter("ü")
+    assert p.entry.get_text() == "Tü r"
+    p.step = None
+    window.close()
+    print("arayüz testi tamam")
+
+
+def activate(app):
+    def run():
+        try:
+            drive(app.get_active_window())
+        except BaseException:
+            import traceback
+            traceback.print_exc()
+            os._exit(1)
+        return False
+    GLib.timeout_add(500, run)
+
+
+if "--dark" in sys.argv:
+    Adw.StyleManager.get_default().set_color_scheme(Adw.ColorScheme.FORCE_DARK)
+application = ui.App()
+application.connect_after("activate", activate)
+sys.exit(application.run([]))

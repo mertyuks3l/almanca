@@ -1,0 +1,86 @@
+numara,turkce,almanca,kelimeler,aciklama
+1,Su içiyorum.,Ich trinke Wasser.,trinken Wasser,Fiil cümlede hep 2. sırada durur. ich ile -e eki alır: ich trinke.
+2,Ekmek yiyorum.,Ich esse Brot.,essen Brot,ich ile fiil -e eki alır: ich esse.
+3,Süt içiyorum.,Ich trinke Milch.,trinken Milch,"Genel olarak ""süt içmek"" derken artikel kullanılmaz."
+4,Ekmek yiyorum ve su içiyorum.,Ich esse Brot und trinke Wasser.|Ich esse Brot und ich trinke Wasser.|Ich trinke Wasser und esse Brot.|Ich trinke Wasser und ich esse Brot.,essen Brot trinken Wasser,"""und"" iki cümleyi bağlar, kelime sırasını değiştirmez."
+5,Sen su içiyorsun.,Du trinkst Wasser.,du trinken Wasser,du ile fiil -st eki alır: du trinkst.
+6,Biz ekmek yiyoruz.,Wir essen Brot.,wir essen Brot,wir ile fiil mastar haliyle aynıdır: wir essen.
+7,O (erkek) süt içiyor.,Er trinkt Milch.,er trinken Milch,er / sie / es ile fiil -t eki alır: er trinkt.
+8,O (kadın) ekmek yiyor.,Sie isst Brot.,sie essen Brot,"essen düzensizdir: ich esse, du isst, er/sie isst."
+9,Bir evim var.,Ich habe ein Haus.,haben Haus,"""-im var"" = ich habe. das Haus → ein Haus."
+10,Ev iyi.,Das Haus ist gut.,sein Haus gut,"sein düzensizdir: ich bin, du bist, er/sie/es ist."
+11,Benim adım Ali.,Ich heiße Ali.|Mein Name ist Ali.,heißen Name,Mein Name ist Ali. de doğrudur.
+12,Kahve ve çay içiyoruz.,Wir trinken Kaffee und Tee.|Wir trinken Tee und Kaffee.,wir trinken Kaffee Tee und,wir trinken: fiil mastar haliyle aynı.
+13,Çay içmiyorum.,Ich trinke keinen Tee.,trinken Tee,İsimleri olumsuz yapmak için kein kullanılır. der Tee → keinen Tee (Akkusativ).
+14,"Evet, çay içiyorum.","Ja, ich trinke Tee.",ja trinken Tee,"""ja"" sıralamayı bozmaz; fiil yine öznenin yanındadır."
+15,"Bir kahve, lütfen.","Einen Kaffee, bitte.|Ein Kaffee, bitte.|Bitte einen Kaffee.",Kaffee bitte,"der Kaffee → einen Kaffee (Akkusativ). Günlük dilde ""Ein Kaffee, bitte"" de duyulur."
+16,Bir köpeğim var.,Ich habe einen Hund.,haben Hund,der Hund → einen Hund. der olan isimler Akkusativ'de değişir.
+17,Çocuk süt içiyor.,Das Kind trinkt Milch.,Kind trinken Milch,"das Kind = es, bu yüzden fiil -t alır."
+18,Adam kahve içiyor.,Der Mann trinkt Kaffee.,Mann trinken Kaffee,"der Mann = er, bu yüzden fiil -t alır."
+19,Kadın eve gidiyor.,Die Frau geht nach Hause.,Frau gehen Haus,"""nach Hause"" = eve (kalıp). ""zu Hause"" = evde."
+20,Köpek nerede?,Wo ist der Hund?,wo sein Hund,"Soruda sıra: soru kelimesi, fiil, özne."
+21,Köpek burada.,Der Hund ist hier.|Hier ist der Hund.,hier sein Hund,Hier başa gelirse fiil yine 2. sırada kalır: Hier ist der Hund.
+22,Bu kim?,Wer ist das?,wer sein,"wer = kim, wo = nerede."
+23,Bu ne?,Was ist das?,was sein,was = ne. Fiil hemen ardından gelir.
+24,Nasılsın?,Wie geht es dir?|Wie geht's dir?|Wie geht's?,wie gehen,Kalıp: Wie geht es dir? Kısası: Wie geht's?
+25,Ne zaman geliyorsun?,Wann kommst du?,wann kommen du,Soruda özne fiilden sonra gelir: kommst du.
+26,Bugün geliyorum.,Ich komme heute.|Heute komme ich.,heute kommen,Heute başa gelirse özne fiilden sonraya geçer: Heute komme ich.
+27,Annem burada.,Meine Mutter ist hier.|Hier ist meine Mutter.,Mutter hier sein,die Mutter → meine Mutter.
+28,Erkek kardeşim geliyor.,Mein Bruder kommt.,Bruder kommen,der Bruder → mein Bruder.
+29,Bir kız kardeşim var.,Ich habe eine Schwester.,haben Schwester,die Schwester → eine Schwester.
+30,Kedi süt içiyor.,Die Katze trinkt Milch.,Katze trinken Milch,"die Katze = sie, bu yüzden fiil -t alır."
+31,İki çocuğum var.,Ich habe zwei Kinder.,zwei Kind haben,Almancada sayıdan sonra isim çoğul olur: zwei Kinder.
+32,Üç elma yiyorum.,Ich esse drei Äpfel.,drei Apfel essen,"der Apfel, çoğulu die Äpfel."
+33,Bir elma yiyorum.,Ich esse einen Apfel.,Apfel essen,der Apfel → einen Apfel (Akkusativ).
+34,Et yemiyorum.,Ich esse kein Fleisch.,Fleisch essen,das Fleisch → kein Fleisch. İsimlerde nicht değil kein kullanılır.
+35,Balık ve pilav yiyoruz.,Wir essen Fisch und Reis.|Wir essen Reis und Fisch.,Fisch Reis essen wir,Genel olarak bir yiyecekten söz ederken artikel gerekmez.
+36,Ev büyük.,Das Haus ist groß.,Haus groß sein,Sıfat fiilden sonra gelirse ek almaz: ist groß.
+37,Köpeğim küçük.,Mein Hund ist klein.,Hund klein sein,der Hund → mein Hund.
+38,Çorba çok sıcak.,Die Suppe ist sehr heiß.,Suppe heiß sein,sehr = çok (sıfatı güçlendirir).
+39,Su soğuk.,Das Wasser ist kalt.,Wasser kalt sein,Belirli bir su olduğu için artikel gerekir: das Wasser.
+40,Almanca öğreniyorum.,Ich lerne Deutsch.,lernen Deutsch,Dil adları artikelsiz kullanılır: Deutsch lernen.
+41,Almanca konuşuyor musunuz? (resmî),Sprechen Sie Deutsch?,sprechen Deutsch,"Evet/hayır sorusunda fiil başa gelir. Resmî ""siz"" = Sie, hep büyük harfle."
+42,Anlamıyorum.,Ich verstehe nicht.|Ich verstehe das nicht.|Ich verstehe es nicht.,verstehen nicht,Fiili olumsuz yapmak için nicht sona gelir.
+43,Bir kitap okuyorum.,Ich lese ein Buch.,lesen Buch,das Buch → ein Buch. das olan isimler Akkusativ'de değişmez.
+44,Bugün çalışmıyorum.,Ich arbeite heute nicht.|Heute arbeite ich nicht.,arbeiten heute nicht,"nicht burada sona gelir, heute ondan önce."
+45,Ne yapıyorsun?,Was machst du?,was machen du,du ile -st: du machst.
+46,Kitap masanın üzerinde.,Das Buch ist auf dem Tisch.|Das Buch liegt auf dem Tisch.|Auf dem Tisch ist das Buch.|Auf dem Tisch liegt das Buch.,Buch Tisch sein,"der Tisch → auf dem Tisch (Dativ, yer bildirir)."
+47,Kapı nerede?,Wo ist die Tür?,wo Tür sein,wo + fiil + özne.
+48,Oda küçük ama güzel.,"Das Zimmer ist klein, aber schön.",Zimmer klein schön aber,aber'den önce virgül konur.
+49,Otobüs ne zaman geliyor?,Wann kommt der Bus?,wann Bus kommen,"der Bus = er, bu yüzden kommt."
+50,Tren istasyonu nerede?,Wo ist der Bahnhof?,wo Bahnhof sein,Yol sorarken en çok işine yarayacak kalıp: Wo ist ...?
+51,Trenle gidiyorum.,Ich fahre mit dem Zug.|Ich nehme den Zug.,Zug fahren mit,mit hep Dativ ister: der Zug → mit dem Zug.
+52,Pazartesi çalışıyorum.,Ich arbeite am Montag.|Am Montag arbeite ich.|Ich arbeite Montag.|Montag arbeite ich.,Montag arbeiten,Günlerle am kullanılır: am Montag.
+53,Pazar günü evdeyim.,Am Sonntag bin ich zu Hause.|Ich bin am Sonntag zu Hause.|Sonntag bin ich zu Hause.,Sonntag sein Haus,"""zu Hause"" = evde. ""nach Hause"" = eve."
+54,Saat kaç?,Wie spät ist es?|Wie viel Uhr ist es?|Wieviel Uhr ist es?,wie spät Uhr,Wie viel Uhr ist es? de doğrudur.
+55,Şimdi zamanım yok.,Ich habe jetzt keine Zeit.|Jetzt habe ich keine Zeit.,jetzt Zeit haben,die Zeit → keine Zeit.
+56,Araba kırmızı.,Das Auto ist rot.,Auto rot sein,Sıfat fiilden sonra ek almaz.
+57,Bir mektup alıyorum. (bana geliyor),Ich bekomme einen Brief.|Ich kriege einen Brief.,bekommen Brief,"bekommen = almak, become değil. Brief = mektup."
+58,Bu ne kadar? (fiyat),Was kostet das?|Wie viel kostet das?|Wieviel kostet das?|Wie teuer ist das?,was kosten,"kosten, er/sie/es ile: das kostet."
+59,Ekmek satın alıyorum.,Ich kaufe Brot.,kaufen Brot,"kaufen = satın almak, bekommen = (gelen bir şeyi) almak."
+60,Bu çok pahalı.,Das ist sehr teuer.,teuer sehr sein,"sehr teuer = çok pahalı, zu teuer = fazla pahalı."
+61,Hastayım.,Ich bin krank.,krank sein,ich bin = ben ...-im.
+62,Başım ağrıyor.,Mein Kopf tut weh.|Ich habe Kopfschmerzen.|Mir tut der Kopf weh.|Der Kopf tut mir weh.,Kopf,Kalıp: ... tut weh = ... ağrıyor.
+63,Patronum Almanca konuşuyor.,Mein Chef spricht Deutsch.|Meine Chefin spricht Deutsch.,Chef sprechen Deutsch,"sprechen düzensizdir: er spricht. Chef = patron, aşçı değil."
+64,Cep telefonum nerede?,Wo ist mein Handy?,wo Handy sein,das Handy → mein Handy.
+65,Bugün benim doğum günüm.,Heute ist mein Geburtstag.|Ich habe heute Geburtstag.|Heute habe ich Geburtstag.|Mein Geburtstag ist heute.,heute Geburtstag sein,Ich habe heute Geburtstag. da çok kullanılır.
+66,Hava güzel.,Das Wetter ist schön.|Das Wetter ist gut.,Wetter schön sein,das Wetter = weather.
+67,Bugün yağmur yağıyor.,Heute regnet es.|Es regnet heute.,heute regnen,Hava olaylarında özne hep es: es regnet.
+68,Kışın hava soğuktur.,Im Winter ist es kalt.|Es ist im Winter kalt.|Es ist kalt im Winter.,Winter kalt sein,Mevsimlerle im kullanılır: im Winter.
+69,Bir sorum var.,Ich habe eine Frage.,Frage haben,die Frage → eine Frage.
+70,Türkiye'den geliyorum.,Ich komme aus der Türkei.,Türkei kommen,die Türkei → aus der Türkei (aus hep Dativ ister).
+71,Almanya'da yaşıyorum.,Ich wohne in Deutschland.|Ich lebe in Deutschland.,Deutschland wohnen leben,Deutschland artikelsizdir: in Deutschland.
+72,Yarın geliyorum.,Ich komme morgen.|Morgen komme ich.,morgen kommen,"morgen (küçük harf) = yarın, der Morgen = sabah."
+73,Her zaman kahve içerim.,Ich trinke immer Kaffee.,immer trinken Kaffee,immer fiilden sonra gelir.
+74,Yakında geliyorum.,Ich komme bald.|Bald komme ich.,bald kommen,"bald = yakında, kel değil."
+75,Bir ceket satın almak istiyorum.,Ich möchte eine Jacke kaufen.|Ich will eine Jacke kaufen.,Jacke kaufen möchten,İkinci fiil mastar halinde en sona gider: möchte ... kaufen.
+76,Bir kahve istiyorum.,Ich möchte einen Kaffee.|Ich hätte gern einen Kaffee.|Ich hätte gerne einen Kaffee.|Ich will einen Kaffee.,möchten Kaffee,"Ich möchte kibardır, ich will sert duyulur."
+77,Almanca konuşabiliyorum.,Ich kann Deutsch sprechen.|Ich kann Deutsch.,können Deutsch sprechen,können düzensizdir: ich kann. İkinci fiil sona gider.
+78,Bugün çalışmak zorundayım.,Ich muss heute arbeiten.|Heute muss ich arbeiten.,müssen heute arbeiten,müssen düzensizdir: ich muss. arbeiten sona gider.
+79,Çocuklar bahçede oynuyor.,Die Kinder spielen im Garten.|Im Garten spielen die Kinder.,Kind Garten spielen,der Garten → im Garten (in + dem).
+80,Bana yardım edebilir misin?,Kannst du mir helfen?,können helfen du,helfen Dativ ister: mir = bana.
+81,Pencereyi açabilir misin?,Kannst du das Fenster öffnen?|Kannst du das Fenster aufmachen?,können Fenster öffnen du,Mastar sona gider: ... öffnen.
+82,"Hesap, lütfen.","Die Rechnung, bitte.|Bitte die Rechnung.",Rechnung bitte,Restoranda hesap istemek için yeterli.
+83,Bir bardak su istiyorum.,Ich möchte ein Glas Wasser.|Ich hätte gern ein Glas Wasser.|Ich hätte gerne ein Glas Wasser.|Ich will ein Glas Wasser.,möchten Glas Wasser,"""bir bardak su"" = ein Glas Wasser, araya kelime girmez."
+84,Açım.,Ich bin hungrig.|Ich habe Hunger.,hungrig sein,Almanlar daha çok Ich habe Hunger. der.
+85,Seni seviyorum.,Ich liebe dich.,lieben,"dich = seni (Akkusativ), dir = sana (Dativ)."

@@ -1,0 +1,89 @@
+"""Progress in a local SQLite file."""
+
+import sqlite3
+from dataclasses import dataclass
+from datetime import date, timedelta
+
+# Days until the next review after 1, 2, 3... right answers in a row
+INTERVALS = (1, 3, 7, 14, 30, 60)
+
+WORD, SENTENCE = "kelime", "cumle"
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS kartlar (
+    tur     TEXT NOT NULL,            -- kelime / cumle
+    numara  TEXT NOT NULL,            -- the number in the CSV file
+    kutu    INTEGER NOT NULL,         -- 0..6, see INTERVALS
+    sonraki TEXT NOT NULL,            -- next review, YYYY-MM-DD
+    ilk     TEXT NOT NULL,
+    son     TEXT NOT NULL,
+    dogru   INTEGER NOT NULL DEFAULT 0,
+    yanlis  INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (tur, numara)
+);
+CREATE TABLE IF NOT EXISTS dersler (
+    gun   TEXT PRIMARY KEY,           -- YYYY-MM-DD
+    sure  REAL NOT NULL DEFAULT 0,    -- seconds
+    cumle INTEGER NOT NULL DEFAULT 0, -- sentences done
+    tamam INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS ayarlar (ad TEXT PRIMARY KEY, deger TEXT NOT NULL);
+"""
+
+
+@dataclass(frozen=True)
+class Card:
+    id: str
+    box: int
+    due: date
+    first: date
+    last: date
+
+
+@dataclass(frozen=True)
+class Day:
+    seconds: float = 0
+    sentences: int = 0
+    done: bool = False
+
+
+class Store:
+    def __init__(self, path):
+        self.db = sqlite3.connect(path)
+        self.db.executescript(SCHEMA)
+
+    def close(self):
+        self.db.close()
+
+    def cards(self, kind) -> dict[str, Card]:
+        rows = self.db.execute(
+            "SELECT numara, kutu, sonraki, ilk, son FROM kartlar WHERE tur = ?", (kind,))
+        return {r[0]: Card(r[0], r[1], *map(date.fromisoformat, r[2:])) for r in rows}
+
+    def grade(self, kind, id, right: bool, today: date):
+        row = self.db.execute("SELECT kutu FROM kartlar WHERE tur = ? AND numara = ?",
+                              (kind, id)).fetchone()
+        box = min((row[0] if row else 0) + 1, len(INTERVALS)) if right else 0
+        due = today + timedelta(days=INTERVALS[box - 1] if box else 1)
+        with self.db:
+            self.db.execute(
+                """INSERT INTO kartlar VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                   ON CONFLICT (tur, numara) DO UPDATE SET
+                       kutu = excluded.kutu, sonraki = excluded.sonraki, son = excluded.son,
+                       dogru = dogru + excluded.dogru, yanlis = yanlis + excluded.yanlis""",
+                (kind, id, box, due.isoformat(), today.isoformat(), today.isoformat(),
+                 int(right), int(not right)))
+
+    def day(self, day: date) -> Day:
+        row = self.db.execute("SELECT sure, cumle, tamam FROM dersler WHERE gun = ?",
+                              (day.isoformat(),)).fetchone()
+        return Day(row[0], row[1], bool(row[2])) if row else Day()
+
+    def save_day(self, day: date, seconds, sentences, done):
+        with self.db:
+            # A finished day stays finished
+            self.db.execute(
+                """INSERT INTO dersler VALUES (?, ?, ?, ?)
+                   ON CONFLICT (gun) DO UPDATE SET sure = excluded.sure,
+                       cumle = excluded.cumle, tamam = max(tamam, excluded.tamam)""",
+                (day.isoformat(), seconds, sentences, int(done)))
