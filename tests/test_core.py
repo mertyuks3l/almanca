@@ -7,6 +7,7 @@ from pathlib import Path
 from almanca import check, lesson, paths
 from almanca.content import load_sentences, load_words
 from almanca.store import SENTENCE, WORD, Store
+from almanca.streak import streak
 
 WORDS, WORD_PROBLEMS = load_words(paths.SEED / "kelimeler.csv")
 SENTENCES, SENTENCE_PROBLEMS = load_sentences(paths.SEED / "cumleler.csv")
@@ -194,6 +195,33 @@ class Lessons(unittest.TestCase):
         self.assertLess(worst, 10 * 60 + 30)
         self.assertLess(worst_due, 60)
         self.assertIsNotNone(finished)
+
+
+class Streak(unittest.TestCase):
+    def days(self, *back):
+        return {DAY - timedelta(n) for n in back}
+
+    def test_counting(self):
+        for back, expected in (
+            ((), (0, 0)),
+            ((0,), (1, 1)),
+            ((1,), (1, 1)),             # today is still open
+            ((2,), (0, 1)),             # yesterday was missed
+            ((0, 1, 2), (3, 3)),        # crosses the new year
+            ((1, 2, 3), (3, 3)),
+            ((0, 2, 3, 4, 5), (1, 4)),  # the longest lies in the past
+        ):
+            self.assertEqual(streak(self.days(*back), DAY), expected, back)
+
+    def test_only_finished_lessons_count(self):
+        store = Store(":memory:")
+        self.addCleanup(store.close)
+        store.save_day(DAY - timedelta(1), 300, 4, True)
+        store.save_day(DAY, 120, 0, False)
+        self.assertEqual(streak(store.finished_days(), DAY), (1, 1))
+        store.save_day(DAY, 400, 4, True)
+        store.save_day(DAY, 400, 4, False)  # finished stays finished
+        self.assertEqual(streak(store.finished_days(), DAY), (2, 2))
 
 
 if __name__ == "__main__":

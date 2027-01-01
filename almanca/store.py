@@ -79,6 +79,10 @@ class Store:
                               (day.isoformat(),)).fetchone()
         return Day(row[0], row[1], bool(row[2])) if row else Day()
 
+    def finished_days(self) -> set[date]:
+        rows = self.db.execute("SELECT gun FROM dersler WHERE tamam = 1")
+        return {date.fromisoformat(r[0]) for r in rows}
+
     def save_day(self, day: date, seconds, sentences, done):
         with self.db:
             # A finished day stays finished

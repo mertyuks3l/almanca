@@ -9,6 +9,7 @@ without showing a window (needs kwin).
 import os
 import sys
 import tempfile
+from datetime import date, timedelta
 from pathlib import Path
 
 os.environ["ALMANCA_VERI"] = tempfile.mkdtemp()
@@ -83,6 +84,10 @@ def check_heights(widget):
 
 
 def drive(window):
+    for back in (1, 2, 3, 5, 6):
+        window.store.save_day(date.today() - timedelta(days=back), 400, 4, True)
+    window.refresh_home()
+    assert window.streak_number.get_label() == "3"
     Gtk.Settings.get_default().set_property("gtk-enable-animations", False)
     p = window.lesson_page
     shot(window, "1-home")
@@ -141,6 +146,8 @@ def drive(window):
     assert (seen, asked, built) == (5, 6, 4), (seen, asked, built)
     shot(window, "8-done")
     window.show_home()
+    assert window.streak_number.get_label() == "4"
+    assert "4 gün" in window.longest.get_label()
     assert not window.start.get_visible()
     shot(window, "9-home-done")
 

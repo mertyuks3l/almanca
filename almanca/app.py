@@ -1,7 +1,7 @@
 """Window, home screen and end-of-lesson screen."""
 
 import os
-from datetime import date
+from datetime import date, timedelta
 
 import gi
 
@@ -14,8 +14,10 @@ from .content import load_sentences, load_words  # noqa: E402
 from .lesson import Lesson  # noqa: E402
 from .lesson_page import LessonPage, box, clear, german_label, label  # noqa: E402
 from .store import WORD, Store  # noqa: E402
+from .streak import streak  # noqa: E402
 
 APP_ID = "com.mert_yuksel.Almanca"
+WEEKDAYS = ("Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz")
 
 
 def page(*children):
@@ -59,6 +61,17 @@ class Window(Adw.ApplicationWindow):
         self.banner = Adw.Banner(button_label="Göster")
         self.banner.connect("button-clicked", lambda _: self.show_problems())
 
+        self.streak_number = label("", "streak")
+        self.streak_text = label("", "title-4")
+        self.longest = label("", "dim-label")
+        self.week = box(vertical=False, spacing=6, homogeneous=True)
+        series = box(
+            box(self.streak_number,
+                box(self.streak_text, self.longest, spacing=2, valign=Gtk.Align.CENTER),
+                vertical=False, spacing=16),
+            self.week, spacing=14)
+        series.add_css_class("panel")
+
         self.today_title = label("", "title-2")
         self.today_text = label()
         self.start = main_button("Derse başla", self.start_lesson)
@@ -68,7 +81,7 @@ class Window(Adw.ApplicationWindow):
         self.words_bar = Gtk.ProgressBar()
         known = box(self.words_text, self.words_bar, spacing=10)
         known.add_css_class("panel")
-        self.home = box(today, known, spacing=18)
+        self.home = box(series, today, known, spacing=18)
 
         self.lesson_page = LessonPage()
         self.lesson_page.connect("finished", lambda _: self.show_done())
@@ -112,6 +125,7 @@ class Window(Adw.ApplicationWindow):
         self.banner.set_revealed(bool(self.problems))
 
         day = date.today()
+        self.refresh_streak(day)
         self.lesson = Lesson(self.store, words, sentences, day)
         state = self.store.day(day)
         nothing = self.lesson.is_empty and not (words or sentences)
@@ -136,6 +150,28 @@ class Window(Adw.ApplicationWindow):
         seen = len(self.store.cards(WORD).keys() & {w.id for w in words})
         self.words_text.set_label(f"Gördüğün kelimeler: {seen} / {len(words)}")
         self.words_bar.set_fraction(seen / len(words) if words else 0)
+
+    def refresh_streak(self, today):
+        days = self.store.finished_days()
+        current, longest = streak(days, today)
+        self.streak_number.set_label(str(current))
+        self.streak_text.set_label(
+            "günlük seri" if today in days
+            else "günlük seri. Bugünkü dersle devam eder." if current
+            else "Seri bugünkü dersle başlar.")
+        self.longest.set_label(f"En uzun seri: {longest} gün")
+        clear(self.week)
+        for back in range(6, -1, -1):
+            day = today - timedelta(days=back)
+            done = day in days
+            cell = box(label(WEEKDAYS[day.weekday()], "caption", center=True),
+                       label("✓" if done else "·", "heading", center=True), spacing=2)
+            cell.add_css_class("day")
+            if done:
+                cell.add_css_class("done")
+            if not back:
+                cell.add_css_class("today")
+            self.week.append(cell)
 
     def open_file(self, file):
         def opened(launcher, result):
@@ -171,6 +207,9 @@ class Window(Adw.ApplicationWindow):
         minutes = max(1, round(lesson.seconds / 60))
         self.done.append(label(f"{lesson.asked} sorudan {lesson.right} doğru, {minutes} dakika."
                                if lesson.asked else "Bugünlük bu kadar."))
+        current, longest = streak(self.store.finished_days(), lesson.today)
+        record = ", en uzun serin!" if current == longest and current > 1 else "."
+        self.done.append(label(f"{current} günlük seri{record}", "title-3"))
         if lesson.missed:
             missed = box(label("Bunlar yarın yine gelecek", "heading"), spacing=10)
             missed.add_css_class("panel")
