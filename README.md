@@ -112,16 +112,34 @@ kelime başa döner, aynı derste bir kez daha ve ertesi gün yine sorulur.
 
 | | Kelime | Cümle | Tabir | Dilbilgisi | Diyalog |
 | --- | --- | --- | --- | --- | --- |
-| **A1** | 329 | 85 | 94 | 10 konu, 80 soru | 15 |
-| **A2** | 332 | 80 | 50 | 10 konu, 80 soru | 10 |
-| **B1** | 313 | 80 | 50 | 10 konu, 80 soru | 10 |
-| **B2** | 308 | 80 | 50 | 10 konu, 80 soru | 10 |
+| **A1** | 472 | 83 | 94 | 10 konu, 80 soru | 15 |
+| **A2** | 254 | 79 | 50 | 10 konu, 80 soru | 10 |
+| **B1** | 240 | 86 | 50 | 10 konu, 80 soru | 10 |
+| **B2** | 315 | 80 | 50 | 10 konu, 80 soru | 10 |
 
 Yeni kelimeler ve serbest çalışma seçtiğin seviyeden gelir. Öğrendiğin kelimelerin tekrarı hangi
 seviyeden olursa olsun sürer. Seri ve 10 dakika sınırı ortaktır; günde en fazla 5 yeni kelime,
 seviye değiştirsen de aynıdır.
 
 Listeler bir seviyenin tamamı değil, sık kullanılan bir başlangıçtır.
+
+### Listeler nereden geliyor, neyle kontrol edildi?
+
+Kelimeler, cümleler, çeviriler ve açıklamalar bu uygulama için yapay zekâ yardımıyla yazıldı;
+bir sözlükten ya da sınav listesinden kopyalanmadı.
+
+| Ne | Neyle karşılaştırıldı |
+| --- | --- |
+| A1, A2, B1 kelimelerinin seviyesi | Goethe-Institut'un A1, A2 ve B1 sınav kelime listeleri |
+| B2 kelimelerinin seviyesi | Karşılaştırılmadı, tahmin. Bildiğimiz bir Goethe B2 listesi yok |
+| Artikeller ve çoğullar | Almanca Wiktionary |
+| Almanca cümleler | LanguageTool (dilbilgisi denetleyicisi) |
+| Türkçe çeviriler, açıklamalar, yanlış seçenekler | **Kontrol edilmedi** |
+
+Goethe listelerinde geçen bir kelime, geçtiği en düşük seviyeye kondu. O listelerde hiç olmayan
+ama bilinen bir kelimeden türeyen birkaç kelime (möglich → unmöglich) yerinde bırakıldı. "Katze" de bilerek A1'de tutuldu. Cümle,
+tabir, dilbilgisi ve diyalogların seviyesi karşılaştırılmadı. Uygulamanın Goethe-Institut ile bir
+bağlantısı yoktur. Hata görürsen issue aç.
 
 ## Serbest çalışma
 
@@ -217,9 +235,6 @@ konuşma sırasıyla yazılır. `kisi` sütununda `ben` yazan satırları sen s�
 zorunludur.
 
 Dönüşlü fiili `sich` ile yaz (`sich freuen`); `kelimeler` sütununda yalnızca `freuen` yeter.
-
-Listeleri Almanca bilen biri henüz kontrol etmedi. Artikeller ve çoğullar Wiktionary ile, cümleler LanguageTool ile karşılaştırıldı; çeviriler ve açıklamalar
-karşılaştırılmadı. Hata görürsen issue aç.
 
 Yeni kelimeler dosyadaki sırayla gelir. Virgül içeren metni tırnak içine al.
 

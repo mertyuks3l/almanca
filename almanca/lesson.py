@@ -52,6 +52,8 @@ class Lesson:
         cards = store.cards(WORD)
         every_word = [*words, *other_words]
         self.words = {w.id: w for w in every_word}
+        # Words a sentence borrows from another level don't hold it back
+        self.borrowed = {key for w in other_words for key in w.keys}
         due = [w for w in every_word if w.id in cards and cards[w.id].due <= today]
         reviewed = sum(c.last == today != c.first for c in cards.values())
         # Extra words from free practice don't use up the daily ones
@@ -134,7 +136,7 @@ class Lesson:
         """Sentences made of words already seen: half reviews, half new ones.
         If there aren't enough, those with the fewest unknown words fill in."""
         cards = self.store.cards(SENTENCE)
-        seen = set()
+        seen = set(self.borrowed)
         for id in self.store.cards(WORD):
             if id in self.words:
                 seen.update(self.words[id].keys)

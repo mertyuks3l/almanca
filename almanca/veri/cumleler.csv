@@ -36,7 +36,6 @@ numara,turkce,almanca,kelimeler,aciklama
 35,Balık ve pilav yiyoruz.,Wir essen Fisch und Reis.|Wir essen Reis und Fisch.,Fisch Reis essen wir,Genel olarak bir yiyecekten söz ederken artikel gerekmez.
 36,Ev büyük.,Das Haus ist groß.,Haus groß sein,Sıfat fiilden sonra gelirse ek almaz: ist groß.
 37,Köpeğim küçük.,Mein Hund ist klein.,Hund klein sein,der Hund → mein Hund.
-38,Çorba çok sıcak.,Die Suppe ist sehr heiß.,Suppe heiß sein,sehr = çok (sıfatı güçlendirir).
 39,Su soğuk.,Das Wasser ist kalt.,Wasser kalt sein,Belirli bir su olduğu için artikel gerekir: das Wasser.
 40,Almanca öğreniyorum.,Ich lerne Deutsch.,lernen Deutsch,Dil adları artikelsiz kullanılır: Deutsch lernen.
 41,Almanca konuşuyor musunuz? (resmî),Sprechen Sie Deutsch?,sprechen Deutsch,"Evet/hayır sorusunda fiil başa gelir. Resmî ""siz"" = Sie, hep büyük harfle."
@@ -82,5 +81,4 @@ numara,turkce,almanca,kelimeler,aciklama
 81,Pencereyi açabilir misin?,Kannst du das Fenster öffnen?|Kannst du das Fenster aufmachen?,können Fenster öffnen du,Mastar sona gider: ... öffnen.
 82,"Hesap, lütfen.","Die Rechnung, bitte.|Bitte die Rechnung.",Rechnung bitte,Restoranda hesap istemek için yeterli.
 83,Bir bardak su istiyorum.,Ich möchte ein Glas Wasser.|Ich hätte gern ein Glas Wasser.|Ich hätte gerne ein Glas Wasser.|Ich will ein Glas Wasser.,möchten Glas Wasser,"""bir bardak su"" = ein Glas Wasser, araya kelime girmez."
-84,Açım.,Ich bin hungrig.|Ich habe Hunger.,hungrig sein,Almanlar daha çok Ich habe Hunger. der.
 85,Seni seviyorum.,Ich liebe dich.,lieben,"dich = seni (Akkusativ), dir = sana (Dativ)."

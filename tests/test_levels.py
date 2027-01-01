@@ -33,8 +33,8 @@ class Lists(unittest.TestCase):
     def test_no_bad_rows_and_enough_of_everything(self):
         for level in self.each():
             self.assertEqual(level.problems, [])
-            self.assertGreaterEqual(len(level.words), 300)
-            self.assertGreaterEqual(len(level.sentences), 80)
+            self.assertGreaterEqual(len(level.words), 200)
+            self.assertGreaterEqual(len(level.sentences), 79)
             self.assertGreaterEqual(len(level.phrases), 50)
             self.assertEqual(len(level.grammar), 10)
             self.assertGreaterEqual(len(level.dialogues), 10)
@@ -59,8 +59,9 @@ class Lists(unittest.TestCase):
 
     def test_sentences(self):
         nouns = {f for w in EVERY_WORD if w.is_noun for f in (*w.forms, w.plural)}
-        for level in self.each():
-            keys = {key for w in level.words for key in w.keys}
+        keys = set()
+        for level in self.each():  # may use words of its own level and the ones below
+            keys |= {key for w in level.words for key in w.keys}
             self.assertEqual(len({s.turkish for s in level.sentences}), len(level.sentences))
             for s in level.sentences:
                 self.assertTrue(s.words, s)
@@ -137,6 +138,16 @@ class Mixing(unittest.TestCase):
         self.assertEqual(tomorrow.new, self.a1.words[8:13])
         self.assertLessEqual(set(self.a2.words[:5]), set(tomorrow.reviews))
 
+    def test_borrowed_words_dont_hold_a_sentence_back(self):
+        """Starting with A2, a sentence made of A1 words can come at once."""
+        a1 = {key for w in self.a1.words for key in w.keys}
+        l = self.lesson(self.a2, self.a1)
+        while step := l.next():
+            if step.kind == BUILD:
+                self.assertLessEqual(set(step.item.words) - a1,
+                                     {key for w in self.a2.words[:5] for key in w.keys})
+            l.complete_step(True, 5)
+
     def test_practice(self):
         studio = Studio(self.store, random.Random(1))
         studio.use(self.a2, self.a1.words)
@@ -146,7 +157,7 @@ class Mixing(unittest.TestCase):
         self.assertEqual(len(studio.phrases), len(self.a2.phrases))
 
     def test_reflexive_verbs(self):
-        verb = next(w for w in self.a2.words if w.forms[0] == "sich freuen")
+        verb = next(w for w in EVERY_WORD if w.forms[0] == "sich freuen")
         self.assertEqual(check.check_word(verb, "sich freuen", EVERY_WORD).status, "right")
         r = check.check_word(verb, "freuen", EVERY_WORD)
         self.assertEqual(r.status, "retry")

@@ -141,12 +141,13 @@ def check_word(word, answer: str, all_words=()) -> Result:
                   and given in [fold(f) for f in w.forms]]
         if any(w.meanings & word.meanings for w in others):
             return Result(RETRY, "Bu da benzer anlama geliyor ama başka bir kelime arıyoruz.")
+        # Before the next rule: schon for schön is a word of its own
+        if any(_umlaut_missing(given, f) for f in word.forms):
+            return Result(RETRY, "Çok yakın: bir harfin üstünde noktalar olmalı (ä ö ü).")
         if others:
             return Result(WRONG)
         if word.plural and given == fold(word.plural):
             return Result(RETRY, "Bu çoğul hali. Tekilini yaz.")
-        if any(_umlaut_missing(given, f) for f in word.forms):
-            return Result(RETRY, "Çok yakın: bir harfin üstünde noktalar olmalı (ä ö ü).")
         if word.kind == "fiil" and any(_other_form(given, t) for t in targets):
             return Result(RETRY, "Çok yakın: fiilin mastar halini yaz (-en).")
         if f"sich {given}" in targets:

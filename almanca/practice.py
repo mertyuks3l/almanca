@@ -180,7 +180,8 @@ class Studio:
             for w in picked])
 
     def sentence_round(self):
-        seen = {key for w in self.seen_words() for key in w.keys}
+        # Words of the other levels count as known, as in the daily lesson
+        seen = {key for w in [*self.seen_words(), *self.other_words] for key in w.keys}
         cards = self.store.cards(SENTENCE)
         picked = self._pick(SENTENCE, self.sentences, 8,
                             lambda s: (sum(w not in seen for w in s.words), s.id in cards))
