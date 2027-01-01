@@ -1,0 +1,111 @@
+numara,konu,soru,cevap,yanlis,turkce,aciklama
+1,sein ve haben,,,,,"sein = olmak: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind"
+2,sein ve haben,,,,,"haben = sahip olmak: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben"
+3,sein ve haben,,,,,Yaş sein ile söylenir: Ich bin 20 Jahre alt. Açlık ve zaman haben ile: Ich habe Hunger. Ich habe Zeit.
+4,sein ve haben,Ich ___ müde.,bin,ist|habe,Yorgunum.,ich → bin
+5,sein ve haben,Du ___ nett.,bist,bin|hast,Sen naziksin.,du → bist
+6,sein ve haben,Das Haus ___ groß.,ist,hat|bist,Ev büyük.,das Haus = es → ist
+7,sein ve haben,Wir ___ in Berlin.,sind,haben|seid,Berlin'deyiz.,wir → sind
+8,sein ve haben,Ich ___ einen Hund.,habe,bin|hat,Bir köpeğim var.,ich → habe
+9,sein ve haben,Du ___ Zeit.,hast,hat|bist,Zamanın var.,du → hast
+10,sein ve haben,Er ___ ein Auto.,hat,ist|habe,Onun bir arabası var.,er → hat
+11,sein ve haben,Ich ___ 20 Jahre alt.,bin,habe|hat,20 yaşındayım.,Yaş sein ile söylenir; İngilizcedeki I am gibi.
+12,Düzenli fiil çekimi,,,,,"Mastardan -en ekini at, kökü bul: lernen → lern"
+13,Düzenli fiil çekimi,,,,,"ich lerne, du lernst, er/sie/es lernt, wir lernen, ihr lernt, sie/Sie lernen"
+14,Düzenli fiil çekimi,,,,,"Kök -t ya da -d ile biterse araya e girer: du arbeitest, er arbeitet"
+15,Düzenli fiil çekimi,Ich ___ Deutsch. (lernen),lerne,lernst|lernt,Almanca öğreniyorum.,ich → -e
+16,Düzenli fiil çekimi,Du ___ Deutsch. (lernen),lernst,lerne|lernt,Almanca öğreniyorsun.,du → -st
+17,Düzenli fiil çekimi,Meine Schwester ___ Tee. (trinken),trinkt,trinke|trinken,Kız kardeşim çay içiyor.,meine Schwester = sie (tekil) → -t
+18,Düzenli fiil çekimi,Wir ___ in Ankara. (wohnen),wohnen,wohnt|wohne,Ankara'da oturuyoruz.,wir → mastarla aynı
+19,Düzenli fiil çekimi,Die Kinder ___ im Park. (spielen),spielen,spielt|spielst,Çocuklar parkta oynuyor.,die Kinder = sie (çoğul) → -en
+20,Düzenli fiil çekimi,Er ___ heute. (arbeiten),arbeitet,arbeite|arbeiten,Bugün çalışıyor.,"Kök -t ile bitiyor, araya e girer: arbeit-e-t"
+21,Düzenli fiil çekimi,___ du Kaffee? (trinken),Trinkst,Trinkt|Trinken,Kahve içiyor musun?,du → -st. Evet/hayır sorusunda fiil başa gelir.
+22,Düzenli fiil çekimi,Woher ___ Sie? (kommen),kommen,kommt|kommst,Nereden geliyorsunuz? (resmî),Resmî Sie → mastarla aynı
+23,Ünlüsü değişen fiiller,,,,,Bazı fiillerde yalnızca du ve er/sie/es biçiminde ünlü değişir. ich ve wir değişmez.
+24,Ünlüsü değişen fiiller,,,,,"e → i: essen (er isst), sprechen (er spricht), geben (er gibt)"
+25,Ünlüsü değişen fiiller,,,,,"e → ie: lesen (er liest), sehen (er sieht)"
+26,Ünlüsü değişen fiiller,,,,,"a → ä: fahren (er fährt), schlafen (er schläft)"
+27,Ünlüsü değişen fiiller,Er ___ Deutsch. (sprechen),spricht,sprecht|spreche,Almanca konuşuyor.,"sprechen: du sprichst, er spricht"
+28,Ünlüsü değişen fiiller,Du ___ ein Buch. (lesen),liest,lest|lese,Bir kitap okuyorsun.,"lesen: du liest, er liest"
+29,Ünlüsü değişen fiiller,Meine Mutter ___ einen Apfel. (essen),isst,esst|esse,Annem bir elma yiyor.,"essen: du isst, er/sie isst"
+30,Ünlüsü değişen fiiller,Der Bus ___ um acht. (fahren),fährt,fahrt|fahre,Otobüs sekizde kalkıyor.,"fahren: du fährst, er fährt"
+31,Ünlüsü değişen fiiller,Das Baby ___. (schlafen),schläft,schlaft|schlafe,Bebek uyuyor.,"schlafen: du schläfst, er schläft"
+32,Ünlüsü değişen fiiller,Ich ___ mit dem Zug. (fahren),fahre,fähre|fährst,Trenle gidiyorum.,ich biçiminde ünlü değişmez.
+33,Ünlüsü değişen fiiller,Er ___ mir das Buch. (geben),gibt,gebt|gebe,Bana kitabı veriyor.,"geben: du gibst, er gibt"
+34,Ünlüsü değişen fiiller,___ du das Haus? (sehen),Siehst,Sehst|Sieht,Evi görüyor musun?,"sehen: du siehst, er sieht"
+35,Akkusativ: der → den,,,,,Fiilin etkilediği nesne Akkusativ olur: Ich sehe den Hund (köpeği görüyorum).
+36,Akkusativ: der → den,,,,,"Yalnızca der değişir: der → den, ein → einen, kein → keinen, mein → meinen"
+37,Akkusativ: der → den,,,,,die ve das aynı kalır: Ich sehe die Katze. Ich sehe das Haus.
+38,Akkusativ: der → den,Ich sehe ___ Hund. (der),den,der|dem,Köpeği görüyorum.,der Hund → den Hund
+39,Akkusativ: der → den,Ich habe ___ Bruder. (ein + der Bruder),einen,ein|eine,Bir erkek kardeşim var.,der Bruder → einen Bruder
+40,Akkusativ: der → den,Ich kaufe ___ Brot. (das),das,den|der,Ekmeği satın alıyorum.,das değişmez.
+41,Akkusativ: der → den,Er hat ___ Katze. (ein + die Katze),eine,einen|ein,Bir kedisi var.,"die Katze → eine Katze, değişmez."
+42,Akkusativ: der → den,Wir brauchen ___ Tisch. (ein + der Tisch),einen,ein|eine,Bir masaya ihtiyacımız var.,der Tisch → einen Tisch
+43,Akkusativ: der → den,Ich lese ___ Buch. (ein + das Buch),ein,einen|eine,Bir kitap okuyorum.,"das Buch → ein Buch, değişmez."
+44,Akkusativ: der → den,Ich suche ___ Koffer. (mein + der Koffer),meinen,mein|meine,Bavulumu arıyorum.,der Koffer → meinen Koffer
+45,Akkusativ: der → den,___ Hund trinkt Wasser. (der),Der,Den|Dem,Köpek su içiyor.,"Köpek burada özne, özne değişmez: der."
+46,kein ve nicht,,,,,"Almancada iki olumsuz var. kein isimlerin önüne gelir, ein gibi çekilir: kein Auto, keine Zeit, keinen Hund"
+47,kein ve nicht,,,,,"nicht geri kalan her şey içindir: fiil (Ich komme nicht), sıfat (nicht gut), belirli isim (nicht mein Buch)"
+48,kein ve nicht,Ich habe ___ Zeit.,keine,nicht|kein,Zamanım yok.,die Zeit → keine Zeit
+49,kein ve nicht,Das ist ___ gut.,nicht,kein|keine,Bu iyi değil.,gut bir sıfat → nicht
+50,kein ve nicht,Ich trinke ___ Kaffee.,keinen,nicht|kein,Kahve içmiyorum.,"der Kaffee, Akkusativ → keinen Kaffee"
+51,kein ve nicht,Ich verstehe dich ___.,nicht,kein|keinen,Seni anlamıyorum.,"Fiil olumsuz → nicht, sonda"
+52,kein ve nicht,Er ist ___ müde.,nicht,kein|keinen,Yorgun değil.,müde bir sıfat → nicht
+53,kein ve nicht,Wir haben ___ Auto.,kein,nicht|keine,Arabamız yok.,das Auto → kein Auto
+54,kein ve nicht,Das ist ___ mein Buch.,nicht,kein|keine,Bu benim kitabım değil.,mein ile belirli isim → nicht
+55,kein ve nicht,Sie hat ___ Kinder.,keine,nicht|kein,Onun çocuğu yok.,Çoğulda hep keine
+56,Kelime sırası,,,,,Düz cümlede çekimli fiil hep 2. sıradadır: Ich gehe heute nach Hause.
+57,Kelime sırası,,,,,Başa zaman ya da yer gelirse özne fiilin arkasına geçer: Heute gehe ich nach Hause.
+58,Kelime sırası,,,,,Evet/hayır sorusunda fiil başa gelir: Kommst du? Soru kelimesi varsa fiil onun ardından: Wann kommst du?
+59,Kelime sırası,Heute ___ nach Hause. (ich gehe),gehe ich,ich gehe|gehen ich,Bugün eve gidiyorum.,"Heute 1., fiil 2., özne 3. sırada."
+60,Kelime sırası,Am Montag ___. (ich arbeite),arbeite ich,ich arbeite|arbeiten ich,Pazartesi çalışıyorum.,"Am Montag tek parça sayılır, fiil 2. sıradadır."
+61,Kelime sırası,___ aus der Türkei? (du kommst),Kommst du,Kommen du|Du kommen,Türkiye'den mi geliyorsun?,Evet/hayır sorusu fiille başlar.
+62,Kelime sırası,Wo ___? (du wohnst),wohnst du,du wohnst|wohnen du,Nerede oturuyorsun?,Soru kelimesinden sonra fiil gelir.
+63,Kelime sırası,Morgen ___ ins Kino. (wir gehen),gehen wir,wir gehen|gehe wir,Yarın sinemaya gidiyoruz.,"Morgen başta, özne fiilin arkasında."
+64,Kelime sırası,Jetzt ___ Deutsch. (ich lerne),lerne ich,ich lerne|lernen ich,Şimdi Almanca öğreniyorum.,"Jetzt başta, özne fiilin arkasında."
+65,Kelime sırası,Wann ___? (der Bus kommt),kommt der Bus,der Bus kommt|kommen der Bus,Otobüs ne zaman geliyor?,"Soru kelimesi, fiil, özne."
+66,Kelime sırası,Im Winter ___ kalt. (es ist),ist es,es ist|sind es,Kışın hava soğuktur.,"Im Winter tek parça, fiil 2. sırada."
+67,"können, müssen, wollen",,,,,Bu fiiller asıl fiille birlikte kullanılır. Asıl fiil mastar halinde cümlenin sonuna gider: Ich kann gut schwimmen.
+68,"können, müssen, wollen",,,,,"ich ve er/sie/es aynıdır ve -t almaz: ich kann, er kann. du: du kannst"
+69,"können, müssen, wollen",,,,,"können → kann, müssen → muss, wollen → will, dürfen → darf, sollen → soll, möchten → möchte"
+70,"können, müssen, wollen",Ich ___ schwimmen. (können),kann,können|kannt,Yüzebilirim.,"ich kann, du kannst, er kann"
+71,"können, müssen, wollen",Er ___ heute arbeiten. (müssen),muss,musst|müsst,Bugün çalışmak zorunda.,"er muss, -t yok"
+72,"können, müssen, wollen",Du ___ hier nicht rauchen. (dürfen),darfst,dürfst|darf,Burada sigara içemezsin (yasak).,nicht dürfen = izinli olmamak
+73,"können, müssen, wollen",Wir ___ ins Kino gehen. (wollen),wollen,will|wollt,Sinemaya gitmek istiyoruz.,wir → mastarla aynı
+74,"können, müssen, wollen",Ich möchte einen Kaffee ___. (trinken),trinken,trinke|trinkt,Bir kahve içmek istiyorum.,"İkinci fiil mastar, en sonda"
+75,"können, müssen, wollen",Kannst du mir ___? (helfen),helfen,hilfst|helfe,Bana yardım edebilir misin?,"İkinci fiil mastar, en sonda"
+76,"können, müssen, wollen",Er ___ Arzt werden. (wollen),will,wollt|wollen,Doktor olmak istiyor.,"er will. Gelecek zaman değil, istek."
+77,"können, müssen, wollen",___ ich das Fenster öffnen? (dürfen),Darf,Dürfen|Darfst,Pencereyi açabilir miyim? (izin),Kibarca izin istemek: Darf ich ...?
+78,"mit, aus, zu: Dativ",,,,,"aus, bei, mit, nach, von, zu edatlarından sonra hep Dativ gelir."
+79,"mit, aus, zu: Dativ",,,,,"der → dem, das → dem, die → der, çoğul die → den"
+80,"mit, aus, zu: Dativ",,,,,"Kısalmalar: zu dem = zum, zu der = zur, bei dem = beim, von dem = vom"
+81,"mit, aus, zu: Dativ",Ich fahre mit ___ Bus. (der),dem,den|der,Otobüsle gidiyorum.,der Bus → mit dem Bus
+82,"mit, aus, zu: Dativ",Ich fahre mit ___ Auto. (das),dem,das|den,Arabayla gidiyorum.,das Auto → mit dem Auto
+83,"mit, aus, zu: Dativ",Sie kommt aus ___ Türkei. (die),der,die|dem,Türkiye'den geliyor.,die Türkei → aus der Türkei
+84,"mit, aus, zu: Dativ",Ich gehe ___ Arzt. (zu + der Arzt),zum|zu dem,zur|zu den,Doktora gidiyorum.,zu dem = zum
+85,"mit, aus, zu: Dativ",Ich gehe ___ Schule. (zu + die Schule),zur|zu der,zum|zu die,Okula gidiyorum.,zu der = zur
+86,"mit, aus, zu: Dativ","Ich wohne bei ___ Eltern. (mein, çoğul)",meinen,meine|meiner,Annemlerin yanında oturuyorum.,Çoğul Dativ: -en
+87,"mit, aus, zu: Dativ",Er spricht mit ___ Frau. (die),der,die|dem,Kadınla konuşuyor.,die Frau → mit der Frau
+88,"mit, aus, zu: Dativ",Ich bin ___ Arzt. (bei + der Arzt),beim|bei dem,bei der|bei den,Doktordayım.,bei dem = beim
+89,"mein, dein, sein, ihr",,,,,"mein = benim, dein = senin, sein = onun (erkek), ihr = onun (kadın) / onların, unser = bizim, Ihr = sizin (resmî)"
+90,"mein, dein, sein, ihr",,,,,"die isimlerde ve çoğulda sonuna -e gelir: mein Vater, meine Mutter, meine Kinder"
+91,"mein, dein, sein, ihr",,,,,Akkusativ'de der isimlerde -en: Ich liebe meinen Hund.
+92,"mein, dein, sein, ihr",Das ist ___ Vater. (benim),mein,meine|meinen,Bu benim babam.,der Vater → mein Vater
+93,"mein, dein, sein, ihr",Das ist ___ Mutter. (benim),meine,mein|meiner,Bu benim annem.,die Mutter → meine Mutter
+94,"mein, dein, sein, ihr",Wie ist ___ Name? (senin),dein,deine|deinen,Adın ne?,der Name → dein Name
+95,"mein, dein, sein, ihr","Er liebt ___ Frau. (onun, erkeğin)",seine,sein|ihre,Karısını seviyor.,"Sahibi erkek → sein, die Frau → seine"
+96,"mein, dein, sein, ihr","Sie liebt ___ Hund. (onun, kadının)",ihren,ihr|seinen,Köpeğini seviyor.,"Sahibi kadın → ihr, der Hund Akkusativ → ihren"
+97,"mein, dein, sein, ihr",___ Kinder sind klein. (bizim),Unsere,Unser|Unseren,Bizim çocuklarımız küçük.,Çoğul → -e
+98,"mein, dein, sein, ihr",Wo sind ___ Schuhe? (benim),meine,mein|meinen,Ayakkabılarım nerede?,Çoğul → -e
+99,"mein, dein, sein, ihr","Wie ist ___ Name? (sizin, resmî)",Ihr,Ihre|Ihren,Adınız ne?,"Resmî sizin = Ihr, hep büyük harfle"
+100,Çoğul,,,,,Tek bir kural yok ama çoğulun artikeli hep die.
+101,Çoğul,,,,,"Sık görülen ekler: -e (Hunde), -er ve noktalar (Häuser), -n / -en (Katzen, Frauen), -s (Autos), ek yok (Lehrer)"
+102,Çoğul,,,,,Güvenilir ipucu: -e ile biten die isimleri neredeyse hep -n alır: die Lampe → die Lampen
+103,Çoğul,Ich habe zwei ___. (die Katze),Katzen,Katze|Katzes,İki kedim var.,-e ile biten die isim → -n
+104,Çoğul,Wir haben drei ___. (das Kind),Kinder,Kinds|Kinden,Üç çocuğumuz var.,das Kind → die Kinder
+105,Çoğul,Er hat zwei ___. (das Auto),Autos,Autoen|Autoe,İki arabası var.,Yabancı kökenli kelimeler çoğu kez -s alır.
+106,Çoğul,Hier sind viele ___. (der Hund),Hunde,Hunds|Hünde,Burada çok köpek var.,der Hund → die Hunde
+107,Çoğul,Die ___ sind alt. (das Haus),Häuser,Hauser|Hausen,Evler eski.,das Haus → die Häuser
+108,Çoğul,Ich kaufe vier ___. (der Apfel),Äpfel,Apfels|Apfeln,Dört elma alıyorum.,der Apfel → die Äpfel
+109,Çoğul,Die ___ sind nett. (der Lehrer),Lehrer,Lehrers|Lehreren,Öğretmenler nazik.,-er ile biten der isimler çoğu kez değişmez.
+110,Çoğul,Ich kenne drei ___. (die Frau),Frauen,Fraue|Fraus,Üç kadın tanıyorum.,die Frau → die Frauen

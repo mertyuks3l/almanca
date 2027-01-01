@@ -11,16 +11,17 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk  # noqa: E402
 
 from . import APP_ID, paths, reminder  # noqa: E402
-from .content import load_phrases, load_sentences, load_words  # noqa: E402
+from .content import load_grammar, load_phrases, load_sentences, load_words  # noqa: E402
 from .lesson import Lesson  # noqa: E402
 from .lesson_page import LessonPage, box, clear, german_label, label  # noqa: E402
-from .practice import PHRASE, Studio  # noqa: E402
+from .practice import GRAMMAR, PHRASE, Studio  # noqa: E402
 from .store import WORD, Store  # noqa: E402
 from .streak import streak  # noqa: E402
 
 LISTS = (("Kelime listesini düzenle", "kelimeler"),
          ("Cümle listesini düzenle", "cumleler"),
-         ("Tabir listesini düzenle", "tabirler"))
+         ("Tabir listesini düzenle", "tabirler"),
+         ("Dilbilgisi listesini düzenle", "dilbilgisi"))
 WEEKDAYS = ("Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz")
 
 
@@ -243,6 +244,9 @@ class Window(Adw.ApplicationWindow):
         self.problems += more
         self.studio.phrases, more = load_phrases(paths.data_dir() / "tabirler.csv")
         self.problems += more
+        self.studio.gaps, self.studio.grammar, more = load_grammar(
+            paths.data_dir() / "dilbilgisi.csv")
+        self.problems += more
 
     def refresh_streak(self, today):
         days = self.store.finished_days()
@@ -300,6 +304,7 @@ class Window(Adw.ApplicationWindow):
             ("Kelime ve cümle", "Zor kelimeler, der/die/das, ek cümleler, yeni kelimeler",
              self.word_section),
             ("Tabirler", "Kalıplar ve deyimler, konu konu", self.phrase_section),
+            ("Dilbilgisi", "Kısa anlatım, ardından boşluk doldurma", self.grammar_section),
         )
 
     def show_section(self, section):
@@ -348,6 +353,16 @@ class Window(Adw.ApplicationWindow):
             rows.append(list_row(topic, self.count_text(PHRASE, items), lambda topic=topic:
                                  self.start_round(lambda: studio.phrase_round(topic))))
         return "Tabirler", "Önce tanırsın, sonra kutucuklarla kurar, en sonunda yazarsın.", rows
+
+    def grammar_section(self):
+        studio = self.studio
+        rows = []
+        for topic in studio.grammar:
+            items = [g for g in studio.gaps if g.topic == topic]
+            rows.append(list_row(topic, self.count_text(GRAMMAR, items), lambda topic=topic:
+                                 self.start_round(lambda: studio.grammar_round(topic)),
+                                 bool(items)))
+        return "Dilbilgisi", "Kolaydan zora. İlk turda seçersin, sonra yazarsın.", rows
 
     def start_round(self, build):
         self.round = build

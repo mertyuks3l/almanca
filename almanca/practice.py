@@ -16,6 +16,7 @@ from .store import SENTENCE, WORD
 
 QUESTION = "question"
 PHRASE = "tabir"
+GRAMMAR = "dilbilgisi"
 ROUND = 10
 NEW_WORDS = 5
 
@@ -100,6 +101,7 @@ class Studio:
         self.store, self.rng = store, rng
         self.asked = Counter()
         self.words, self.sentences, self.phrases = [], [], []
+        self.gaps, self.grammar = [], {}  # questions, and the text of each topic
 
     def _round(self, title, steps):
         for step in steps:
@@ -219,3 +221,24 @@ class Studio:
             id=phrase.id, title="Almancası hangisi?", prompt=phrase.turkish,
             answers=phrase.answers, options=(phrase.answers[0], *(p.answers[0] for p in wrong)),
             note=phrase.note, turkish=phrase.turkish)
+
+    # --- grammar ---
+
+    def grammar_round(self, topic):
+        """The explanation, then gaps: chosen the first time, typed later."""
+        items = [g for g in self.gaps if g.topic == topic]
+        old, new = self._due_and_new(GRAMMAR, items, ROUND, ROUND, ROUND)
+        cards = self.store.cards(GRAMMAR)
+        asked = (old + new)[:ROUND]
+        self.rng.shuffle(asked)
+        steps = [Step(SHOW, Info("Konu", topic, note=self.grammar[topic]), deck=GRAMMAR)] \
+            if self.grammar.get(topic) else []
+        for gap in asked:
+            typed = gap.id in cards and cards[gap.id].box > 0
+            steps.append(Step(QUESTION, Question(
+                id=gap.id, title="Boşluğa ne gelir? Yaz" if typed else "Boşluğa ne gelir?",
+                prompt=gap.question, hint=gap.turkish, answers=gap.answers,
+                options=(gap.answers[0], *gap.wrong), note=gap.note,
+                solution=gap.solution, turkish=gap.turkish),
+                typed=typed, new=gap in new, deck=GRAMMAR))
+        return self._round(topic, steps)

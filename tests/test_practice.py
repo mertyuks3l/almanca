@@ -1,16 +1,19 @@
 import random
+import tempfile
 import unittest
 from datetime import date, timedelta
+from pathlib import Path
 
 from almanca import check, paths
-from almanca.content import load_phrases, load_sentences, load_words
+from almanca.content import load_grammar, load_phrases, load_sentences, load_words
 from almanca.lesson import Lesson
-from almanca.practice import PHRASE, Studio
+from almanca.practice import GRAMMAR, PHRASE, Studio
 from almanca.store import SENTENCE, WORD, Store
 
 WORDS = load_words(paths.SEED / "kelimeler.csv")[0]
 SENTENCES = load_sentences(paths.SEED / "cumleler.csv")[0]
 PHRASES, PHRASE_PROBLEMS = load_phrases(paths.SEED / "tabirler.csv")
+GAPS, GRAMMAR_TEXT, GRAMMAR_PROBLEMS = load_grammar(paths.SEED / "dilbilgisi.csv")
 TODAY = date.today()
 TOMORROW = TODAY + timedelta(1)
 
@@ -30,6 +33,7 @@ class Base(unittest.TestCase):
         self.studio = Studio(self.store, random.Random(3))
         self.studio.words, self.studio.sentences = WORDS, SENTENCES
         self.studio.phrases = PHRASES
+        self.studio.gaps, self.studio.grammar = GAPS, GRAMMAR_TEXT
 
     def know(self, count, box=1, last=TODAY - timedelta(1)):
         for w in WORDS[:count]:
@@ -137,6 +141,43 @@ class Phrases(Base):
         steps = play(self.studio.phrase_round("Deyimler"))
         ids = {s.item.id for s in steps if s.kind == "question"}
         self.assertEqual({p.topic for p in PHRASES if p.id in ids}, {"Deyimler"})
+
+
+class Grammar(Base):
+    def test_starter_file(self):
+        self.assertEqual(GRAMMAR_PROBLEMS, [])
+        self.assertEqual(len(GRAMMAR_TEXT), 10)
+        for topic, text in GRAMMAR_TEXT.items():
+            self.assertTrue(text, topic)
+            self.assertEqual(sum(g.topic == topic for g in GAPS), 8, topic)
+        for g in GAPS:
+            self.assertNotIn("___", g.solution)
+            self.assertNotIn("(", g.solution)
+            self.assertTrue(g.turkish and g.note, g)
+            # Typed, every wrong option must really count as wrong
+            for w in g.wrong:
+                self.assertNotEqual(check.check_sentence(g, w).status, "right", g)
+            self.assertEqual(len({g.answers[0], *g.wrong}), 1 + len(g.wrong), g)
+
+    def test_choose_then_type(self):
+        topic = GAPS[0].topic
+        steps = play(self.studio.grammar_round(topic))
+        self.assertEqual([s.kind for s in steps], ["show"] + ["question"] * 8)
+        self.assertFalse(any(s.typed for s in steps[1:]))
+        again = play(self.studio.grammar_round(topic), lambda s: False)
+        self.assertEqual(len(again), 1 + 8 + 8)
+        self.assertTrue(all(s.typed for s in again[1:]))
+        self.assertEqual({c.box for c in self.store.cards(GRAMMAR).values()}, {0})
+
+    def test_bad_rows(self):
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder, "x.csv")
+            file.write_text("numara,konu,soru,cevap,yanlis,turkce,aciklama\n1,A,,,,,anlatım\n"
+                            "2,A,Ich bin.,bin,ist,,\n3,A,Ich ___.,,ist,,\n4,A,Ich ___.,bin,,,\n"
+                            "5,A,Ich ___.,bin,ist,,\n5,A,Du ___.,bist,ist,,\n")
+            gaps, text, problems = load_grammar(file)
+        self.assertEqual(([g.id for g in gaps], text, len(problems)),
+                         (["5"], {"A": "anlatım"}, 4))
 
 
 if __name__ == "__main__":

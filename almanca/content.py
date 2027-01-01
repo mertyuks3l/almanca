@@ -66,6 +66,26 @@ class Phrase:
             self.extra) if line)
 
 
+GAP = "___"
+
+
+@dataclass(frozen=True)
+class Gap:
+    """A sentence with a gap; belongs to a grammar topic."""
+    id: str
+    topic: str
+    question: str
+    answers: tuple[str, ...]
+    wrong: tuple[str, ...]
+    turkish: str
+    note: str
+
+    @property
+    def solution(self) -> str:
+        """The full sentence, without the hint in parentheses at the end."""
+        return re.sub(r"\s*\([^)]*\)$", "", self.question).replace(GAP, self.answers[0])
+
+
 def _rows(path, required, problems):
     try:
         # utf-8-sig: LibreOffice and Excel may add a BOM
@@ -127,6 +147,31 @@ def load_phrases(path):
                for _, key, answers, row in
                _numbered(path, ("konu", "almanca", "turkce"), "almanca", problems)]
     return phrases, problems
+
+
+def load_grammar(path):
+    """Gaps, and the explanation of each topic: rows without a question."""
+    gaps, topics, problems, used = [], {}, [], set()
+    for line, row in _rows(path, ("konu",), problems):
+        where = f"{path.name}, satır {line}"
+        explanation = topics.setdefault(row["konu"], [])
+        question = row.get("soru", "")
+        if not question:
+            explanation.append(row.get("aciklama", ""))
+            continue
+        answers, wrong = _split(row.get("cevap", ""), "|"), _split(row.get("yanlis", ""), "|")
+        key = row.get("numara") or question
+        if question.count(GAP) != 1:
+            problems.append(f"{where}: soruda bir tane {GAP} olmalı")
+        elif not answers or not wrong:
+            problems.append(f"{where}: {'yanlis' if answers else 'cevap'} boş")
+        elif key in used:
+            problems.append(f"{where}: {key} numarası ikinci kez kullanılmış")
+        else:
+            used.add(key)
+            gaps.append(Gap(key, row["konu"], question, answers, wrong,
+                            row.get("turkce", ""), row.get("aciklama", "")))
+    return gaps, {t: "\n\n".join(lines) for t, lines in topics.items()}, problems
 
 
 def load_words(path):
