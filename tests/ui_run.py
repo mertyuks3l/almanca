@@ -71,7 +71,8 @@ def check_heights(widget):
     """Nothing may be squeezed below the height its text needs."""
     child = widget.get_first_child()
     while child:
-        if child.get_mapped() and child.get_width() > 0:
+        # Ready-made rows lay themselves out; only our own boxes are checked
+        if child.get_mapped() and child.get_width() > 0 and not isinstance(child, Gtk.ListBox):
             _, outer = child.compute_bounds(child)  # with padding, like measure()
             # measure() counts margins, the bounds don't; +2: rounding may wrap text
             width = (int(outer.size.width) + 2

@@ -1,22 +1,22 @@
 """Window, home screen and end-of-lesson screen."""
 
 import os
+import subprocess
 from datetime import date, timedelta
 
 import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
+from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk  # noqa: E402
 
-from . import paths  # noqa: E402
+from . import APP_ID, paths, reminder  # noqa: E402
 from .content import load_sentences, load_words  # noqa: E402
 from .lesson import Lesson  # noqa: E402
 from .lesson_page import LessonPage, box, clear, german_label, label  # noqa: E402
 from .store import WORD, Store  # noqa: E402
 from .streak import streak  # noqa: E402
 
-APP_ID = "com.mert_yuksel.Almanca"
 WEEKDAYS = ("Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz")
 
 
@@ -81,7 +81,7 @@ class Window(Adw.ApplicationWindow):
         self.words_bar = Gtk.ProgressBar()
         known = box(self.words_text, self.words_bar, spacing=10)
         known.add_css_class("panel")
-        self.home = box(series, today, known, spacing=18)
+        self.home = box(series, today, known, self.build_reminder(), spacing=18)
 
         self.lesson_page = LessonPage()
         self.lesson_page.connect("finished", lambda _: self.show_done())
@@ -101,6 +101,61 @@ class Window(Adw.ApplicationWindow):
         self.connect("notify::is-active", lambda *_: self.is_active() and self.refresh_home())
         self.minute = GLib.timeout_add_seconds(60, self.on_minute)
         self.show_home()
+
+    # --- reminder ---
+
+    def build_reminder(self):
+        on, at = reminder.saved(self.store)
+        hour, minute = map(int, at.split(":"))
+        self.reminder_timeout = 0
+        self.reminder_switch = Adw.SwitchRow(title="Günlük hatırlatma", active=on,
+                                             subtitle="Ders bittiyse bildirim gelmez")
+        self.reminder_switch.connect("notify::active", self.reminder_changed)
+        self.hour = self.time_spin(hour, 23, 1, "Saat")
+        self.minute_spin = self.time_spin(minute, 59, 5, "Dakika")
+        row = Adw.ActionRow(title="Hatırlatma saati")
+        row.add_suffix(box(self.hour, label(":", wrap=False), self.minute_spin,
+                           vertical=False, spacing=6, valign=Gtk.Align.CENTER))
+        self.reminder_switch.bind_property("active", row, "sensitive",
+                                           GObject.BindingFlags.SYNC_CREATE)
+        group = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
+        group.add_css_class("boxed-list")
+        group.append(self.reminder_switch)
+        group.append(row)
+        if not reminder.available():
+            group.set_sensitive(False)
+            self.reminder_switch.set_subtitle("Çalışması için önce ./kur.sh ile kur")
+        return group
+
+    def time_spin(self, value, highest, step, name):
+        spin = Gtk.SpinButton(adjustment=Gtk.Adjustment(value=value, upper=highest,
+                                                        step_increment=step),
+                              numeric=True, wrap=True, width_chars=2,
+                              orientation=Gtk.Orientation.HORIZONTAL)
+        spin.update_property([Gtk.AccessibleProperty.LABEL], [name])
+
+        def two_digits(s):
+            s.set_text(f"{s.get_value_as_int():02d}")
+            return True
+        spin.connect("output", two_digits)
+        two_digits(spin)
+        spin.connect("value-changed", self.reminder_changed)
+        return spin
+
+    def reminder_changed(self, *_):
+        """Waits until the clicking stops, then sets the timer once."""
+        if self.reminder_timeout:
+            GLib.source_remove(self.reminder_timeout)
+        self.reminder_timeout = GLib.timeout_add(700, self.apply_reminder)
+
+    def apply_reminder(self):
+        self.reminder_timeout = 0
+        at = f"{self.hour.get_value_as_int():02d}:{self.minute_spin.get_value_as_int():02d}"
+        try:
+            reminder.schedule(self.store, self.reminder_switch.get_active(), at)
+        except (OSError, RuntimeError, subprocess.SubprocessError) as error:
+            self.alert("Hatırlatma ayarlanamadı", str(error))
+        return GLib.SOURCE_REMOVE
 
     # --- home ---
 
@@ -227,6 +282,9 @@ class Window(Adw.ApplicationWindow):
 
     def on_close(self, _):
         self.lesson_page.leave()
+        if self.reminder_timeout:
+            GLib.source_remove(self.reminder_timeout)
+            self.apply_reminder()
         self.closed = True
         GLib.source_remove(self.minute)
         self.store.close()

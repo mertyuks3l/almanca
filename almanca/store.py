@@ -79,6 +79,14 @@ class Store:
                               (day.isoformat(),)).fetchone()
         return Day(row[0], row[1], bool(row[2])) if row else Day()
 
+    def setting(self, name, default=""):
+        row = self.db.execute("SELECT deger FROM ayarlar WHERE ad = ?", (name,)).fetchone()
+        return row[0] if row else default
+
+    def set_setting(self, name, value):
+        with self.db:
+            self.db.execute("INSERT OR REPLACE INTO ayarlar VALUES (?, ?)", (name, value))
+
     def finished_days(self) -> set[date]:
         rows = self.db.execute("SELECT gun FROM dersler WHERE tamam = 1")
         return {date.fromisoformat(r[0]) for r in rows}

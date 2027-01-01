@@ -1,10 +1,10 @@
 import random
 import tempfile
 import unittest
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
-from almanca import check, lesson, paths
+from almanca import check, lesson, paths, reminder
 from almanca.content import load_sentences, load_words
 from almanca.store import SENTENCE, WORD, Store
 from almanca.streak import streak
@@ -222,6 +222,38 @@ class Streak(unittest.TestCase):
         store.save_day(DAY, 400, 4, True)
         store.save_day(DAY, 400, 4, False)  # finished stays finished
         self.assertEqual(streak(store.finished_days(), DAY), (2, 2))
+
+
+class Reminder(unittest.TestCase):
+    def setUp(self):
+        self.store = Store(":memory:")
+        self.addCleanup(self.store.close)
+        self.store.set_setting("hatirlatma_saati", "19:00")
+
+    def at(self, hour, minute=0, **options):
+        now = datetime(DAY.year, DAY.month, DAY.day, hour, minute)
+        return reminder.message(self.store, now, **options)
+
+    def test_when_to_remind(self):
+        self.assertIsNotNone(self.at(19))
+        self.assertIsNotNone(self.at(23, 59))   # switched on late in the evening
+        self.assertIsNone(self.at(8))           # yesterday's missed reminder
+        self.assertIsNotNone(self.at(8, force=True))
+        self.store.save_day(DAY, 100, 1, False)
+        self.assertIsNotNone(self.at(19))       # half a lesson isn't enough
+        self.store.save_day(DAY, 400, 4, True)
+        self.assertIsNone(self.at(19))
+        self.assertIsNone(self.at(19, force=True))
+
+    def test_mentions_the_streak(self):
+        self.assertNotIn("serin", self.at(19)[1])
+        self.store.save_day(DAY - timedelta(1), 400, 4, True)
+        self.assertIn("1 günlük serin", self.at(19)[1])
+
+    def test_times(self):
+        self.assertEqual(reminder.read_time("7:05"), "07:05")
+        for bad in ("25:00", "19", "", "19:00; rm"):
+            self.assertRaises(ValueError, reminder.read_time, bad)
 
 
 if __name__ == "__main__":
