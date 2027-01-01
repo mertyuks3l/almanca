@@ -2,13 +2,14 @@
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-*A native GTK4 desktop app for Turkish speakers learning German (A1): a daily lesson of at most
+*A native GTK4 desktop app for Turkish speakers learning German (A1 to B2): a daily lesson of at most
 10 minutes with spaced repetition, streaks and reminders. Works offline. The interface is Turkish.*
 
-Günde en fazla 10 dakikalık Almanca dersi veren masaüstü uygulaması. A1 seviyesi için.
+Günde en fazla 10 dakikalık Almanca dersi veren masaüstü uygulaması. A1, A2, B1 ve B2 seviyeleri var.
 Python ve GTK4 ile yazıldı, internetsiz çalışır.
 
 - Her gün 5 yeni kelime, en fazla 20 tekrar ve 4 cümle
+- Seviyeyi ana ekrandan seçersin, istediğin an değiştirirsin
 - İsimler hep artikeliyle sorulur: der, die, das
 - İngilizce benzerler gösterilir (Haus, house), yanıltıcı olanlar ayrıca işaretlenir (bekommen, "become" değil)
 - Serbest çalışma: tabirler, diyaloglar, dilbilgisi, ek kelime ve cümle; istediğin kadar
@@ -107,6 +108,21 @@ kelime başa döner, aynı derste bir kez daha ve ertesi gün yine sorulur.
 - **Yarıda kapatırsan** ders kaldığın yerden devam eder. Seri, ders tamamlanınca sayılır.
 - **Cümlede** doğru cevabın listede yoksa "Benim cevabım da doğru" de.
 
+## Seviyeler
+
+| | Kelime | Cümle | Tabir | Dilbilgisi | Diyalog |
+| --- | --- | --- | --- | --- | --- |
+| **A1** | 329 | 85 | 94 | 10 konu, 80 soru | 15 |
+| **A2** | 332 | 80 | 50 | 10 konu, 80 soru | 10 |
+| **B1** | 313 | 80 | 50 | 10 konu, 80 soru | 10 |
+| **B2** | 308 | 80 | 50 | 10 konu, 80 soru | 10 |
+
+Yeni kelimeler ve serbest çalışma seçtiğin seviyeden gelir. Öğrendiğin kelimelerin tekrarı hangi
+seviyeden olursa olsun sürer. Seri ve 10 dakika sınırı ortaktır; günde en fazla 5 yeni kelime,
+seviye değiştirsen de aynıdır.
+
+Listeler bir seviyenin tamamı değil, sık kullanılan bir başlangıçtır.
+
 ## Serbest çalışma
 
 Ana ekranda, günlük dersin altında. Günde kaç kez istersen; seriyi uzatmaz da bozmaz da.
@@ -166,6 +182,9 @@ Her şey `~/.local/share/almanca/` klasöründe:
 | `diyaloglar.csv` | diyaloglar |
 | `ilerleme.db` | ilerleme, seri ve ayarlar (SQLite) |
 
+Bunlar A1 listeleri. Öbür seviyelerinkiler adının sonunda seviyeyi taşır: `kelimeler-a2.csv`,
+`tabirler-b1.csv` gibi. Menü, seçili seviyenin dosyasını açar.
+
 CSV dosyalarını uygulamanın menüsünden, LibreOffice ile ya da bir metin editörüyle aç.
 Hatalı satır atlanır ve ana ekranda satır numarasıyla gösterilir.
 
@@ -173,7 +192,7 @@ Hatalı satır atlanır ve ana ekranda satır numarasıyla gösterilir.
 
 | Sütun | Anlamı |
 | --- | --- |
-| `numara` | Kelimenin kimliği. Değiştirirsen o kelimenin ilerlemesi sıfırlanır. Yeni kelimede boş bırakabilirsin. |
+| `numara` | Kelimenin o dosyadaki kimliği. Değiştirirsen o kelimenin ilerlemesi sıfırlanır. Yeni kelimede boş bırakabilirsin. |
 | `tur` | isim, fiil, sıfat ... `isim` ise artikel zorunlu |
 | `artikel` | der, die, das ya da boş |
 | `almanca` | Kelime. Birden fazla doğru yazım varsa `\|` ile ayır: `bezahlen\|zahlen` |
@@ -197,7 +216,10 @@ anlatımıdır ve `aciklama` metni turun başında gösterilir.
 konuşma sırasıyla yazılır. `kisi` sütununda `ben` yazan satırları sen söylersin; onlarda `yanlis`
 zorunludur.
 
-Listeleri Almanca bilen biri henüz kontrol etmedi; hata görürsen issue aç.
+Dönüşlü fiili `sich` ile yaz (`sich freuen`); `kelimeler` sütununda yalnızca `freuen` yeter.
+
+Listeleri Almanca bilen biri henüz kontrol etmedi. Artikeller ve çoğullar Wiktionary ile, cümleler LanguageTool ile karşılaştırıldı; çeviriler ve açıklamalar
+karşılaştırılmadı. Hata görürsen issue aç.
 
 Yeni kelimeler dosyadaki sırayla gelir. Virgül içeren metni tırnak içine al.
 
@@ -229,7 +251,7 @@ verdiğin klasöre kaydeder (`kwin` gerekir):
 tests/hidden.sh /tmp/almanca-resimler --dark
 ```
 
-Serbest çalışma için sonuna `--serbest` ekle.
+Serbest çalışma için sonuna `--serbest`, başka bir seviye için `--seviye=B1` ekle.
 
 ## Lisans
 
