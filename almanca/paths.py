@@ -24,6 +24,11 @@ def sentences_file() -> Path:
     return data_dir() / "cumleler.csv"
 
 
+def lists() -> list[Path]:
+    """Every list that comes with the app, in the user's folder."""
+    return [data_dir() / seed.name for seed in sorted(SEED.glob("*.csv"))]
+
+
 def db_file() -> Path:
     return data_dir() / "ilerleme.db"
 
@@ -31,6 +36,6 @@ def db_file() -> Path:
 def prepare() -> None:
     """Create the data folder and copy the starter lists. Never overwrites."""
     data_dir().mkdir(parents=True, exist_ok=True)
-    for target in (words_file(), sentences_file()):
+    for target in lists():
         if not target.exists():
             shutil.copyfile(SEED / target.name, target)

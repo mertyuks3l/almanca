@@ -7,7 +7,7 @@ if [ "${1:-}" = --inside ]; then
     unset XDG_CONFIG_HOME XDG_CACHE_HOME
     export WAYLAND_DISPLAY="$ALMANCA_SOCKET" GDK_BACKEND=wayland GTK_A11Y=none
     status=0
-    timeout 90 python3 -m tests.ui_run "$ALMANCA_SHOTS" $ALMANCA_ARGS >"$ALMANCA_TMP/log" 2>&1 || status=$?
+    timeout 100 python3 -m tests.ui_run "$ALMANCA_SHOTS" $ALMANCA_ARGS >"$ALMANCA_TMP/log" 2>&1 || status=$?
     echo "$status" >"$ALMANCA_TMP/status"
     exit 0
 fi

@@ -1,0 +1,159 @@
+"""Free practice: as many short rounds as you like, next to the daily lesson.
+
+It never touches the streak. A right answer given before a card is due doesn't
+lengthen its interval (that would hide the word for too long); a wrong one
+brings the card back tomorrow.
+"""
+
+import random
+from collections import Counter, deque
+from dataclasses import dataclass
+from datetime import date
+
+from .content import ARTICLES
+from .lesson import ASK, BUILD, SHOW, STEP_LIMIT, Step
+from .store import SENTENCE, WORD
+
+QUESTION = "question"
+ROUND = 10
+NEW_WORDS = 5
+
+
+@dataclass(frozen=True)
+class Question:
+    """One answer to choose or to type."""
+    id: str
+    title: str
+    prompt: str
+    answers: tuple[str, ...]        # accepted when typed, the first one is shown
+    options: tuple[str, ...] = ()   # to choose from, the right one first
+    hint: str = ""
+    note: str = ""
+    solution: str = ""              # shown afterwards instead of the bare answer
+    turkish: str = ""
+    word: object = None             # shows this word's details afterwards
+    shuffle: bool = True
+    open_answer: bool = False       # "my answer is right too" makes sense
+
+
+class Round:
+    """Same face as Lesson, so the lesson screen can show both."""
+
+    def __init__(self, title, steps, store, today):
+        self.title, self.store, self.today = title, store, today
+        self.queue = deque(steps)
+        self.current = None
+        self.seconds = self.steps_done = self.asked = self.right = 0
+        self.missed = []
+
+    @property
+    def progress(self):
+        total = self.steps_done + len(self.queue) + (self.current is not None)
+        return self.steps_done / total if total else 1.0
+
+    def next(self):
+        self.current = self.queue.popleft() if self.queue else None
+        return self.current
+
+    def complete_step(self, right=True, seconds=0.0):
+        step, self.current = self.current, None
+        self.steps_done += 1
+        self.seconds += min(max(seconds, 0), STEP_LIMIT)
+        if step.kind == SHOW or step.again:
+            return
+        self.asked += 1
+        self.right += right
+        self._record(step, right)
+        if not right:
+            self.missed.append(step.item)
+            self.queue.append(Step(step.kind, step.item, step.new, again=True,
+                                   typed=step.typed, deck=step.deck))
+
+    def _record(self, step, right):
+        id = step.item.word.id if getattr(step.item, "word", None) else step.item.id
+        card = self.store.cards(step.deck).get(id)
+        if card is None:
+            self.store.grade(step.deck, id, right, self.today)
+            if step.deck == WORD:
+                self.store.add_extra_word(self.today)
+        elif step.deck != WORD and card.due <= self.today:
+            self.store.grade(step.deck, id, right, self.today)
+        elif not right:
+            self.store.miss(step.deck, id, self.today)
+
+
+class Studio:
+    """Puts rounds together. Remembers what was asked since the app started,
+    so the next round brings something else."""
+
+    def __init__(self, store, rng=random):
+        self.store, self.rng = store, rng
+        self.asked = Counter()
+        self.words, self.sentences = [], []
+
+    def _round(self, title, steps):
+        for step in steps:
+            if step.kind != SHOW:
+                item = getattr(step.item, "word", None) or step.item
+                self.asked[step.deck, item.id] += 1
+        return Round(title, steps, self.store, date.today())
+
+    def _pick(self, deck, items, count, key=lambda item: 0):
+        """Least asked first, then by key, otherwise at random."""
+        items = list(items)
+        self.rng.shuffle(items)
+        items.sort(key=lambda i: (self.asked[deck, i.id], key(i)))
+        return items[:count]
+
+    # --- words and sentences ---
+
+    def seen_words(self):
+        cards = self.store.cards(WORD)
+        return [w for w in self.words if w.id in cards]
+
+    def hard_words(self):
+        cards = self.store.cards(WORD)
+        return [w for w in self.seen_words() if cards[w.id].wrong and cards[w.id].box <= 2]
+
+    def word_round(self):
+        """Missed words first, then the least settled ones."""
+        cards = self.store.cards(WORD)
+        hard = {w.id for w in self.hard_words()}
+        picked = self._pick(WORD, self.seen_words(), ROUND,
+                            lambda w: (w.id not in hard, cards[w.id].box))
+        self.rng.shuffle(picked)
+        return self._round("Zorlandığın kelimeler", [Step(ASK, w, deck=WORD) for w in picked])
+
+    def seen_nouns(self):
+        return [w for w in self.seen_words() if w.is_noun]
+
+    def article_round(self):
+        cards = self.store.cards(WORD)
+        picked = self._pick(WORD, self.seen_nouns(), 2 * ROUND,
+                            lambda w: -cards[w.id].wrong)
+        return self._round("der, die, das", [
+            Step(QUESTION, Question(
+                id=w.id, title="der, die ya da das?", prompt=w.forms[0], hint=w.turkish,
+                answers=(w.article,), options=(w.article, *(a for a in ARTICLES if a != w.article)),
+                word=w, turkish=w.turkish, shuffle=False), typed=False, deck=WORD)
+            for w in picked])
+
+    def sentence_round(self):
+        seen = {f for w in self.seen_words() for f in w.forms}
+        cards = self.store.cards(SENTENCE)
+        picked = self._pick(SENTENCE, self.sentences, 8,
+                            lambda s: (sum(w not in seen for w in s.words), s.id in cards))
+        return self._round("Ek cümleler", [
+            Step(BUILD, s, new=s.id not in cards, deck=SENTENCE,
+                 typed=s.id in cards and cards[s.id].box > 0) for s in picked])
+
+    def unseen_words(self):
+        cards = self.store.cards(WORD)
+        return [w for w in self.words if w.id not in cards]
+
+    def new_word_round(self):
+        new = self.unseen_words()[:NEW_WORDS]
+        asked = new[:]
+        self.rng.shuffle(asked)
+        return self._round("Yeni kelimeler", [Step(SHOW, w, new=True, deck=WORD) for w in new]
+                           + [Step(ASK, w, new=True, deck=WORD) for w in asked])

@@ -14,6 +14,7 @@ from . import APP_ID, paths, reminder  # noqa: E402
 from .content import load_sentences, load_words  # noqa: E402
 from .lesson import Lesson  # noqa: E402
 from .lesson_page import LessonPage, box, clear, german_label, label  # noqa: E402
+from .practice import Studio  # noqa: E402
 from .store import WORD, Store  # noqa: E402
 from .streak import streak  # noqa: E402
 
@@ -25,6 +26,22 @@ def page(*children):
                   margin_start=18, margin_end=18)
     return Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True,
                               child=Adw.Clamp(maximum_size=620, child=content))
+
+
+def list_row(title, subtitle, action, enabled=True):
+    row = Adw.ActionRow(title=title, subtitle=subtitle, use_markup=False,
+                        activatable=enabled, sensitive=enabled)
+    row.add_suffix(Gtk.Image(icon_name="go-next-symbolic"))
+    row.connect("activated", lambda _: action())
+    return row
+
+
+def boxed_list(*rows):
+    group = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
+    group.add_css_class("boxed-list")
+    for row in rows:
+        group.append(row)
+    return group
 
 
 def main_button(text, action):
@@ -42,10 +59,13 @@ class Window(Adw.ApplicationWindow):
         self.store = Store(paths.db_file())
         self.lesson = None
         self.closed = False
+        self.studio = Studio(self.store)
+        self.round = None  # builds the current practice round, None in the daily lesson
+        self.section = None  # the open practice list
 
         self.back = Gtk.Button(icon_name="go-previous-symbolic", tooltip_text="Ana ekran",
                                visible=False)
-        self.back.connect("clicked", lambda _: self.show_home())
+        self.back.connect("clicked", lambda _: self.go_back())
         menu = Gio.Menu()
         menu.append("Kelime listesini düzenle", "win.words")
         menu.append("Cümle listesini düzenle", "win.sentences")
@@ -81,16 +101,23 @@ class Window(Adw.ApplicationWindow):
         self.words_bar = Gtk.ProgressBar()
         known = box(self.words_text, self.words_bar, spacing=10)
         known.add_css_class("panel")
-        self.home = box(series, today, known, self.build_reminder(), spacing=18)
+        practice = box(
+            label("Serbest çalışma", "title-2"),
+            label("İstediğin kadar. Seriyi etkilemez.", "dim-label"),
+            boxed_list(*(list_row(title, subtitle, lambda s=section: self.show_section(s))
+                         for title, subtitle, section in self.sections())), spacing=10)
+        self.home = box(series, today, practice, known, self.build_reminder(), spacing=18)
 
         self.lesson_page = LessonPage()
         self.lesson_page.connect("finished", lambda _: self.show_done())
         self.done = box(spacing=18)
+        self.practice_list = box(spacing=18)
 
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE)
         self.stack.add_named(page(self.home), "home")
         self.stack.add_named(self.lesson_page, "lesson")
         self.stack.add_named(page(self.done), "done")
+        self.stack.add_named(page(self.practice_list), "practice")
         view = Adw.ToolbarView(content=self.stack)
         view.add_top_bar(header)
         view.add_top_bar(self.banner)
@@ -162,6 +189,7 @@ class Window(Adw.ApplicationWindow):
     def show_home(self):
         self.lesson_page.leave()
         self.back.set_visible(False)
+        self.round = None
         self.stack.set_visible_child_name("home")
         self.refresh_home()
 
@@ -172,10 +200,8 @@ class Window(Adw.ApplicationWindow):
     def refresh_home(self):
         if self.closed or self.stack.get_visible_child_name() != "home":
             return
-        words, self.problems = load_words(paths.words_file())
-        sentences, more = load_sentences(paths.sentences_file())
-        self.problems += more
-        self.words = words
+        self.load_lists()
+        words, sentences = self.words, self.studio.sentences
         self.banner.set_title(f"Listelerde {len(self.problems)} sorunlu satır var, atlandı")
         self.banner.set_revealed(bool(self.problems))
 
@@ -205,6 +231,12 @@ class Window(Adw.ApplicationWindow):
         seen = len(self.store.cards(WORD).keys() & {w.id for w in words})
         self.words_text.set_label(f"Gördüğün kelimeler: {seen} / {len(words)}")
         self.words_bar.set_fraction(seen / len(words) if words else 0)
+
+    def load_lists(self):
+        self.words, self.problems = load_words(paths.words_file())
+        self.studio.words = self.words
+        self.studio.sentences, more = load_sentences(paths.sentences_file())
+        self.problems += more
 
     def refresh_streak(self, today):
         days = self.store.finished_days()
@@ -247,7 +279,62 @@ class Window(Adw.ApplicationWindow):
             shown.append(f"... ve {len(self.problems) - len(shown)} tane daha")
         self.alert("Sorunlu satırlar", "\n".join(shown))
 
-    # --- lesson ---
+    def go_back(self):
+        """From a practice round to its list, otherwise to the home screen."""
+        if self.round and self.stack.get_visible_child_name() in ("lesson", "done"):
+            self.lesson_page.leave()
+            self.show_section(self.section)
+        else:
+            self.show_home()
+
+    # --- free practice ---
+
+    def sections(self):
+        return (
+            ("Kelime ve cümle", "Zor kelimeler, der/die/das, ek cümleler, yeni kelimeler",
+             self.word_section),
+        )
+
+    def show_section(self, section):
+        self.section, self.round = section, None
+        self.load_lists()
+        title, text, rows = section()
+        clear(self.practice_list)
+        self.practice_list.append(label(title, "title-1"))
+        if text:
+            self.practice_list.append(label(text))
+        self.practice_list.append(boxed_list(*rows))
+        self.back.set_visible(True)
+        self.stack.set_visible_child_name("practice")
+
+    def word_section(self):
+        studio = self.studio
+        hard, nouns = len(studio.hard_words()), len(studio.seen_nouns())
+        seen, unseen = len(studio.seen_words()), len(studio.unseen_words())
+        first = "Önce günlük dersi yap"
+        return "Kelime ve cümle", "", [
+            list_row("Zorlandığın kelimeler",
+                     f"Takıldığın {hard} kelime, yanında en yeniler" if hard
+                     else "Şimdilik takıldığın yok, en yeniler sorulur" if seen else first,
+                     lambda: self.start_round(studio.word_round), bool(seen)),
+            list_row("der, die, das", f"Gördüğün {nouns} isimle hızlı tur" if nouns else first,
+                     lambda: self.start_round(studio.article_round), bool(nouns)),
+            list_row("Ek cümleler", "8 cümle kur",
+                     lambda: self.start_round(studio.sentence_round), bool(studio.sentences)),
+            list_row("5 yeni kelime daha",
+                     "Önümüzdeki günlerde tekrar sayısını artırır" if unseen
+                     else "Listedeki bütün kelimeleri gördün",
+                     lambda: self.start_round(studio.new_word_round), bool(unseen)),
+        ]
+
+    def start_round(self, build):
+        self.round = build
+        self.lesson = build()
+        self.back.set_visible(True)
+        self.stack.set_visible_child_name("lesson")
+        self.lesson_page.start(self.lesson, self.words)
+
+    # --- daily lesson ---
 
     def start_lesson(self):
         self.refresh_home()  # the day or the lists may have changed
@@ -258,25 +345,36 @@ class Window(Adw.ApplicationWindow):
     def show_done(self):
         lesson = self.lesson
         clear(self.done)
-        self.done.append(label("Ders tamamlandı", "title-1"))
+        self.done.append(label("Tur tamamlandı" if self.round else "Ders tamamlandı", "title-1"))
         minutes = max(1, round(lesson.seconds / 60))
         self.done.append(label(f"{lesson.asked} sorudan {lesson.right} doğru, {minutes} dakika."
                                if lesson.asked else "Bugünlük bu kadar."))
-        current, longest = streak(self.store.finished_days(), lesson.today)
-        record = ", en uzun serin!" if current == longest and current > 1 else "."
-        self.done.append(label(f"{current} günlük seri{record}", "title-3"))
+        if not self.round:
+            current, longest = streak(self.store.finished_days(), lesson.today)
+            record = ", en uzun serin!" if current == longest and current > 1 else "."
+            self.done.append(label(f"{current} günlük seri{record}", "title-3"))
         if lesson.missed:
-            missed = box(label("Bunlar yarın yine gelecek", "heading"), spacing=10)
+            missed = box(label("Bunlara yeniden bak" if self.round
+                               else "Bunlar yarın yine gelecek", "heading"), spacing=10)
             missed.add_css_class("panel")
             for item in lesson.missed:
+                item = getattr(item, "word", None) or item
                 if hasattr(item, "forms"):
                     missed.append(german_label(item, "answer"))
                 else:
-                    missed.append(label(item.answers[0], "answer"))
+                    missed.append(label(getattr(item, "solution", "") or item.answers[0],
+                                        "answer"))
                 missed.append(label(item.turkish, "dim-label"))
             self.done.append(missed)
-        home = main_button("Ana ekran", self.show_home)
-        self.done.append(home)
+        if self.round:
+            home = main_button("Bir tur daha", lambda: self.start_round(self.round))
+            other = Gtk.Button(label="Listeye dön")
+            other.add_css_class("pill")
+            other.connect("clicked", lambda _: self.go_back())
+            self.done.append(box(home, other, vertical=False))
+        else:
+            home = main_button("Ana ekran", self.show_home)
+            self.done.append(home)
         self.stack.set_visible_child_name("done")
         home.grab_focus()
 

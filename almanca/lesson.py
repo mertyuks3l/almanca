@@ -26,7 +26,8 @@ class Step:
     item: object
     new: bool = False
     again: bool = False  # second try of a word missed in this lesson
-    typed: bool = True   # sentences: typed, or built from tiles
+    typed: bool = True   # typed, or built from tiles / chosen from options
+    deck: str = ""       # free practice: which cards the answer belongs to
 
 
 def new_word_count(due: int) -> int:
@@ -48,7 +49,8 @@ class Lesson:
         self.words = {w.id: w for w in words}
         due = [w for w in words if w.id in cards and cards[w.id].due <= today]
         reviewed = sum(c.last == today != c.first for c in cards.values())
-        introduced = sum(c.first == today for c in cards.values())
+        # Extra words from free practice don't use up the daily ones
+        introduced = sum(c.first == today for c in cards.values()) - store.extra_words(today)
         room = max(0, REVIEWS - reviewed)
         # Longest overdue first; among equals the weakest
         due.sort(key=lambda w: (cards[w.id].due, cards[w.id].box))

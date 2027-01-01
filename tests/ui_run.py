@@ -79,9 +79,91 @@ def check_heights(widget):
                      + child.get_margin_start() + child.get_margin_end())
             need = (child.measure(Gtk.Orientation.VERTICAL, width)[0]
                     - child.get_margin_top() - child.get_margin_bottom())
-            assert outer.size.height >= need, (child, outer.size.height, need)
+            # a page longer than the window scrolls
+            assert isinstance(child, Gtk.Viewport) or outer.size.height >= need, (child, outer.size.height, need)
             check_heights(child)
         child = child.get_next_sibling()
+
+
+def rows(window):
+    """The list rows of the open practice list, by title."""
+    found, todo = {}, [window.practice_list]
+    while todo:
+        w = todo.pop()
+        if isinstance(w, Adw.ActionRow):
+            found[w.get_title()] = w
+        child = w.get_first_child()
+        while child:
+            todo.append(child)
+            child = child.get_next_sibling()
+    return found
+
+
+def press(widget):
+    assert widget.get_sensitive() and widget.get_visible(), widget
+    widget.emit("clicked")
+
+
+def play(window, name=None):
+    """Plays the open round; the first question is answered wrong.
+    Takes one picture of each kind of step."""
+    p = window.lesson_page
+    missed, pictured = False, set()
+    while step := p.step:
+        item = step.item
+        kind = f"{step.kind}-{'typed' if step.typed else 'choice'}"
+        new_kind = name and kind not in pictured
+        pictured.add(kind)
+        if new_kind:
+            shot(window, f"{name}-{kind}")
+        if step.kind == "show":
+            press(p.main)
+            continue
+        if not missed:
+            missed = True
+            if p.options:
+                wrong = next(b for b in p.options
+                             if not b.get_child().get_label().endswith("   " + item.options[0]))
+                press(wrong)
+            else:
+                press(p.skip)
+            assert p.pending is False
+        else:
+            if p.options:
+                n = next(i for i, b in enumerate(p.options)
+                         if b.get_child().get_label().endswith("   " + item.options[0]))
+                assert p._digit_pressed(None, ord("1") + n, 0, 0)
+            elif step.kind == "build" and not step.typed:
+                build(p, check.tiles(item, p.nouns))
+                press(p.main)
+            else:
+                p.entry.set_text(item.german if step.kind == "ask" else item.answers[0])
+                p.entry.emit("activate")
+            assert p.pending is True, item
+        if new_kind:
+            shot(window, f"{name}-{kind}-answered")
+        press(p.main)
+    assert window.stack.get_visible_child_name() == "done"
+
+
+def practice(window):
+    """Every practice list: open it, play its rounds, go back."""
+    day = window.store.day(date.today())
+    for number, (title, _, section) in enumerate(window.sections()):
+        window.show_section(section)
+        shot(window, f"p{number}-list")
+        for n, row in enumerate(rows(window)):
+            rows(window)[row].emit("activated")
+            play(window, f"p{number}-{n}" if n < 3 else None)
+            if not n:
+                shot(window, f"p{number}-done")
+                window.start_round(window.round)  # one more round, left halfway
+            window.go_back()
+            assert window.stack.get_visible_child_name() == "practice"
+        window.go_back()
+        assert window.stack.get_visible_child_name() == "home", title
+    assert window.store.day(date.today()) == day
+    assert window.streak_number.get_label() == "4"
 
 
 def drive(window):
@@ -151,6 +233,9 @@ def drive(window):
     assert "4 gün" in window.longest.get_label()
     assert not window.start.get_visible()
     shot(window, "9-home-done")
+
+    practice(window)
+    window.show_home()
 
     # Letter buttons: at the cursor, capital at the start of a noun
     p.step = Step(ASK, next(w for w in window.words if w.is_noun))

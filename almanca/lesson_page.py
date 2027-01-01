@@ -3,10 +3,11 @@
 import random
 import time
 
-from gi.repository import Adw, GObject, Gtk
+from gi.repository import Adw, Gdk, GObject, Gtk
 
 from . import check
 from .lesson import ASK, BUILD, SHOW
+from .practice import QUESTION
 
 
 def label(text="", *classes, wrap=True, center=False, selectable=False):
@@ -87,6 +88,10 @@ class LessonPage(Gtk.Box):
         buttons.set_margin_end(18)
         buttons.set_margin_top(12)
         buttons.set_margin_bottom(18)
+        # 1, 2, 3... choose an option
+        digits = Gtk.EventControllerKey()
+        digits.connect("key-pressed", self._digit_pressed)
+        self.add_controller(digits)
         self.append(self.progress)
         self.append(scroller)
         self.append(Adw.Clamp(maximum_size=656, child=buttons))
@@ -116,13 +121,15 @@ class LessonPage(Gtk.Box):
             return
         self.started = time.monotonic()
         self.pending, self.retried, self.placed = None, False, []
-        self.entry = None
+        self.entry, self.options = None, []
+        self.main.set_visible(True)
         clear(self.body)
         clear(self.feedback)
         self.accept.set_visible(False)
         self.skip.set_visible(self.step.kind != SHOW)
         self.main.set_label("Devam" if self.step.kind == SHOW else "Kontrol et")
-        {SHOW: self._show_word, ASK: self._ask_word, BUILD: self._ask_sentence}[self.step.kind]()
+        {SHOW: self._show_word, ASK: self._ask_word, BUILD: self._ask_sentence,
+         QUESTION: self._ask_question}[self.step.kind]()
 
     def _show_word(self):
         word = self.step.item
@@ -180,6 +187,48 @@ class LessonPage(Gtk.Box):
         self.body.append(self.slots)
         self.body.append(self.pool)
         self.pool.get_first_child().grab_focus()
+
+    def _ask_question(self):
+        question = self.step.item
+        self.phase.set_label(question.title)
+        self.body.append(label(question.prompt, "prompt"))
+        if question.hint:
+            self.body.append(label(question.hint, "title-4"))
+        if self.step.typed:
+            self._add_entry("Cevabın")
+            return
+        options = list(question.options)
+        if question.shuffle:
+            random.shuffle(options)
+        else:
+            options.sort(key=lambda o: check.ARTICLES.index(o))
+        choices = box(spacing=8)
+        for number, text in enumerate(options, 1):
+            button = Gtk.Button(child=label(f"{number}   {text}"))
+            button.add_css_class("option")
+            if text in check.ARTICLES and question.word:
+                button.add_css_class(text)
+            button.connect("clicked", self._choose, text)
+            self.options.append(button)
+            choices.append(button)
+        self.body.append(choices)
+        self.main.set_visible(False)
+        self.options[0].grab_focus()
+
+    def _digit_pressed(self, _controller, key, _code, _state):
+        number = Gdk.keyval_to_unicode(key) - ord("1")
+        if self.step and self.pending is None and 0 <= number < len(self.options):
+            self.options[number].emit("clicked")
+            return True
+        return False
+
+    def _choose(self, button, text):
+        if self.pending is not None:
+            return
+        right = text == self.step.item.options[0]
+        if not right:
+            button.add_css_class("chosen-wrong")
+        self._judge(right, "")
 
     def _move_tile(self, tile):
         if self.pending is not None:
@@ -286,16 +335,32 @@ class LessonPage(Gtk.Box):
             self.entry.set_editable(False)
             self.entry.set_can_focus(False)
             self.keys.set_sensitive(False)
+        elif self.options:
+            for button in self.options:
+                button.set_can_target(False)
+                button.set_focusable(False)
         else:
             self.pool.set_sensitive(False)
             self.slots.set_sensitive(False)
         self.skip.set_visible(False)
-        self.accept.set_visible(not right and self.step.kind == BUILD)
+        self.main.set_visible(True)
         self.main.set_label("Devam")
 
         item = self.step.item
+        open_answer = self.step.kind == BUILD or (
+            self.step.kind == QUESTION and self.step.typed and item.open_answer)
+        self.accept.set_visible(not right and open_answer)
         extra = []
-        if self.step.kind == ASK:
+        if self.step.kind == QUESTION and not item.word:
+            extra.append(label(item.solution or item.answers[0], "answer", selectable=True))
+            if item.turkish:
+                extra.append(label(item.turkish, "dim-label"))
+            if item.answers[1:] and self.step.typed:
+                extra.append(label("Bu da olur: " + "  /  ".join(item.answers[1:]), "dim-label"))
+            if item.note:
+                extra.append(label(item.note))
+        elif self.step.kind in (ASK, QUESTION):
+            item = getattr(item, "word", None) or item
             extra.append(german_label(item, "answer"))
             facts = [item.turkish, item.english,
                      f"çoğulu: die {item.plural}" if item.plural else ""]

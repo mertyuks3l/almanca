@@ -38,6 +38,7 @@ class Card:
     due: date
     first: date
     last: date
+    wrong: int = 0
 
 
 @dataclass(frozen=True)
@@ -57,8 +58,8 @@ class Store:
 
     def cards(self, kind) -> dict[str, Card]:
         rows = self.db.execute(
-            "SELECT numara, kutu, sonraki, ilk, son FROM kartlar WHERE tur = ?", (kind,))
-        return {r[0]: Card(r[0], r[1], *map(date.fromisoformat, r[2:])) for r in rows}
+            "SELECT numara, kutu, sonraki, ilk, son, yanlis FROM kartlar WHERE tur = ?", (kind,))
+        return {r[0]: Card(r[0], r[1], *map(date.fromisoformat, r[2:5]), r[5]) for r in rows}
 
     def grade(self, kind, id, right: bool, today: date):
         row = self.db.execute("SELECT kutu FROM kartlar WHERE tur = ? AND numara = ?",
@@ -73,6 +74,23 @@ class Store:
                        dogru = dogru + excluded.dogru, yanlis = yanlis + excluded.yanlis""",
                 (kind, id, box, due.isoformat(), today.isoformat(), today.isoformat(),
                  int(right), int(not right)))
+
+    def miss(self, kind, id, today: date):
+        """A mistake in free practice: back to the start, due tomorrow at the latest."""
+        tomorrow = (today + timedelta(days=1)).isoformat()
+        with self.db:
+            self.db.execute(
+                """UPDATE kartlar SET kutu = 0, yanlis = yanlis + 1,
+                       sonraki = min(sonraki, ?) WHERE tur = ? AND numara = ?""",
+                (tomorrow, kind, id))
+
+    def extra_words(self, today: date) -> int:
+        """New words learned today in free practice."""
+        day, _, count = self.setting("ek_kelime").partition(" ")
+        return int(count) if day == today.isoformat() else 0
+
+    def add_extra_word(self, today: date):
+        self.set_setting("ek_kelime", f"{today.isoformat()} {self.extra_words(today) + 1}")
 
     def day(self, day: date) -> Day:
         row = self.db.execute("SELECT sure, cumle, tamam FROM dersler WHERE gun = ?",

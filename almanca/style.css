@@ -22,6 +22,9 @@
 .lookalike { border-radius: 10px; padding: 8px 12px; background: alpha(#3584e4, .16); }
 .false-friend { border-radius: 10px; padding: 8px 12px; background: alpha(#e5a50a, .24); font-weight: 600; }
 
+.option { font-size: 1.15rem; padding: 10px 14px; }
+.option.chosen-wrong { background: alpha(#e01b24, .30); }
+
 .slots { min-height: 52px; padding: 8px; border-radius: 12px; border: 2px dashed alpha(currentColor, .25); }
 .tile { font-size: 1.1rem; padding: 6px 14px; }
 
