@@ -1,5 +1,10 @@
 # Almanca
 
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
+*A native GTK4 desktop app for Turkish speakers learning German (A1): a daily lesson of at most
+10 minutes with spaced repetition, streaks and reminders. Works offline. The interface is Turkish.*
+
 Günde en fazla 10 dakikalık Almanca dersi veren masaüstü uygulaması. A1 seviyesi için.
 Python ve GTK4 ile yazıldı, internetsiz çalışır.
 
@@ -10,35 +15,75 @@ Python ve GTK4 ile yazıldı, internetsiz çalışır.
 - Güncel ve en uzun seri
 - Seçtiğin saatte bildirim; uygulama kapalıyken de gelir, ders bittiyse gelmez
 
+<p align="center">
+  <img src="docs/ana-ekran.png" width="32%" alt="Ana ekran: 12 günlük seri, bugünün dersi ve serbest çalışma bölümleri">
+  <img src="docs/kelime.png" width="32%" alt="Kelime sorusu: artikel hatası ve yanıltıcı benzer uyarısı">
+  <img src="docs/diyalog.png" width="32%" alt="Kafede diyaloğu: uygun cevabı seçme">
+</p>
+<p align="center">
+  <img src="docs/tabir.png" width="32%" alt="Tabir sorusu: Ich verstehe nur Bahnhof">
+  <img src="docs/dilbilgisi.png" width="32%" alt="Dilbilgisi sorusu: der, den ya da dem">
+</p>
+
 ## Gerekenler
 
-Arch Linux / CachyOS:
+Arch Linux / CachyOS ve Hyprland'de test edildi. Diğer dağıtımlar denenmedi, ama aşağıdaki
+sürümler varsa çalışması beklenir.
+
+- Python 3.11 ya da üstü, PyGObject
+- GTK 4 ve libadwaita 1.7 ya da üstü (ör. Debian 13, Ubuntu 26.04, Fedora 44)
+- Günlük bildirim için systemd ve bir bildirim servisi. systemd yoksa uygulama yine çalışır,
+  yalnızca bildirim gelmez.
+
+Arch / CachyOS:
 
 ```bash
 sudo pacman -S --needed python python-gobject gtk4 libadwaita
 ```
 
-libadwaita en az 1.7 olmalı. Bildirimin görünmesi için bir bildirim servisi çalışmalı.
-Noctalia bunu kendisi yapar, başka bir şey kurma. Noctalia kullanmıyorsan `mako` ya da
-`dunst` yeterli.
+Fedora:
+
+```bash
+sudo dnf install python3-gobject gtk4 libadwaita
+```
+
+Debian / Ubuntu:
+
+```bash
+sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1
+```
+
+GNOME ve KDE bildirimleri kendisi gösterir. Hyprland gibi ortamlarda ayrı bir bildirim servisi
+gerekir, ör. Noctalia, `mako` ya da `dunst`. Biri çalışıyorsa ikincisini kurma.
 
 ## Kurulum
 
 ```bash
-./kur.sh
+git clone https://github.com/mertyuks3l/almanca.git
 ```
 
-Root istemez. Güncellemek için yeniden çalıştır; kelime listelerine ve ilerlemene dokunmaz.
+```bash
+cd almanca && ./kur.sh
+```
 
-### Açılışta başlatma (Hyprland)
+Root istemez. Güncellemek için `git pull` yapıp `./kur.sh` komutunu yeniden çalıştır; kelime
+listelerine ve ilerlemene dokunmaz.
 
-`~/.config/hypr/autostart.lua` içinde, `hl.on("hyprland.start", function()` bloğuna:
+### Açılışta başlatma
+
+**GNOME, KDE ve diğer masaüstleri:**
+
+```bash
+mkdir -p ~/.config/autostart && cp ~/.local/share/applications/com.mert_yuksel.Almanca.desktop ~/.config/autostart/
+```
+
+**Hyprland (Lua ayarı):** `hl.on("hyprland.start", function()` bloğuna ekle:
 
 ```lua
 hl.exec_cmd("~/.local/bin/almanca")
 ```
 
-Hyprland'i eski `hyprland.conf` biçimiyle kullanıyorsan:
+**Hyprland (`hyprland.conf`):**
 
 ```
 exec-once = ~/.local/bin/almanca
@@ -97,7 +142,7 @@ almanca --hatirlat --simdi
 Bilgisayar o saatte kapalıysa bildirim, aynı gün açtığında gelir. Ertesi gün açarsan eski
 bildirim gelmez, o günün saati beklenir.
 
-Gelmiyorsa sırayla bak: Noctalia'nın rahatsız etme modu kapalı mı, timer kurulu mu, hata var mı?
+Gelmiyorsa sırayla bak: rahatsız etme modu kapalı mı, timer kurulu mu, hata var mı?
 
 ```bash
 systemctl --user list-timers almanca-hatirlat.timer
@@ -151,6 +196,8 @@ anlatımıdır ve `aciklama` metni turun başında gösterilir.
 konuşma sırasıyla yazılır. `kisi` sütununda `ben` yazan satırları sen söylersin; onlarda `yanlis`
 zorunludur.
 
+Listeleri Almanca bilen biri henüz kontrol etmedi; hata görürsen issue aç.
+
 Yeni kelimeler dosyadaki sırayla gelir. Virgül içeren metni tırnak içine al.
 
 ## Kaldırma
@@ -159,14 +206,14 @@ Yeni kelimeler dosyadaki sırayla gelir. Virgül içeren metni tırnak içine al
 ./kaldir.sh
 ```
 
-Uygulamayı, timer'ı ve menü kaydını siler. Kelime listelerin ve ilerlemen durur. Onları da
+Uygulamayı, timer'ı, menü kaydını ve `~/.config/autostart` içindeki kaydı siler. Kelime listelerin ve ilerlemen durur. Onları da
 silmek için (önce sorar, geri alınamaz):
 
 ```bash
 ./kaldir.sh --hepsi
 ```
 
-Sonra autostart satırını `~/.config/hypr/autostart.lua` dosyasından elle sil.
+Hyprland ayarına eklediğin satırı elle sil.
 
 ## Testler
 
@@ -182,3 +229,7 @@ tests/hidden.sh /tmp/almanca-resimler --dark
 ```
 
 Serbest çalışma için sonuna `--serbest` ekle.
+
+## Lisans
+
+[MIT](LICENSE)
