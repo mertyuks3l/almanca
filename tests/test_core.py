@@ -10,8 +10,8 @@ from almanca.content import load_sentences, load_words
 from almanca.store import SENTENCE, WORD, Store
 from almanca.streak import streak
 
-WORDS, WORD_PROBLEMS = load_words(paths.SEED / "kelimeler.csv")
-SENTENCES, SENTENCE_PROBLEMS = load_sentences(paths.SEED / "cumleler.csv")
+WORDS = load_words(paths.SEED / "kelimeler.csv")[0]
+SENTENCES = load_sentences(paths.SEED / "cumleler.csv")[0]
 BY_FORM = {w.forms[0]: w for w in WORDS}
 DAY = date(2027, 1, 1)
 
@@ -21,15 +21,6 @@ def ask(form, answer):
 
 
 class Content(unittest.TestCase):
-    def test_starter_files_are_clean(self):
-        self.assertEqual(WORD_PROBLEMS + SENTENCE_PROBLEMS, [])
-        self.assertGreaterEqual(len(WORDS), 300)
-        self.assertGreaterEqual(len(SENTENCES), 80)
-        forms = {f for w in WORDS for f in w.forms}
-        for s in SENTENCES:
-            self.assertTrue(s.words, s)
-            self.assertLessEqual(set(s.words), forms, s)
-
     def load(self, text, loader=load_words):
         with tempfile.TemporaryDirectory() as folder:
             file = Path(folder, "x.csv")

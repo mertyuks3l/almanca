@@ -1,0 +1,81 @@
+numara,turkce,almanca,kelimeler,aciklama
+1,Her gün saat yedide kalkıyorum.,Ich stehe jeden Tag um sieben Uhr auf.|Ich stehe jeden Tag um sieben auf.|Jeden Tag stehe ich um sieben Uhr auf.|Jeden Tag stehe ich um sieben auf.,aufstehen,"aufstehen ayrılan bir fiil: stehe ortada, auf en sonda."
+2,Hafta sonu geç kahvaltı yapıyoruz.,Am Wochenende frühstücken wir spät.|Wir frühstücken am Wochenende spät.,frühstücken Wochenende,Cümle zamanla başlarsa özne fiilden sonraya geçer: frühstücken wir.
+3,"Önce duş alıyorum, sonra kahvaltı yapıyorum.","Zuerst dusche ich, danach frühstücke ich.|Zuerst dusche ich, dann frühstücke ich.|Ich dusche zuerst, danach frühstücke ich.|Ich dusche zuerst, dann frühstücke ich.",duschen frühstücken zuerst danach,zuerst ve danach başta durunca fiil hemen arkalarından gelir.
+4,Bugün alışveriş yapmam lazım.,Ich muss heute einkaufen.|Heute muss ich einkaufen.,einkaufen,"müssen varken ayrılan fiil bölünmez, sonda mastar durur."
+5,Odamı topluyorum.,Ich räume mein Zimmer auf.,aufräumen,aufräumen → ich räume ... auf
+6,Seni yarın arıyorum.,Ich rufe dich morgen an.|Morgen rufe ich dich an.,anrufen,anrufen Akkusativ ister: dich anrufen.
+7,Komşularımızı davet ediyoruz.,Wir laden unsere Nachbarn ein.,einladen Nachbar,einladen → wir laden ... ein
+8,Yemek lezzetli.,Das Essen schmeckt lecker.|Das Essen ist lecker.|Das Essen schmeckt gut.,Essen schmecken lecker,schmecken yemeğin tadını anlatır: Es schmeckt gut.
+9,Dün büyükannemi ziyaret ettim.,Gestern habe ich meine Großmutter besucht.|Ich habe gestern meine Großmutter besucht.|Ich habe meine Großmutter gestern besucht.|Gestern habe ich meine Oma besucht.|Ich habe gestern meine Oma besucht.,gestern besuchen Großmutter,be- ile başlayan fiiller ge- almaz: besucht.
+10,Hasta olduğum için gelmiyorum.,"Ich komme nicht, weil ich krank bin.|Weil ich krank bin, komme ich nicht.",weil,weil cümlesinde fiil en sona gider: weil ich krank bin.
+11,Geleceğini biliyorum.,"Ich weiß, dass du kommst.",dass,dass cümlesinde de fiil en sonda.
+12,Zamanım olursa seni ararım.,"Wenn ich Zeit habe, rufe ich dich an.|Ich rufe dich an, wenn ich Zeit habe.",wenn anrufen,wenn cümlesi baştaysa ana cümle fiille başlar: rufe ich.
+13,"Hava kötü, bu yüzden evde kalıyoruz.","Das Wetter ist schlecht, deshalb bleiben wir zu Hause.",deshalb bleiben,deshalb ardından hemen fiil gelir: deshalb bleiben wir.
+14,Yorgunum ama yine de geliyorum.,"Ich bin müde, trotzdem komme ich.|Ich bin müde, aber ich komme trotzdem.|Ich bin müde, trotzdem komme ich mit.",müde trotzdem,trotzdem de fiili hemen ardına alır.
+15,Belki yarın gelir.,Vielleicht kommt er morgen.|Er kommt vielleicht morgen.|Vielleicht kommt sie morgen.|Sie kommt vielleicht morgen.,vielleicht,"Türkçede ""o"" belli değil: er de sie de olur."
+16,Ne yazık ki zamanım yok.,Ich habe leider keine Zeit.|Leider habe ich keine Zeit.,leider,leider kibarca reddederken çok kullanılır.
+17,Umarım yarın güneş açar.,Hoffentlich scheint morgen die Sonne.|Hoffentlich scheint die Sonne morgen.,hoffentlich scheinen,"hoffentlich tek başına ""umarım ki"" demektir."
+18,Yeterince paramız var.,Wir haben genug Geld.,genug,genug isimden önce gelir ve değişmez.
+19,Çocuk hâlâ küçük.,Das Kind ist noch klein.,noch,"noch = hâlâ, schon = çoktan."
+20,Bu çok önemli.,Das ist sehr wichtig.,wichtig,
+21,Sınav zordu ama film ilginçti.,"Die Prüfung war schwierig, aber der Film war interessant.|Die Prüfung war schwer, aber der Film war interessant.",schwierig schwer interessant Prüfung,war = idi. sein geçmişte çoğunlukla war ile söylenir.
+22,Kardeşim (erkek) evli ama ben bekârım.,"Mein Bruder ist verheiratet, aber ich bin ledig.",verheiratet ledig,verheiratet mit + Dativ: mit ihr verheiratet.
+23,Yeni komşumuz çok kibar.,Unsere neue Nachbarin ist sehr freundlich.|Unser neuer Nachbar ist sehr freundlich.|Unsere neue Nachbarin ist sehr nett.|Unser neuer Nachbar ist sehr nett.,Nachbarin Nachbar freundlich nett,"unser neuer Nachbar (der), unsere neue Nachbarin (die)."
+24,Mesleğin ne?,Was bist du von Beruf?|Was ist dein Beruf?,Beruf,En doğal soru: Was bist du von Beruf?
+25,Çok çalışıyor ama az kazanıyor.,"Er arbeitet viel, aber er verdient wenig.|Sie arbeitet viel, aber sie verdient wenig.|Er arbeitet viel, aber verdient wenig.|Sie arbeitet viel, aber verdient wenig.",verdienen,"verdienen = para kazanmak, gewinnen = oyun kazanmak."
+26,Yeni bir işe başvuruyorum.,Ich bewerbe mich um eine neue Stelle.|Ich bewerbe mich für eine neue Stelle.|Ich bewerbe mich auf eine neue Stelle.,bewerben Stelle,sich bewerben um + Akkusativ. Dönüşlü: ich bewerbe mich.
+27,On dakika mola veriyoruz.,Wir machen zehn Minuten Pause.,Pause,Pause machen = mola vermek
+28,Yazın denize gidiyoruz.,Im Sommer fahren wir ans Meer.|Wir fahren im Sommer ans Meer.,Urlaub,ans = an das. Nereye? sorusu Akkusativ ister.
+29,Geçen hafta izindeydim.,Letzte Woche war ich im Urlaub.|Ich war letzte Woche im Urlaub.,Urlaub,"im Urlaub sein = izinde, tatilde olmak"
+30,Hafta sonu dağlarda yürüyüş yapıyoruz.,Am Wochenende wandern wir in den Bergen.|Wir wandern am Wochenende in den Bergen.,wandern Wochenende,"wandern = doğa yürüyüşü. İngilizce ""wander"" gibi amaçsız dolaşmak değil."
+31,Köyde hayat sakin.,Das Leben im Dorf ist ruhig.|Im Dorf ist das Leben ruhig.|Das Leben auf dem Dorf ist ruhig.|Auf dem Dorf ist das Leben ruhig.,Dorf Leben ruhig,im = in dem (Dativ)
+32,Küçük bir daire kiralamak istiyoruz.,Wir möchten eine kleine Wohnung mieten.|Wir wollen eine kleine Wohnung mieten.,mieten,"mieten = kiralamak, vermieten = kiraya vermek"
+33,Kira çok pahalı.,Die Miete ist zu teuer.|Die Miete ist sehr teuer.|Die Miete ist sehr hoch.,Miete,Kira için çoğu kez hoch da denir: Die Miete ist hoch.
+34,Önümüzdeki ay taşınıyorum.,Nächsten Monat ziehe ich um.|Ich ziehe nächsten Monat um.|Im nächsten Monat ziehe ich um.|Ich ziehe im nächsten Monat um.,umziehen,umziehen → ich ziehe ... um
+35,Anahtar masanın üzerinde duruyor.,Der Schlüssel liegt auf dem Tisch.|Der Schlüssel ist auf dem Tisch.,Schlüssel liegen auf,Nerede? → Dativ: auf dem Tisch.
+36,Anahtarı masanın üzerine koyuyorum.,Ich lege den Schlüssel auf den Tisch.,legen Schlüssel auf,Nereye? → Akkusativ: auf den Tisch.
+37,Kanepenin yanında bir lamba var.,Neben dem Sofa steht eine Lampe.|Neben dem Sofa ist eine Lampe.|Eine Lampe steht neben dem Sofa.,neben Sofa stehen,Dik duran şeyler için stehen kullanılır.
+38,Kedi yatağın altında uyuyor.,Die Katze schläft unter dem Bett.|Unter dem Bett schläft die Katze.,unter,Nerede? → Dativ: unter dem Bett.
+39,Üçüncü katta oturuyoruz.,Wir wohnen im dritten Stock.,Stock,im dritten Stock = üçüncü katta
+40,Asansör yine bozuk.,Der Aufzug ist wieder kaputt.,Aufzug wieder kaputt,
+41,Çamaşır makinesi çalışmıyor.,Die Waschmaschine funktioniert nicht.|Die Waschmaschine geht nicht.,Waschmaschine funktionieren,Makine için arbeiten değil funktionieren denir.
+42,Üç yıldır Almanya'da yaşıyorum.,Ich wohne seit drei Jahren in Deutschland.|Seit drei Jahren wohne ich in Deutschland.|Ich lebe seit drei Jahren in Deutschland.|Seit drei Jahren lebe ich in Deutschland.,seit,"seit + Dativ, fiil şimdiki zamanda kalır."
+43,Yemekten sonra yürüyüşe çıkıyoruz.,Nach dem Essen gehen wir spazieren.|Wir gehen nach dem Essen spazieren.,nach Essen,nach + Dativ. spazieren gehen = yürüyüşe çıkmak
+44,Bu hediye senin için.,Das Geschenk ist für dich.|Dieses Geschenk ist für dich.,für,für her zaman Akkusativ ister: für dich.
+45,Şekersiz kahve içiyorum.,Ich trinke Kaffee ohne Zucker.|Ich trinke meinen Kaffee ohne Zucker.,ohne,ohne her zaman Akkusativ ister.
+46,Trafik ışığında sola dönün.,Gehen Sie an der Ampel links.|Fahren Sie an der Ampel links.|An der Ampel gehen Sie links.|An der Ampel links.,Ampel,an der Ampel: Nerede? → Dativ.
+47,Münih'te aktarma yapmanız gerekiyor.,Sie müssen in München umsteigen.|In München müssen Sie umsteigen.,umsteigen,
+48,Trenin yirmi dakika gecikmesi var.,Der Zug hat zwanzig Minuten Verspätung.,Verspätung,Verspätung haben = gecikmek
+49,Tren saat kaçta varıyor?,Wann kommt der Zug an?|Um wie viel Uhr kommt der Zug an?,ankommen,ankommen → kommt ... an
+50,Otobüsü kaçırdım.,Ich habe den Bus verpasst.,verpassen,ver- ile başlayan fiiller ge- almaz: verpasst.
+51,Seni istasyondan alıyorum.,Ich hole dich vom Bahnhof ab.|Ich hole dich am Bahnhof ab.,abholen,abholen → ich hole ... ab
+52,Dün evde kaldım.,Gestern bin ich zu Hause geblieben.|Ich bin gestern zu Hause geblieben.,gestern bleiben,bleiben Perfekt'te sein ister: bin geblieben.
+53,Paketi yarın gönderiyorum.,Ich schicke das Paket morgen.|Morgen schicke ich das Paket.|Ich schicke morgen das Paket.,schicken Paket,
+54,"Bu formu doldurun, lütfen.",Bitte füllen Sie dieses Formular aus.|Füllen Sie bitte dieses Formular aus.|Bitte füllen Sie das Formular aus.|Füllen Sie bitte das Formular aus.,ausfüllen Formular,Kibar emir: fiil + Sie.
+55,Kazağı deneyebilir miyim?,Kann ich den Pullover anprobieren?|Darf ich den Pullover anprobieren?,anprobieren Pullover,
+56,Elbise hoşuma gidiyor.,Das Kleid gefällt mir.|Mir gefällt das Kleid.,gefallen,"gefallen Dativ ister: kelimesi kelimesine ""elbise bana hoş geliyor""."
+57,Pantolon bana olmuyor.,Die Hose passt mir nicht.,passen,passen + Dativ: passt mir.
+58,Mavi bir ceket giyiyor.,Er trägt eine blaue Jacke.|Sie trägt eine blaue Jacke.,tragen,"a → ä: ich trage, du trägst, er trägt"
+59,Çorbayı tavsiye ederim.,Ich empfehle die Suppe.|Ich empfehle Ihnen die Suppe.|Ich empfehle dir die Suppe.|Ich kann die Suppe empfehlen.,empfehlen,e → ie: er empfiehlt
+60,İki kişilik bir masa ayırtmak istiyorum.,Ich möchte einen Tisch für zwei Personen reservieren.|Ich möchte einen Tisch für zwei reservieren.,reservieren,
+61,Çorba çok acı.,Die Suppe ist zu scharf.|Die Suppe ist sehr scharf.,scharf,scharf = acı baharatlı. bitter = acı (kahve gibi).
+62,Karnım ağrıyor.,Mein Bauch tut weh.|Ich habe Bauchschmerzen.|Mir tut der Bauch weh.,Bauch wehtun Schmerz,wehtun → tut ... weh
+63,İki gündür ateşim var.,Ich habe seit zwei Tagen Fieber.|Seit zwei Tagen habe ich Fieber.,Fieber seit,seit zwei Tagen: Dativ çoğul -n alır.
+64,Kendimi iyi hissetmiyorum.,Ich fühle mich nicht gut.|Ich fühle mich nicht wohl.,fühlen,sich fühlen dönüşlü: ich fühle mich.
+65,İlacı günde üç kez alın.,Nehmen Sie das Medikament dreimal am Tag.|Nehmen Sie das Medikament dreimal täglich.,Medikament,"einmal, zweimal, dreimal = bir, iki, üç kez"
+66,Takımımız dün kazandı.,Unsere Mannschaft hat gestern gewonnen.|Gestern hat unsere Mannschaft gewonnen.|Unser Team hat gestern gewonnen.,Mannschaft gestern gewinnen,gewinnen → gewonnen
+67,Hafta sonu sinemaya gidiyoruz.,Am Wochenende gehen wir ins Kino.|Wir gehen am Wochenende ins Kino.,Wochenende Kino,ins = in das. Nereye? → Akkusativ.
+68,Ona (kadına) bir kitap hediye ediyorum.,Ich schenke ihr ein Buch.,schenken,"Önce kişi (Dativ), sonra eşya (Akkusativ): ihr ein Buch."
+69,Davet için teşekkürler.,Danke für die Einladung.|Vielen Dank für die Einladung.,Einladung für,danke für + Akkusativ
+70,Hafta sonuna seviniyorum.,Ich freue mich auf das Wochenende.|Ich freue mich aufs Wochenende.,freuen Wochenende,sich freuen auf = gelecek bir şeye sevinmek
+71,Yarın arkadaşlarımla buluşuyorum.,Ich treffe mich morgen mit meinen Freunden.|Morgen treffe ich mich mit meinen Freunden.|Morgen treffe ich meine Freunde.|Ich treffe morgen meine Freunde.,treffen,sich treffen mit + Dativ
+72,"Bunu tekrarlar mısınız, lütfen?","Können Sie das bitte wiederholen?|Können Sie das wiederholen, bitte?|Könnten Sie das bitte wiederholen?",wiederholen,wiederholen ayrılmaz: ich wiederhole.
+73,Kelimeleri her gün alıştırıyorum.,Ich übe die Wörter jeden Tag.|Ich übe jeden Tag die Wörter.|Jeden Tag übe ich die Wörter.,üben,
+74,Kız kardeşim Berlin'de üniversitede okuyor.,Meine Schwester studiert in Berlin.,studieren,studieren yalnızca üniversite için. Ders çalışmak = lernen.
+75,Bir hata yaptım.,Ich habe einen Fehler gemacht.,Fehler,machen → gemacht
+76,İyi bir fikrim var.,Ich habe eine gute Idee.,Idee,
+77,Gelecek için planların var mı?,Hast du Pläne für die Zukunft?,Plan Zukunft für,Für die Zukunft: für + Akkusativ.
+78,Bugün dünden daha soğuk.,Heute ist es kälter als gestern.|Es ist heute kälter als gestern.,gestern,kalt → kälter. Karşılaştırmada als kullanılır.
+79,Dışarıda kar yağıyor.,Draußen schneit es.|Es schneit draußen.,schneien,Hava olaylarında özne es olur.
+80,Büyükbabam eskiden çok anlatırdı.,Mein Großvater hat früher viel erzählt.|Früher hat mein Großvater viel erzählt.|Mein Opa hat früher viel erzählt.,Großvater erzählen,er- ile başlayan fiiller ge- almaz: erzählt.

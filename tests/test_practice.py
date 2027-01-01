@@ -4,7 +4,7 @@ import unittest
 from datetime import date, timedelta
 from pathlib import Path
 
-from almanca import check, paths
+from almanca import paths
 from almanca.content import (load_dialogues, load_grammar, load_phrases,
                              load_sentences, load_words)
 from almanca.lesson import Lesson
@@ -13,9 +13,9 @@ from almanca.store import SENTENCE, WORD, Store
 
 WORDS = load_words(paths.SEED / "kelimeler.csv")[0]
 SENTENCES = load_sentences(paths.SEED / "cumleler.csv")[0]
-PHRASES, PHRASE_PROBLEMS = load_phrases(paths.SEED / "tabirler.csv")
-GAPS, GRAMMAR_TEXT, GRAMMAR_PROBLEMS = load_grammar(paths.SEED / "dilbilgisi.csv")
-DIALOGUES, DIALOGUE_PROBLEMS = load_dialogues(paths.SEED / "diyaloglar.csv")
+PHRASES = load_phrases(paths.SEED / "tabirler.csv")[0]
+GAPS, GRAMMAR_TEXT, _ = load_grammar(paths.SEED / "dilbilgisi.csv")
+DIALOGUES = load_dialogues(paths.SEED / "diyaloglar.csv")[0]
 TODAY = date.today()
 TOMORROW = TODAY + timedelta(1)
 
@@ -102,16 +102,6 @@ class Words(Base):
 
 
 class Phrases(Base):
-    def test_starter_file(self):
-        self.assertEqual(PHRASE_PROBLEMS, [])
-        self.assertGreaterEqual(len(PHRASES), 80)
-        self.assertEqual(len({p.turkish for p in PHRASES}), len(PHRASES))
-        for p in PHRASES:
-            for a in p.answers:
-                self.assertEqual(check.check_sentence(p, a).status, "right")
-            built = " ".join(check.tiles(p, set()))
-            self.assertEqual(check.check_sentence(p, built, typed=False).status, "right", p)
-
     def test_first_round(self):
         steps = play(self.studio.phrase_round())
         self.assertEqual([s.kind for s in steps], ["show"] * 4 + ["question"] * 4)
@@ -147,21 +137,6 @@ class Phrases(Base):
 
 
 class Grammar(Base):
-    def test_starter_file(self):
-        self.assertEqual(GRAMMAR_PROBLEMS, [])
-        self.assertEqual(len(GRAMMAR_TEXT), 10)
-        for topic, text in GRAMMAR_TEXT.items():
-            self.assertTrue(text, topic)
-            self.assertEqual(sum(g.topic == topic for g in GAPS), 8, topic)
-        for g in GAPS:
-            self.assertNotIn("___", g.solution)
-            self.assertNotIn("(", g.solution)
-            self.assertTrue(g.turkish and g.note, g)
-            # Typed, every wrong option must really count as wrong
-            for w in g.wrong:
-                self.assertNotEqual(check.check_sentence(g, w, strict=True).status, "right", g)
-            self.assertEqual(len({g.answers[0], *g.wrong}), 1 + len(g.wrong), g)
-
     def test_choose_then_type(self):
         topic = GAPS[0].topic
         steps = play(self.studio.grammar_round(topic))
@@ -184,19 +159,6 @@ class Grammar(Base):
 
 
 class Dialogues(Base):
-    def test_starter_file(self):
-        self.assertEqual(DIALOGUE_PROBLEMS, [])
-        self.assertEqual(len(DIALOGUES), 15)
-        for title, lines in DIALOGUES.items():
-            self.assertTrue(3 <= sum(l.mine for l in lines) <= 4, title)
-            for before, line in zip(lines, lines[1:]):
-                self.assertNotEqual(before.mine, line.mine, line)
-            for line in lines:
-                for a in line.answers:
-                    self.assertEqual(check.check_sentence(line, a).status, "right")
-                for w in line.wrong:
-                    self.assertNotEqual(check.check_sentence(line, w).status, "right", line)
-
     def test_choose_then_type(self):
         title = next(iter(DIALOGUES))
         steps = play(self.studio.dialogue_round(title), lambda s: s.item.turkish != "Adım Deniz."

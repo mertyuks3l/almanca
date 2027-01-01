@@ -1,6 +1,6 @@
 #!/bin/sh
 # Runs the interface test inside KWin's virtual display: nothing appears on screen.
-# Usage: tests/hidden.sh <folder for the pictures> [--dark] [--serbest]
+# Usage: tests/hidden.sh <folder for the pictures> [--dark] [--serbest] [--seviye=A2]
 set -eu
 if [ "${1:-}" = --inside ]; then
     cd "$ALMANCA_REPO"

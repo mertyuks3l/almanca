@@ -106,8 +106,14 @@ class Studio:
         self.store, self.rng = store, rng
         self.asked = Counter()
         self.words, self.sentences, self.phrases = [], [], []
+        self.other_words = []  # of the other levels: only those already seen matter
         self.dialogues = {}
         self.gaps, self.grammar = [], {}  # questions, and the text of each topic
+
+    def use(self, level, other_words):
+        self.words, self.sentences, self.phrases = level.words, level.sentences, level.phrases
+        self.gaps, self.grammar = level.gaps, level.grammar
+        self.dialogues, self.other_words = level.dialogues, other_words
 
     def _round(self, title, steps, repeat=True):
         for step in steps:
@@ -144,7 +150,7 @@ class Studio:
 
     def seen_words(self):
         cards = self.store.cards(WORD)
-        return [w for w in self.words if w.id in cards]
+        return [w for w in [*self.words, *self.other_words] if w.id in cards]
 
     def hard_words(self):
         cards = self.store.cards(WORD)
@@ -174,7 +180,7 @@ class Studio:
             for w in picked])
 
     def sentence_round(self):
-        seen = {f for w in self.seen_words() for f in w.forms}
+        seen = {key for w in self.seen_words() for key in w.keys}
         cards = self.store.cards(SENTENCE)
         picked = self._pick(SENTENCE, self.sentences, 8,
                             lambda s: (sum(w not in seen for w in s.words), s.id in cards))

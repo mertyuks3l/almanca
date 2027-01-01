@@ -1,8 +1,8 @@
 """Drives the real window through a lesson and saves pictures of it.
 
-    python -m tests.ui_run <folder for the pictures> [--dark] [--serbest]
+    python -m tests.ui_run <folder for the pictures> [--dark] [--serbest] [--seviye=A2]
 
---serbest plays free practice instead of the daily lesson.
+--serbest plays free practice instead of the daily lesson, --seviye picks its level.
 
 Uses a temporary data folder, never your own progress. tests/hidden.sh runs it
 without showing a window (needs kwin).
@@ -172,6 +172,9 @@ def drive_practice(window):
     """Only free practice, as on the day after a first lesson."""
     Gtk.Settings.get_default().set_property("gtk-enable-animations", False)
     today = date.today()
+    level = next((a.split("=")[1] for a in sys.argv if a.startswith("--seviye=")), "A1")
+    window.level_buttons.set_active_name(level)
+    assert window.level == level and window.store.setting("seviye", "A1") == level
     for word in window.words[:5]:
         window.store.grade("kelime", word.id, True, today - timedelta(days=1))
     for back in range(4):
@@ -179,7 +182,7 @@ def drive_practice(window):
     window.refresh_home()
     practice(window)
     window.close()
-    print("arayüz testi tamam (serbest çalışma)")
+    print(f"arayüz testi tamam (serbest çalışma, {level})")
 
 
 def drive(window):
@@ -190,6 +193,15 @@ def drive(window):
     Gtk.Settings.get_default().set_property("gtk-enable-animations", False)
     p = window.lesson_page
     shot(window, "1-home")
+    for level in ui.LEVELS[1:]:  # another level brings its own words
+        window.level_buttons.set_active_name(level)
+        assert {w.id.split("-")[0] for w in window.lesson.new} == {level.lower()}
+        assert level in window.words_text.get_label()
+        window.show_section(window.grammar_section)
+        assert window.studio.gaps[0].id.startswith(level.lower())
+        window.go_back()
+    shot(window, "1-home-level")
+    window.level_buttons.set_active_name("A1")
     window.start.emit("clicked")
     seen, asked, built = 0, 0, 0
     while p.step:

@@ -11,8 +11,7 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk  # noqa: E402
 
 from . import APP_ID, check, paths, reminder  # noqa: E402
-from .content import (load_dialogues, load_grammar, load_phrases,  # noqa: E402
-                      load_sentences, load_words)
+from .content import LEVELS, load_level  # noqa: E402
 from .lesson import Lesson  # noqa: E402
 from .lesson_page import LessonPage, box, clear, german_label, label  # noqa: E402
 from .practice import DIALOGUE, GRAMMAR, PHRASE, Studio  # noqa: E402
@@ -66,6 +65,9 @@ class Window(Adw.ApplicationWindow):
         self.lesson = None
         self.closed = False
         self.studio = Studio(self.store)
+        self.level = self.store.setting("seviye")
+        if self.level not in LEVELS:
+            self.level = LEVELS[0]
         self.round = None  # builds the current practice round, None in the daily lesson
         self.section = None  # the open practice list
 
@@ -80,9 +82,9 @@ class Window(Adw.ApplicationWindow):
         header.pack_end(Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu,
                                        tooltip_text="Menü"))
         for _, name in LISTS:
-            file = paths.data_dir() / f"{name}.csv"
             action = Gio.SimpleAction.new(name, None)
-            action.connect("activate", lambda *_, file=file: self.open_file(file))
+            action.connect("activate", lambda *_, name=name: self.open_file(
+                paths.list_file(name, self.level)))
             self.add_action(action)
 
         self.banner = Adw.Banner(button_label="Göster")
@@ -113,7 +115,7 @@ class Window(Adw.ApplicationWindow):
             label("İstediğin kadar. Seriyi etkilemez.", "dim-label"),
             boxed_list(*(list_row(title, subtitle, lambda s=section: self.show_section(s))
                          for title, subtitle, section in self.sections())), spacing=10)
-        self.home = box(series, today, practice, known, self.build_reminder(), spacing=18)
+        self.home = box(series, self.build_levels(), today, practice, known, self.build_reminder(), spacing=18)
 
         self.lesson_page = LessonPage()
         self.lesson_page.connect("finished", lambda _: self.show_done())
@@ -140,6 +142,24 @@ class Window(Adw.ApplicationWindow):
         self.connect("notify::is-active", lambda *_: self.is_active() and self.refresh_home())
         self.minute = GLib.timeout_add_seconds(60, self.on_minute)
         self.show_home()
+
+    def build_levels(self):
+        self.level_buttons = Adw.ToggleGroup(homogeneous=True, hexpand=True)
+        for level in LEVELS:
+            self.level_buttons.add(Adw.Toggle(name=level, label=level))
+        self.level_buttons.set_active_name(self.level)
+        self.level_buttons.update_property([Gtk.AccessibleProperty.LABEL], ["Seviye"])
+        self.level_buttons.connect("notify::active-name", self.level_changed)
+        return box(box(label("Seviye", "heading", wrap=False), self.level_buttons,
+                       vertical=False, spacing=14),
+                   label("Yeni kelimeler ve serbest çalışma bu seviyeden gelir. "
+                         "Öğrendiğin kelimelerin tekrarı hepsinde sürer.", "dim-label"),
+                   spacing=8)
+
+    def level_changed(self, *_):
+        self.level = self.level_buttons.get_active_name()
+        self.store.set_setting("seviye", self.level)
+        self.refresh_home()
 
     def follow_theme(self, *_):
         if self.theme.get_dark():
@@ -225,7 +245,9 @@ class Window(Adw.ApplicationWindow):
 
         day = date.today()
         self.refresh_streak(day)
-        self.lesson = Lesson(self.store, words, sentences, day)
+        self.lesson = Lesson(self.store, words, sentences, day,
+                             other_words=self.studio.other_words,
+                             other_sentences=self.other_sentences)
         state = self.store.day(day)
         nothing = self.lesson.is_empty and not (words or sentences)
         if state.done:
@@ -247,24 +269,21 @@ class Window(Adw.ApplicationWindow):
             self.start.grab_focus()
 
         seen = len(self.store.cards(WORD).keys() & {w.id for w in words})
-        self.words_text.set_label(f"Gördüğün kelimeler: {seen} / {len(words)}")
+        self.words_text.set_label(f"Gördüğün {self.level} kelimeleri: {seen} / {len(words)}")
         self.words_bar.set_fraction(seen / len(words) if words else 0)
 
     def load_lists(self):
-        self.words, self.problems = load_words(paths.words_file())
-        self.studio.words = self.words
-        self.studio.sentences, more = load_sentences(paths.sentences_file())
-        self.problems += more
-        self.studio.phrases, more = load_phrases(paths.data_dir() / "tabirler.csv")
-        self.problems += more
-        self.studio.gaps, self.studio.grammar, more = load_grammar(
-            paths.data_dir() / "dilbilgisi.csv")
-        self.problems += more
-        self.studio.dialogues, more = load_dialogues(paths.data_dir() / "diyaloglar.csv")
-        self.problems += more
-        studio = self.studio
-        self.known = check.known_words(self.words, studio.sentences, studio.phrases,
-                                       *studio.dialogues.values())
+        levels = [load_level(name, lambda file, name=name: paths.list_file(file, name))
+                  for name in LEVELS]
+        chosen = levels.pop(LEVELS.index(self.level))
+        self.words = chosen.words
+        self.studio.use(chosen, [w for level in levels for w in level.words])
+        self.other_sentences = [s for level in levels for s in level.sentences]
+        self.every_word = self.words + self.studio.other_words
+        self.problems = [p for level in (chosen, *levels) for p in level.problems]
+        self.known = check.known_words(
+            self.every_word, *(items for level in (chosen, *levels) for items in
+                               (level.sentences, level.phrases, *level.dialogues.values())))
 
     def refresh_streak(self, today):
         days = self.store.finished_days()
@@ -332,7 +351,7 @@ class Window(Adw.ApplicationWindow):
         self.load_lists()
         title, text, rows = section()
         clear(self.practice_list)
-        self.practice_list.append(label(title, "title-1"))
+        self.practice_list.append(label(f"{title} · {self.level}", "title-1"))
         if text:
             self.practice_list.append(label(text))
         self.practice_list.append(boxed_list(*rows))
@@ -399,7 +418,7 @@ class Window(Adw.ApplicationWindow):
         self.lesson = build()
         self.back.set_visible(True)
         self.stack.set_visible_child_name("lesson")
-        self.lesson_page.start(self.lesson, self.words, self.known)
+        self.lesson_page.start(self.lesson, self.every_word, self.known)
 
     # --- daily lesson ---
 
@@ -407,7 +426,7 @@ class Window(Adw.ApplicationWindow):
         self.refresh_home()  # the day or the lists may have changed
         self.back.set_visible(True)
         self.stack.set_visible_child_name("lesson")
-        self.lesson_page.start(self.lesson, self.words, self.known)
+        self.lesson_page.start(self.lesson, self.every_word, self.known)
 
     def show_done(self):
         lesson = self.lesson

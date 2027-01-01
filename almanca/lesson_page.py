@@ -118,7 +118,7 @@ class LessonPage(Gtk.Box):
 
     def start(self, lesson, words, known=frozenset()):
         self.lesson, self.words, self.known = lesson, words, known
-        self.nouns = {f for w in words if w.is_noun for f in w.forms}
+        self.nouns = {f for w in words if w.is_noun for f in (*w.forms, w.plural) if f}
         self._next()
 
     def leave(self):

@@ -149,6 +149,8 @@ def check_word(word, answer: str, all_words=()) -> Result:
             return Result(RETRY, "Çok yakın: bir harfin üstünde noktalar olmalı (ä ö ü).")
         if word.kind == "fiil" and any(_other_form(given, t) for t in targets):
             return Result(RETRY, "Çok yakın: fiilin mastar halini yaz (-en).")
+        if f"sich {given}" in targets:
+            return Result(RETRY, "Fiil doğru. Bu fiil dönüşlü, başına sich ekle.")
         form = next((f for f in word.forms if is_typo(given, fold(f))), None)
         if form is None:
             if any(len(t) == 4 and one_typo_apart(given, t) for t in targets):

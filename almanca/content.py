@@ -5,9 +5,10 @@ A bad row never stops the app: it is skipped and reported with its line number.
 
 import csv
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 ARTICLES = ("der", "die", "das")
+LEVELS = ("A1", "A2")
 
 
 @dataclass(frozen=True)
@@ -29,6 +30,11 @@ class Word:
     @property
     def german(self) -> str:
         return f"{self.article} {self.forms[0]}".strip()
+
+    @property
+    def keys(self) -> set[str]:
+        """How sentences name this word: a reflexive verb without "sich"."""
+        return {form.removeprefix("sich ") for form in self.forms}
 
     @property
     def meanings(self) -> set[str]:
@@ -249,3 +255,34 @@ def load_sentences(path):
                                   _split(row.get("kelimeler", "")),
                                   row.get("aciklama", "")))
     return sentences, problems
+
+
+@dataclass
+class Level:
+    """Everything from one level's five files."""
+    name: str
+    words: list
+    sentences: list
+    phrases: list
+    gaps: list
+    grammar: dict
+    dialogues: dict
+    problems: list
+
+
+def load_level(name, file) -> Level:
+    """file: list name -> path. Every level numbers its rows from 1, so the
+    cards of A2 and up carry the level: a2-17. A1 keeps the bare number."""
+    def own(items):
+        if name == "A1":
+            return items
+        return [replace(item, id=f"{name.lower()}-{item.id}") for item in items]
+
+    words, p1 = load_words(file("kelimeler"))
+    sentences, p2 = load_sentences(file("cumleler"))
+    phrases, p3 = load_phrases(file("tabirler"))
+    gaps, grammar, p4 = load_grammar(file("dilbilgisi"))
+    dialogues, p5 = load_dialogues(file("diyaloglar"))
+    return Level(name, own(words), own(sentences), own(phrases), own(gaps), grammar,
+                 {title: own(lines) for title, lines in dialogues.items()},
+                 p1 + p2 + p3 + p4 + p5)

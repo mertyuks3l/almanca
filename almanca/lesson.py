@@ -36,8 +36,12 @@ def new_word_count(due: int) -> int:
 
 
 class Lesson:
-    def __init__(self, store, words, sentences, today, rng=random):
+    def __init__(self, store, words, sentences, today, rng=random,
+                 other_words=(), other_sentences=()):
+        """New words and sentences come from the chosen level. The other
+        levels only bring back what was learned there before."""
         self.store, self.sentences, self.today, self.rng = store, sentences, today, rng
+        self.other_sentences = other_sentences
         day = store.day(today)
         self.seconds, self.sentences_done = day.seconds, day.sentences
         self.finished = day.done
@@ -46,8 +50,9 @@ class Lesson:
         self.right = self.asked = 0
 
         cards = store.cards(WORD)
-        self.words = {w.id: w for w in words}
-        due = [w for w in words if w.id in cards and cards[w.id].due <= today]
+        every_word = [*words, *other_words]
+        self.words = {w.id: w for w in every_word}
+        due = [w for w in every_word if w.id in cards and cards[w.id].due <= today]
         reviewed = sum(c.last == today != c.first for c in cards.values())
         # Extra words from free practice don't use up the daily ones
         introduced = sum(c.first == today for c in cards.values()) - store.extra_words(today)
@@ -132,7 +137,7 @@ class Lesson:
         seen = set()
         for id in self.store.cards(WORD):
             if id in self.words:
-                seen.update(self.words[id].forms)
+                seen.update(self.words[id].keys)
 
         def unknown(s):
             return sum(w not in seen for w in s.words)
@@ -140,7 +145,8 @@ class Lesson:
         rest = [s for s in self.sentences
                 if s.id not in cards or cards[s.id].last != self.today]
         known = [s for s in rest if not unknown(s)]
-        due = sorted((s for s in known if s.id in cards and cards[s.id].due <= self.today),
+        due = sorted((s for s in [*known, *self.other_sentences]
+                      if s.id in cards and cards[s.id].due <= self.today),
                      key=lambda s: cards[s.id].due)
         fresh = [s for s in known if s.id not in cards]
         half = self.sentence_count // 2

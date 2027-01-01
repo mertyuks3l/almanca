@@ -1,0 +1,70 @@
+numara,diyalog,kisi,almanca,turkce,yanlis,aciklama
+1,Hafta sonu nasıldı?,Lena,"Na, wie war dein Wochenende?","E, hafta sonun nasıldı?",,
+2,Hafta sonu nasıldı?,ben,Sehr schön! Ich war mit Freunden am See.|Es war schön. Ich war mit Freunden am See.,Çok güzeldi! Arkadaşlarla göldeydim.,Sehr schön! Ich gehe morgen an den See.|Mein Wochenende ist am Montag.,Geçmişte olan bir şey: war.
+3,Hafta sonu nasıldı?,Lena,Toll! Was habt ihr dort gemacht?,Harika! Orada ne yaptınız?,,
+4,Hafta sonu nasıldı?,ben,Wir sind geschwommen und haben gegrillt.|Wir haben gegrillt und sind geschwommen.,Yüzdük ve mangal yaptık.,Wir schwimmen und grillen gern.|Wir haben geschwommen sein.,schwimmen hareket bildirir: wir sind geschwommen.
+5,Hafta sonu nasıldı?,Lena,Das klingt super. War das Wasser nicht kalt?,Kulağa harika geliyor. Su soğuk değil miydi?,,
+6,Hafta sonu nasıldı?,ben,"Doch, ein bisschen, aber es hat Spaß gemacht.|Doch, aber es hat Spaß gemacht.","Soğuktu biraz, ama eğlenceliydi.","Ja, das Wasser trinke ich kalt.|Nein, es war sehr kalt.","Olumsuz soruya ""hayır, öyleydi"" demek için doch."
+7,Daire gezme,Vermieter,Guten Tag! Sie kommen wegen der Wohnung?,İyi günler! Daire için mi geldiniz?,,
+8,Daire gezme,ben,"Ja, genau. Wir haben gestern telefoniert.|Ja, wir haben gestern telefoniert.","Evet, aynen. Dün telefonda konuşmuştuk.","Nein, ich wohne schon hier.|Ja, ich telefoniere gern.",telefonieren ge- almaz: telefoniert.
+9,Daire gezme,Vermieter,Kommen Sie herein. Das hier ist das Wohnzimmer.,Buyurun içeri. Burası oturma odası.,,
+10,Daire gezme,ben,Schön hell! Wie hoch ist die Miete?|Wie hoch ist die Miete?,Ne aydınlık! Kira ne kadar?,Schön hell! Wie groß sind Sie?|Wie alt ist die Miete?,Kira için hoch kullanılır: Wie hoch ist die Miete?
+11,Daire gezme,Vermieter,"800 Euro, die Heizung ist inklusive.","800 avro, ısıtma dahil.",,
+12,Daire gezme,ben,Und ab wann ist die Wohnung frei?|Ab wann ist die Wohnung frei?,Peki daire ne zamandan itibaren boş?,Und seit wann sind Sie frei?|Und wo ist die Wohnung?,ab wann = ne zamandan itibaren
+13,Daire gezme,Vermieter,Ab dem ersten Mai.,1 Mayıs'tan itibaren.,,
+14,Daire gezme,ben,Perfekt. Ich nehme die Wohnung.|Ich nehme die Wohnung.,Harika. Daireyi tutuyorum.,Perfekt. Ich nehme das Medikament.|Ich nehme die Wohnung mit.,"nehmen burada tutmak, almak anlamında."
+15,Şikâyet: bozuk ürün,Verkäuferin,"Guten Tag, wie kann ich Ihnen helfen?","İyi günler, size nasıl yardımcı olabilirim?",,
+16,Şikâyet: bozuk ürün,ben,"Ich habe gestern diese Lampe gekauft, aber sie ist kaputt.|Diese Lampe ist kaputt. Ich habe sie gestern gekauft.",Dün bu lambayı aldım ama bozuk.,"Ich möchte gestern eine Lampe kaufen.|Ich bin kaputt, und die Lampe auch.",die Lampe → sie
+17,Şikâyet: bozuk ürün,Verkäuferin,"Oh, das tut mir leid. Haben Sie den Kassenbon?","Ah, üzgünüm. Kasa fişiniz var mı?",,
+18,Şikâyet: bozuk ürün,ben,"Ja, hier ist er.|Ja, hier bitte.","Evet, işte burada.","Ja, hier ist das Rezept.|Nein, ich zahle mit Karte.",Fiş = der Kassenbon. das Rezept = tarif ya da reçete.
+19,Şikâyet: bozuk ürün,Verkäuferin,Möchten Sie eine neue Lampe oder Ihr Geld zurück?,"Yeni bir lamba mı istersiniz, paranızı mı?",,
+20,Şikâyet: bozuk ürün,ben,"Ich hätte gern mein Geld zurück.|Ich möchte mein Geld zurück.|Mein Geld zurück, bitte.",Paramı geri almak istiyorum.,"Ich möchte mein Geld zurückgeben.|Ich habe kein Geld, danke.",zurück = geri
+21,Davet,Jonas,Hast du am Samstag schon etwas vor?,Cumartesi için bir planın var mı?,,
+22,Davet,ben,"Nein, noch nicht. Warum?|Noch nicht. Warum?|Nein, warum?","Hayır, henüz yok. Neden?","Ja, vor dem Haus.|Nein, am Samstag war ich dort.",etwas vorhaben = bir planı olmak
+23,Davet,Jonas,"Ich mache eine Party, weil ich umgezogen bin.",Taşındığım için bir parti veriyorum.,,
+24,Davet,ben,"Super, ich komme gern! Soll ich etwas mitbringen?|Ich komme gern! Soll ich etwas mitbringen?","Süper, seve seve gelirim! Bir şey getireyim mi?","Super, du kommst gern!|Ich komme gern. Muss ich umziehen?",Soll ich ...? = ...-eyim mi?
+25,Davet,Jonas,Vielleicht einen Salat?,Belki bir salata?,,
+26,Davet,ben,"Klar, mache ich. Wann fängt die Party an?|Mache ich! Wann fängt die Party an?","Tabii, yaparım. Parti ne zaman başlıyor?","Klar, ich bin ein Salat.|Klar. Wann war die Party?",anfangen → fängt ... an
+27,Davet,Jonas,Um acht. Bis Samstag!,Sekizde. Cumartesi görüşürüz!,,
+28,Davet,ben,Bis Samstag! Ich freue mich.|Ich freue mich. Bis Samstag!,Cumartesi görüşürüz! Sabırsızlanıyorum.,Bis gestern! Ich freue mich.|Gute Besserung!,sich freuen: ich freue mich
+29,Tren gecikince,ben,"Entschuldigung, fährt der Zug nach Köln heute nicht?|Fährt der Zug nach Köln heute nicht?","Affedersiniz, Köln treni bugün gitmiyor mu?","Entschuldigung, fahren Sie nach Köln heute nicht?|Entschuldigung, wo ist der Flughafen?",
+30,Tren gecikince,Mitarbeiter,"Doch, aber er hat 40 Minuten Verspätung.","Gidiyor, ama 40 dakika gecikmeli.",,
+31,Tren gecikince,ben,Oh nein! Dann verpasse ich meinen Anschluss.|Dann verpasse ich meinen Anschluss.,Olamaz! O zaman aktarmamı kaçıracağım.,"Oh nein! Dann verkaufe ich meinen Zug.|Schön, dann schlafe ich hier.",der Anschluss = aktarma treni
+32,Tren gecikince,Mitarbeiter,Wohin möchten Sie denn?,Nereye gitmek istiyorsunuz?,,
+33,Tren gecikince,ben,Nach Bonn. Gibt es einen anderen Zug?|Nach Bonn. Gibt es noch einen anderen Zug?,Bonn'a. Başka bir tren var mı?,"In Bonn. Gibt es ein anderes Bonn?|Aus Bonn, und Sie?",Nereye? şehirle → nach
+34,Tren gecikince,Mitarbeiter,"Ja, um 15:20 Uhr von Gleis 7.","Evet, 15.20'de 7. perondan.",,
+35,Tren gecikince,ben,Vielen Dank für Ihre Hilfe!|Danke für Ihre Hilfe!,Yardımınız için çok teşekkürler!,Vielen Dank für Ihre Verspätung!|Ich helfe Ihnen gern!,danke für + Akkusativ
+36,Eczanede,Apothekerin,"Guten Tag, was kann ich für Sie tun?","İyi günler, sizin için ne yapabilirim?",,
+37,Eczanede,ben,Ich habe seit gestern Halsschmerzen und Husten.|Seit gestern habe ich Halsschmerzen und Husten.,Dünden beri boğaz ağrım ve öksürüğüm var.,Ich hatte gestern Hunger und Durst.|Mein Hals ist seit gestern müde.,Hâlâ sürüyorsa seit + şimdiki zaman.
+38,Eczanede,Apothekerin,Haben Sie auch Fieber?,Ateşiniz de var mı?,,
+39,Eczanede,ben,"Nein, zum Glück nicht.|Nein, Fieber habe ich nicht.","Hayır, neyse ki yok.","Nein, Fieber schmeckt mir nicht.|Ja, Glück habe ich.",zum Glück = neyse ki
+40,Eczanede,Apothekerin,"Dann nehmen Sie diese Tabletten, dreimal am Tag.","O zaman bu tabletleri alın, günde üç kez.",,
+41,Eczanede,ben,Vor dem Essen oder nach dem Essen?|Vor oder nach dem Essen?,"Yemekten önce mi, sonra mı?",Unter dem Essen oder neben dem Essen?|Was gibt es heute zu essen?,vor ve nach zamanda Dativ ister.
+42,Eczanede,Apothekerin,Nach dem Essen. Gute Besserung!,Yemekten sonra. Geçmiş olsun!,,
+43,Eczanede,ben,"Danke schön, auf Wiedersehen!|Danke, auf Wiedersehen!|Vielen Dank, auf Wiedersehen!","Teşekkürler, hoşça kalın!","Danke, Ihnen auch gute Besserung!|Guten Appetit!",
+44,İşte ilk gün,Kollegin,"Hallo, du bist neu hier, oder?","Merhaba, burada yenisin, değil mi?",,
+45,İşte ilk gün,ben,"Ja, heute ist mein erster Tag.|Ja, das ist mein erster Tag.","Evet, bugün ilk günüm.","Ja, ich bin seit zehn Jahren hier.|Nein, ich heiße neu.",der Tag → mein erster Tag
+46,İşte ilk gün,Kollegin,Herzlich willkommen! Was hast du vorher gemacht?,Hoş geldin! Daha önce ne yaptın?,,
+47,İşte ilk gün,ben,Ich habe zwei Jahre in einem Hotel gearbeitet.|Ich habe in einem Hotel gearbeitet.,İki yıl bir otelde çalıştım.,Ich arbeite nächstes Jahr in einem Hotel.|Ich habe zwei Jahre im Hotel geschlafen.,arbeiten → gearbeitet
+48,İşte ilk gün,Kollegin,Interessant! Hast du schon die Küche gesehen?,İlginç! Mutfağı gördün mü?,,
+49,İşte ilk gün,ben,"Nein, kannst du sie mir zeigen?|Nein, noch nicht. Kannst du sie mir zeigen?","Hayır, bana gösterebilir misin?","Nein, kannst du mich kochen?|Ja, ich habe Hunger gesehen.",die Küche → sie. Zamirlerde önce Akkusativ: sie mir.
+50,İşte ilk gün,Kollegin,"Klar, komm mit. Dort gibt es auch Kaffee.","Tabii, gel. Orada kahve de var.",,
+51,İşte ilk gün,ben,"Super, den brauche ich jetzt!|Den brauche ich jetzt!","Harika, tam da ona ihtiyacım var!","Super, das Kaffee brauche ich!|Nein, ich bin kein Kaffee.",der Kaffee → den (Akkusativ)
+52,Tatil planı,Partner,Wohin sollen wir im Sommer fahren?,Yazın nereye gidelim?,,
+53,Tatil planı,ben,Ich möchte gern ans Meer.|Ich möchte ans Meer.,Ben denize gitmek istiyorum.,Ich möchte gern am Meer.|Ich war gern ans Meer.,Nereye? → an das = ans Meer
+54,Tatil planı,Partner,Am Meer ist es im August zu heiß. Wie wäre es mit den Bergen?,Ağustosta deniz kenarı çok sıcak. Dağlara ne dersin?,,
+55,Tatil planı,ben,"In den Bergen ist es kühler, aber auch langweiliger.|Dort ist es kühler, aber auch langweiliger.","Dağlar daha serin, ama daha da sıkıcı.",In den Bergen ist es kühl wie langweilig.|Die Berge sind am Meer.,"Karşılaştırma: kühl → kühler, langweilig → langweiliger"
+56,Tatil planı,Partner,Dann fahren wir eine Woche ans Meer und eine Woche in die Berge.,"O zaman bir hafta denize, bir hafta dağa gideriz.",,
+57,Tatil planı,ben,Gute Idee! Ich suche gleich ein Hotel.|Gute Idee! Ich suche ein Hotel.,İyi fikir! Hemen bir otel arıyorum.,Gute Idee! Ich verstecke gleich ein Hotel.|Gute Reise! Ich bleibe hier.,"gleich = hemen, birazdan"
+58,Yolda karşılaşma,Nachbarin,"Ach, hallo! Wir haben uns lange nicht gesehen!","A, merhaba! Uzun zamandır görüşmedik!",,
+59,Yolda karşılaşma,ben,"Stimmt! Ich war drei Wochen im Urlaub.|Ja, ich war drei Wochen im Urlaub.",Doğru! Üç hafta tatildeydim.,Stimmt! Ich sehe Sie auch nicht.|Ich gehe seit drei Wochen Urlaub.,im Urlaub sein = tatilde olmak
+60,Yolda karşılaşma,Nachbarin,"Ach, wie schön! Wo waren Sie denn?","Ah, ne güzel! Neredeydiniz?",,
+61,Yolda karşılaşma,ben,"In der Türkei, bei meiner Familie.|Ich war in der Türkei, bei meiner Familie.","Türkiye'de, ailemin yanındaydım.","In die Türkei, zu meiner Familie.|Aus der Türkei, mit dem Auto.","Nerede? → Dativ: in der Türkei, bei meiner Familie"
+62,Yolda karşılaşma,Nachbarin,Und wie war das Wetter?,Peki hava nasıldı?,,
+63,Yolda karşılaşma,ben,Viel wärmer als hier!|Es war viel wärmer als hier!,Buradan çok daha sıcaktı!,Viel warm wie hier!|Das Wetter war müde.,warm → wärmer als
+64,Kursta,Lehrerin,Warum bist du gestern nicht gekommen?,Dün neden gelmedin?,,
+65,Kursta,ben,Weil ich zum Arzt gehen musste.|Ich musste zum Arzt gehen.|Ich musste zum Arzt.,Doktora gitmem gerektiği için.,Weil ich musste zum Arzt gehen.|Weil ich bin der Arzt.,weil cümlesinde çekimli fiil en sonda.
+66,Kursta,Lehrerin,Ach so. Geht es dir wieder besser?,Anladım. Daha iyi misin?,,
+67,Kursta,ben,"Ja, danke. Was haben wir als Hausaufgabe?|Ja, danke. Haben wir Hausaufgaben?","Evet, teşekkürler. Ödevimiz ne?","Ja, danke. Was ist ein Haus?|Nein, mir geht es am besten.",gut → besser → am besten
+68,Kursta,Lehrerin,Seite 20. Und nächste Woche schreiben wir einen Test.,Sayfa 20. Haftaya da bir sınav yapıyoruz.,,
+69,Kursta,ben,"Oh, dann muss ich am Wochenende lernen.|Dann muss ich am Wochenende lernen.",O zaman hafta sonu çalışmam lazım.,"Oh, dann muss ich am Wochenende studieren lassen.|Schön, ich schreibe Ihnen auch.",Ders çalışmak = lernen; üniversitede okumak = studieren

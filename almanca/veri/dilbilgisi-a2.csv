@@ -1,0 +1,108 @@
+numara,konu,soru,cevap,yanlis,turkce,aciklama
+1,Perfekt: haben ile geçmiş,,,,,Konuşurken geçmiş zaman Perfekt ile söylenir: haben + fiilin 3. hali (Partizip II). Fiilin 3. hali cümlenin sonuna gider: Ich habe Brot gekauft.
+2,Perfekt: haben ile geçmiş,,,,,"Düzenli fiiller: ge- + kök + -t: machen → gemacht, kaufen → gekauft. Düzensizler çoğunlukla -en ile biter: lesen → gelesen, trinken → getrunken."
+3,Perfekt: haben ile geçmiş,,,,,"be-, ver-, er-, ent- ile başlayan ve -ieren ile biten fiiller ge- almaz: besucht, verstanden, telefoniert. Ayrılan fiilde ge- araya girer: eingekauft."
+4,Perfekt: haben ile geçmiş,Ich ___ gestern Brot gekauft.,habe,bin|hat,Dün ekmek aldım.,"kaufen → haben ile, ich habe"
+5,Perfekt: haben ile geçmiş,Wir haben einen Film ___. (sehen),gesehen,geseht|sehen,Bir film izledik.,sehen → gesehen
+6,Perfekt: haben ile geçmiş,Hast du das Buch schon ___? (lesen),gelesen,gelest|lesen,Kitabı okudun mu?,lesen → gelesen
+7,Perfekt: haben ile geçmiş,Sie hat Kaffee ___. (trinken),getrunken,getrinkt|getrinken,Kahve içti.,trinken → getrunken (i → u)
+8,Perfekt: haben ile geçmiş,Er hat gestern viel ___. (arbeiten),gearbeitet,gearbeit|arbeitet,Dün çok çalıştı.,Kök -t ile bitince araya e girer: gearbeitet
+9,Perfekt: haben ile geçmiş,Ich habe meine Tante ___. (besuchen),besucht,gebesucht|besuchen,Teyzemi ziyaret ettim.,be- varsa ge- yok: besucht
+10,Perfekt: haben ile geçmiş,Habt ihr schon ___? (einkaufen),eingekauft,geeinkauft|einkauft,Alışverişi yaptınız mı?,Ayrılan fiilde ge- araya girer: ein-ge-kauft
+11,Perfekt: haben ile geçmiş,Ich habe die Frage nicht ___. (verstehen),verstanden,geverstanden|versteht,Soruyu anlamadım.,ver- varsa ge- yok: verstanden
+12,Perfekt: sein ile geçmiş,,,,,"Bir yerden bir yere gitmeyi ya da durum değişmesini anlatan fiiller Perfekt'te sein alır: gehen, fahren, kommen, fliegen, aufstehen, einschlafen."
+13,Perfekt: sein ile geçmiş,,,,,"bleiben ve sein de sein ile çekilir: Ich bin geblieben. Ich bin gewesen. Ama günlük dilde ""ich war"" daha yaygındır."
+14,Perfekt: sein ile geçmiş,Ich ___ nach Berlin gefahren.,bin,habe|ist,Berlin'e gittim.,fahren hareket bildirir → sein
+15,Perfekt: sein ile geçmiş,Wir ___ ins Kino gegangen.,sind,haben|seid,Sinemaya gittik.,gehen → sein
+16,Perfekt: sein ile geçmiş,Er ___ um sieben Uhr aufgestanden.,ist,hat|bin,Saat yedide kalktı.,aufstehen durum değişmesi → sein
+17,Perfekt: sein ile geçmiş,Ich ___ gestern Fußball gespielt.,habe,bin|hat,Dün futbol oynadım.,spielen yer değiştirme bildirmez → haben
+18,Perfekt: sein ile geçmiş,Wann bist du nach Hause ___? (kommen),gekommen,gekommt|kommen,Eve ne zaman geldin?,kommen → gekommen
+19,Perfekt: sein ile geçmiş,Sie sind nach Ankara ___. (fliegen),geflogen,gefliegt|geflegen,Ankara'ya uçtular.,fliegen → geflogen (ie → o)
+20,Perfekt: sein ile geçmiş,Ich ___ zu Hause geblieben.,bin,habe|war,Evde kaldım.,bleiben hareket bildirmese de sein alır
+21,Perfekt: sein ile geçmiş,Das Kind ___ schnell eingeschlafen.,ist,hat|wird,Çocuk çabuk uyudu.,"einschlafen (uykuya dalmak) → sein, schlafen → haben"
+22,"Yan cümle: weil, dass, wenn",,,,,"weil (çünkü), dass (-dığını) ve wenn (eğer, -ince) yan cümle başlatır. Yan cümlede çekimli fiil en sona gider: ..., weil ich müde bin."
+23,"Yan cümle: weil, dass, wenn",,,,,"Yan cümle başta durursa ana cümle fiille başlar: Wenn es regnet, bleibe ich zu Hause."
+24,"Yan cümle: weil, dass, wenn",,,,,"denn de ""çünkü"" demektir ama fiilin yerini değiştirmez: ..., denn ich bin müde."
+25,"Yan cümle: weil, dass, wenn","Ich bleibe zu Hause, ___ ich krank bin.",weil,denn|dass,Hasta olduğum için evde kalıyorum.,Fiil sonda → weil
+26,"Yan cümle: weil, dass, wenn","Ich bleibe zu Hause, ___ ich bin krank.",denn,weil|dass,"Evde kalıyorum, çünkü hastayım.",Fiil ikinci sırada → denn
+27,"Yan cümle: weil, dass, wenn","Ich glaube, ___ er heute kommt.",dass,weil|wenn,Bugün geleceğini sanıyorum.,"glauben, wissen, sagen → dass"
+28,"Yan cümle: weil, dass, wenn","___ es regnet, nehmen wir den Bus.",Wenn,Dass|Denn,Yağmur yağarsa otobüse bineriz.,Şart → wenn
+29,"Yan cümle: weil, dass, wenn","Er lernt Deutsch, weil er in Berlin ___. (arbeiten)",arbeitet,arbeiten|arbeitest,Berlin'de çalıştığı için Almanca öğreniyor.,"er arbeitet, sonda ama yine çekimli"
+30,"Yan cümle: weil, dass, wenn","Wenn ich Zeit habe, ___ ich dich. (besuchen)",besuche,besuchen|besuchst,Zamanım olursa seni ziyaret ederim.,Ana cümle fiille başlar: besuche ich
+31,"Yan cümle: weil, dass, wenn","Ich weiß, dass du recht ___. (haben)",hast,habst|haben,Haklı olduğunu biliyorum.,du hast
+32,"Yan cümle: weil, dass, wenn","Sie sagt, dass sie keine Zeit ___. (haben)",hat,habe|hast,Zamanı olmadığını söylüyor.,"sie hat, cümlenin sonunda"
+33,Dativ: kime?,,,,,"""Kime?"" sorusunun cevabı Dativ olur. der/das → dem, die → der, çoğul → den (isim de -n alır): dem Mann, der Frau, den Kindern."
+34,Dativ: kime?,,,,,"Zamirler: mir (bana), dir (sana), ihm (ona, erkek), ihr (ona, kadın), uns (bize), euch (size), ihnen / Ihnen (onlara / size)."
+35,Dativ: kime?,,,,,"Bu fiiller hep Dativ ister: helfen, danken, gefallen, gehören, schmecken, passen, antworten."
+36,Dativ: kime?,Ich helfe ___ Mann. (der),dem,den|der,Adama yardım ediyorum.,helfen + Dativ: der → dem
+37,Dativ: kime?,Ich danke ___ Frau. (die),der,die|dem,Kadına teşekkür ediyorum.,danken + Dativ: die → der
+38,Dativ: kime?,Kannst du ___ helfen? (ich),mir,mich|ich,Bana yardım edebilir misin?,helfen + Dativ: mir
+39,Dativ: kime?,Das Buch gehört ___. (er),ihm,ihn|er,Kitap onun.,gehören + Dativ: er → ihm
+40,Dativ: kime?,Wie gefällt ___ die Stadt? (du),dir,dich|du,Şehri beğendin mi?,gefallen + Dativ: dir
+41,Dativ: kime?,Sie schenkt ___ Kindern Bücher. (die),den,die|der,Çocuklara kitap hediye ediyor.,Çoğul Dativ: den Kindern
+42,Dativ: kime?,"Ich gebe ___ einen Stift. (sie, kadın)",ihr,sie|ihm,Ona (kadına) bir kalem veriyorum.,sie → ihr
+43,Dativ: kime?,Er zeigt ___ seine Wohnung. (wir),uns,wir|unser,Bize dairesini gösteriyor.,wir → uns
+44,Yer: Dativ mı Akkusativ mi?,,,,,"in, an, auf, unter, über, vor, hinter, neben, zwischen iki hal alır. Nerede? (wo) → Dativ. Nereye? (wohin) → Akkusativ."
+45,Yer: Dativ mı Akkusativ mi?,,,,,"stehen, liegen, sitzen, hängen durumu anlatır → Dativ. stellen, legen, gehen hareketi anlatır → Akkusativ."
+46,Yer: Dativ mı Akkusativ mi?,,,,,"Kısaltmalar: in dem = im, in das = ins, an dem = am, an das = ans."
+47,Yer: Dativ mı Akkusativ mi?,Das Buch liegt auf ___ Tisch. (der),dem,den|der,Kitap masanın üzerinde.,Nerede? → Dativ
+48,Yer: Dativ mı Akkusativ mi?,Ich lege das Buch auf ___ Tisch. (der),den,dem|der,Kitabı masanın üzerine koyuyorum.,Nereye? → Akkusativ
+49,Yer: Dativ mı Akkusativ mi?,Wir gehen heute ___ Kino.,ins,im|in,Bugün sinemaya gidiyoruz.,Nereye? → in das = ins
+50,Yer: Dativ mı Akkusativ mi?,Wir sind gerade ___ Kino.,im,ins|in,Şu an sinemadayız.,Nerede? → in dem = im
+51,Yer: Dativ mı Akkusativ mi?,Die Lampe steht neben ___ Bett. (das),dem,das|den,Lamba yatağın yanında duruyor.,Nerede? → Dativ: das → dem
+52,Yer: Dativ mı Akkusativ mi?,Die Katze springt auf ___ Sofa. (das),das,dem|den,Kedi kanepenin üzerine atlıyor.,Nereye? → Akkusativ: das değişmez
+53,Yer: Dativ mı Akkusativ mi?,Er wartet vor ___ Tür. (die),der,die|dem,Kapının önünde bekliyor.,Nerede? → Dativ: die → der
+54,Yer: Dativ mı Akkusativ mi?,Häng das Bild an ___ Wand! (die),die,der|den,Resmi duvara as!,Nereye? → Akkusativ: die değişmez
+55,Karşılaştırma,,,,,"-er ile karşılaştırılır: klein → kleiner. Kısa sıfatlar çoğu kez nokta alır: alt → älter, groß → größer, warm → wärmer."
+56,Karşılaştırma,,,,,"""-den daha"" = als: Er ist größer als ich. ""kadar"" = so ... wie: Er ist so groß wie ich."
+57,Karşılaştırma,,,,,"En üstünlük: am -sten: am kleinsten. Düzensizler: gut → besser → am besten, viel → mehr → am meisten, gern → lieber → am liebsten."
+58,Karşılaştırma,Mein Bruder ist ___ als ich. (alt),älter,alter|altest,Ağabeyim benden büyük.,alt → älter
+59,Karşılaştırma,Berlin ist größer ___ Hamburg.,als,wie|dann,Berlin Hamburg'dan büyük.,Fark varsa als
+60,Karşılaştırma,Sie ist so groß ___ ich.,wie,als|dass,Benim kadar uzun.,so ... wie eşitlik bildirir
+61,Karşılaştırma,Dieses Hotel ist ___ als das andere. (gut),besser,guter|mehr gut,Bu otel diğerinden daha iyi.,gut → besser
+62,Karşılaştırma,Ich trinke ___ Tee als Kaffee. (gern),lieber,gerner|mehr,Çayı kahveden daha çok severim.,gern → lieber
+63,Karşılaştırma,Im Juli ist es am ___. (warm),wärmsten,warmsten|wärmer,Temmuzda hava en sıcaktır.,warm → am wärmsten
+64,Karşılaştırma,Heute habe ich ___ Zeit als gestern. (viel),mehr,vieler|viel,Bugün dünden daha çok zamanım var.,viel → mehr
+65,Karşılaştırma,Welcher Zug fährt am ___? (schnell),schnellsten,schneller|schnell,En hızlı hangi tren gider?,am + -sten
+66,Ayrılan ve dönüşlü fiiller,,,,,Ayrılan fiillerde ön ek sona gider: anrufen → Ich rufe dich an. Modal fiille birleşik kalır: Ich muss dich anrufen.
+67,Ayrılan ve dönüşlü fiiller,,,,,"Dönüşlü fiiller zamir alır: ich ... mich, du ... dich, er/sie/es ... sich, wir ... uns, ihr ... euch, sie/Sie ... sich."
+68,Ayrılan ve dönüşlü fiiller,Ich rufe dich morgen ___. (anrufen),an,auf|ab,Seni yarın arıyorum.,anrufen → rufe ... an
+69,Ayrılan ve dönüşlü fiiller,Der Zug ___ um acht Uhr ab. (abfahren),fährt,fahrt|abfährt,Tren saat sekizde kalkıyor.,abfahren → fährt ... ab
+70,Ayrılan ve dönüşlü fiiller,Ich muss heute früh ___. (aufstehen),aufstehen,stehe auf|aufgestanden,Bugün erken kalkmam lazım.,Modal fiille birleşik mastar sonda
+71,Ayrılan ve dönüşlü fiiller,Steigen Sie hier ___! (aussteigen),aus,ein|auf,Burada inin!,aussteigen → steigen ... aus
+72,Ayrılan ve dönüşlü fiiller,Ich freue ___ sehr.,mich,mir|sich,Çok seviniyorum.,ich → mich
+73,Ayrılan ve dönüşlü fiiller,Er fühlt ___ nicht gut.,sich,ihn|mich,Kendini iyi hissetmiyor.,er → sich
+74,Ayrılan ve dönüşlü fiiller,Wir treffen ___ um sechs.,uns,sich|wir,Saat altıda buluşuyoruz.,wir → uns
+75,Ayrılan ve dönüşlü fiiller,Hast du ___ schon angezogen?,dich,dir|sich,Giyindin mi?,du → dich
+76,Sıfat ekleri,,,,,"Artikel der/das/die gibi belirliyse sıfat -e alır: der alte Mann, das neue Auto, die kleine Tasche. Akkusativ der → den ... -en."
+77,Sıfat ekleri,,,,,"ein ile cinsiyet sıfatta görünür: ein alter Mann (der), ein neues Auto (das), eine kleine Tasche (die). Akkusativ: einen alten Mann."
+78,Sıfat ekleri,,,,,"Dativ'de ve belirli artikelli çoğulda ek hep -en: mit dem alten Mann, die neuen Schuhe."
+79,Sıfat ekleri,Das ist ein ___ Hund. (groß),großer,große|großes,Bu büyük bir köpek.,der Hund → ein großer Hund
+80,Sıfat ekleri,Sie hat ein ___ Kleid. (rot),rotes,rote|roter,Kırmızı bir elbisesi var.,das Kleid → ein rotes Kleid
+81,Sıfat ekleri,Ich suche eine ___ Wohnung. (klein),kleine,kleiner|kleines,Küçük bir daire arıyorum.,die Wohnung → eine kleine Wohnung
+82,Sıfat ekleri,Er kauft einen ___ Mantel. (neu),neuen,neuer|neue,Yeni bir palto alıyor.,"der Mantel, Akkusativ → einen neuen Mantel"
+83,Sıfat ekleri,Der ___ Mann heißt Karl. (alt),alte,alter|alten,Yaşlı adamın adı Karl.,der + sıfat-e
+84,Sıfat ekleri,Die ___ Schuhe sind teuer. (schwarz),schwarzen,schwarze|schwarzer,Siyah ayakkabılar pahalı.,Çoğulda die + -en
+85,Sıfat ekleri,Ich fahre mit dem ___ Auto. (neu),neuen,neue|neuem,Yeni arabayla gidiyorum.,mit + Dativ → -en
+86,Sıfat ekleri,Das ___ Haus gefällt mir. (weiß),weiße,weißes|weißen,Beyaz ev hoşuma gidiyor.,das + sıfat-e
+87,Edatlar ve halleri,,,,,"Hep Akkusativ: für, ohne, gegen, durch, um. Hep Dativ: mit, nach, aus, zu, von, bei, seit, gegenüber."
+88,Edatlar ve halleri,,,,,"Zamanda: um + saat (um acht Uhr), am + gün (am Montag), im + ay, mevsim (im Juli), seit = -den beri, vor = ... önce."
+89,Edatlar ve halleri,Das Geschenk ist für ___ Vater. (mein),meinen,mein|meinem,Hediye babam için.,für + Akkusativ: der → meinen
+90,Edatlar ve halleri,Ich wohne bei ___ Eltern. (meine),meinen,meine|meiner,Ailemin yanında oturuyorum.,"bei + Dativ, çoğul → meinen Eltern"
+91,Edatlar ve halleri,Der Kurs beginnt ___ Montag.,am,im|um,Kurs pazartesi başlıyor.,Günlerle am
+92,Edatlar ve halleri,Wir treffen uns ___ acht Uhr.,um,am|im,Saat sekizde buluşuyoruz.,Saatle um
+93,Edatlar ve halleri,___ Sommer ist es heiß.,Im,Am|Um,Yazın hava sıcak.,Mevsim ve aylarla im
+94,Edatlar ve halleri,Ich lerne ___ einem Jahr Deutsch.,seit,vor|für,Bir yıldır Almanca öğreniyorum.,Hâlâ sürüyor → seit
+95,Edatlar ve halleri,Ich war ___ zwei Jahren in Wien.,vor,seit|nach,İki yıl önce Viyana'daydım.,Bitti → vor + Dativ
+96,Edatlar ve halleri,Wir gehen durch ___ Park. (der),den,dem|der,Parkın içinden geçiyoruz.,durch + Akkusativ
+97,"war, hatte ve modal fiillerin geçmişi",,,,,"sein, haben ve modal fiiller geçmişte Perfekt yerine genellikle Präteritum ile söylenir: ich war, ich hatte, ich konnte."
+98,"war, hatte ve modal fiillerin geçmişi",,,,,"Modal fiillerde nokta düşer: können → konnte, müssen → musste, dürfen → durfte. wollen → wollte, sollen → sollte."
+99,"war, hatte ve modal fiillerin geçmişi",,,,,"Çekim: ich konnte, du konntest, er konnte, wir konnten, ihr konntet, sie konnten. ich ve er hep aynı."
+100,"war, hatte ve modal fiillerin geçmişi",Gestern ___ ich krank. (sein),war,bin|hatte,Dün hastaydım.,ich war
+101,"war, hatte ve modal fiillerin geçmişi","Wir ___ keine Zeit. (haben, geçmiş)",hatten,hatte|waren,Zamanımız yoktu.,wir hatten
+102,"war, hatte ve modal fiillerin geçmişi",Ich ___ gestern nicht kommen. (können),konnte,könnte|kannte,Dün gelemedim.,können → konnte. könnte = -ebilirdi
+103,"war, hatte ve modal fiillerin geçmişi",Er ___ am Sonntag arbeiten. (müssen),musste,müsste|musst,Pazar günü çalışmak zorundaydı.,müssen → musste (nokta düşer)
+104,"war, hatte ve modal fiillerin geçmişi",Wo ___ du gestern? (sein),warst,wart|war,Dün neredeydin?,du warst
+105,"war, hatte ve modal fiillerin geçmişi",Als Kind ___ ich Pilot werden. (wollen),wollte,will|wollten,Çocukken pilot olmak istiyordum.,ich wollte
+106,"war, hatte ve modal fiillerin geçmişi",Wir ___ nicht lange bleiben. (dürfen),durften,dürften|darften,Uzun kalmamıza izin yoktu.,dürfen → durften (nokta düşer)
+107,"war, hatte ve modal fiillerin geçmişi",___ ihr gestern zu Hause? (sein),Wart,Warst|Waren,Dün evde miydiniz?,ihr wart

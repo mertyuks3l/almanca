@@ -16,12 +16,9 @@ def data_dir() -> Path:
     return Path(base) / "almanca"
 
 
-def words_file() -> Path:
-    return data_dir() / "kelimeler.csv"
-
-
-def sentences_file() -> Path:
-    return data_dir() / "cumleler.csv"
+def list_file(name: str, level: str) -> Path:
+    """kelimeler.csv is A1; the other levels carry their name: kelimeler-a2.csv."""
+    return data_dir() / (f"{name}.csv" if level == "A1" else f"{name}-{level.lower()}.csv")
 
 
 def lists() -> list[Path]:

@@ -1,0 +1,51 @@
+numara,konu,almanca,kelimesi,turkce,benzer,aciklama
+1,Duygu ve tepki,Das freut mich.,bu beni sevindiriyor,Buna sevindim.,,
+2,Duygu ve tepki,Ich bin enttäuscht.,hayal kırıklığına uğradım,Hayal kırıklığına uğradım.,,enttäuscht von + Dativ: bir kişi ya da şeyden
+3,Duygu ve tepki,Keine Sorge!,endişe yok,Merak etme!,No worries,
+4,Duygu ve tepki,So ein Mist!,böyle bir gübre,Hay aksi!,,"Kızınca söylenir, hafif kaba."
+5,Duygu ve tepki,Ich bin stolz auf dich.,senin üzerine gururluyum,Seninle gurur duyuyorum.,,stolz auf + Akkusativ
+6,Duygu ve tepki,Das ist mir peinlich.,bu bana utanç verici,Utandım.,,"peinlich = utandırıcı; ""painful"" değil"
+7,Duygu ve tepki,Mir ist langweilig.,bana sıkıcı,Canım sıkılıyor.,,"""Ich bin langweilig"" ise ""ben sıkıcı biriyim"" demek."
+8,Duygu ve tepki,Das macht mir Spaß.,bu bana eğlence yapıyor,Bundan keyif alıyorum.,,Spaß machen = eğlenceli olmak
+9,Duygu ve tepki,Ich habe Angst vor Hunden.,köpeklerin önünde korkum var,Köpeklerden korkuyorum.,,Angst haben vor + Dativ
+10,Duygu ve tepki,Zum Glück!,şansa,Neyse ki!,Luckily,
+11,Öneri ve plan,Hast du Lust auf Kino?,sinemaya isteğin var mı,Sinemaya gitmek ister misin?,,Lust haben auf + Akkusativ
+12,Öneri ve plan,Wie wäre es mit morgen?|Wie wär's mit morgen?,yarınla nasıl olurdu,Yarına ne dersin?,How about tomorrow?,
+13,Öneri ve plan,Passt dir das?,bu sana uyuyor mu,Sana uyar mı?,,Resmî hali: Passt Ihnen das?
+14,Öneri ve plan,Ich bin dabei!,yanındayım,Ben de varım!,I'm in,
+15,Öneri ve plan,Das klingt gut.,bu iyi çınlıyor,Kulağa hoş geliyor.,That sounds good,
+16,Öneri ve plan,Es kommt darauf an.|Das kommt darauf an.,onun üzerine geliyor,Duruma göre değişir.,It depends,
+17,Öneri ve plan,Ich muss leider absagen.,ne yazık ki iptal demeliyim,Maalesef gelemeyeceğim.,,absagen = bir planı iptal etmek
+18,Öneri ve plan,Vielleicht ein andermal.,belki başka sefer,Belki başka zaman.,Maybe another time,
+19,Öneri ve plan,Ich melde mich.,kendimi bildiririm,Sana haber veririm.,,Ich melde mich bei dir. da denir.
+20,Öneri ve plan,Abgemacht!,anlaşıldı,Anlaştık!,It's a deal,
+21,Evde ve misafirlikte,Fühl dich wie zu Hause!,kendini evde gibi hisset,Kendi evindeymiş gibi davran!,Make yourself at home,
+22,Evde ve misafirlikte,Nimm doch Platz!,yer alsana,Otursana!,,Resmî hali: Nehmen Sie Platz!
+23,Evde ve misafirlikte,Kann ich dir etwas anbieten?,sana bir şey sunabilir miyim,Sana bir şey ikram edebilir miyim?,,
+24,Evde ve misafirlikte,Greif zu!,uzan,"Buyur, al!",,Sofrada yemek ikram ederken.
+25,Evde ve misafirlikte,Darf ich reinkommen?|Kann ich reinkommen?,içeri gelebilir miyim,İçeri girebilir miyim?,May I come in?,
+26,Evde ve misafirlikte,Danke für die Einladung.|Vielen Dank für die Einladung.,davet için teşekkür,Davet için teşekkürler.,Thanks for the invitation,
+27,Evde ve misafirlikte,Komm gut nach Hause!,eve iyi gel,Yolun açık olsun! (eve dönene),Get home safely,
+28,Evde ve misafirlikte,Zum Wohl!,iyiliğe,Şerefe!,,Daha çok şarapta. Birada: Prost!
+29,Evde ve misafirlikte,Wir sehen uns!,birbirimizi göreceğiz,Görüşürüz!,See you,
+30,Evde ve misafirlikte,Mach's gut!,onu iyi yap,Kendine iyi bak!,,Samimi vedalaşma.
+31,İşte ve derste,Ich habe viel zu tun.,yapacak çok şeyim var,İşim çok.,I have a lot to do,
+32,İşte ve derste,Ich bin gleich fertig.,hemen hazırım,Birazdan bitiriyorum.,,"fertig = bitmiş, hazır"
+33,İşte ve derste,Schönen Feierabend!,güzel iş çıkışı,İyi dinlenmeler! (iş çıkışında),,
+34,İşte ve derste,Mach dir keine Gedanken.,kendine düşünce yapma,Kafana takma.,,
+35,İşte ve derste,Das schaffst du!,bunu başarırsın,Başarabilirsin!,You can do it,
+36,İşte ve derste,Ich bin auf dem Weg.|Ich bin unterwegs.,yolun üzerindeyim,Yoldayım.,I'm on my way,
+37,İşte ve derste,Kein Wunder!,mucize yok,Şaşmamalı!,No wonder,
+38,İşte ve derste,Gute Idee!,iyi fikir,İyi fikir!,Good idea,
+39,İşte ve derste,Immer mit der Ruhe!,hep sakinlikle,"Acele etme, sakin ol!",,
+40,İşte ve derste,Das habe ich vergessen.,bunu unuttum,Bunu unuttum.,,vergessen: Perfekt hali mastarla aynı.
+41,Deyimler,Ich habe einen Kater.,bir erkek kedim var,Akşamdan kalmayım.,,der Kater hem erkek kedi hem akşamdan kalma hali.
+42,Deyimler,Du nimmst mich auf den Arm.,beni kolunun üstüne alıyorsun,Benimle dalga geçiyorsun.,You're pulling my leg,
+43,Deyimler,Du hast einen Vogel!,bir kuşun var,Sen kafayı yemişsin!,,"Kaba sayılır, yalnızca yakın arkadaşa."
+44,Deyimler,Ich habe einen Ohrwurm.,bir kulak solucanım var,Bir şarkı dilime takıldı.,Earworm,
+45,Deyimler,Er hat zwei linke Hände.,iki sol eli var,Eli hiçbir işe yatkın değil.,,İngilizcede sol el değil sol ayak: two left feet
+46,Deyimler,"Aus den Augen, aus dem Sinn.","gözlerden uzak, akıldan uzak",Gözden ırak olan gönülden de ırak olur.,"Out of sight, out of mind",
+47,Deyimler,Das ist nicht mein Bier.,bu benim biram değil,Bu beni ilgilendirmez.,That's not my business,
+48,Deyimler,Viele Köche verderben den Brei.,çok aşçı lapayı bozar,Horozu çok olan köyün sabahı geç olur.,Too many cooks spoil the broth,
+49,Deyimler,Lügen haben kurze Beine.,yalanların bacakları kısa,Yalancının mumu yatsıya kadar yanar.,,
+50,Deyimler,Ich verstehe die Welt nicht mehr.,dünyayı artık anlamıyorum,Aklım almıyor.,,
