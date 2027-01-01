@@ -115,7 +115,7 @@ kelime başa döner, aynı derste bir kez daha ve ertesi gün yine sorulur.
 | **A1** | 476 | 83 | 94 | 10 konu, 80 soru | 15 |
 | **A2** | 266 | 79 | 50 | 10 konu, 80 soru | 10 |
 | **B1** | 371 | 86 | 50 | 10 konu, 80 soru | 10 |
-| **B2** | 168 | 80 | 50 | 10 konu, 80 soru | 10 |
+| **B2** | 300 | 80 | 50 | 10 konu, 80 soru | 10 |
 
 Yeni kelimeler ve serbest çalışma seçtiğin seviyeden gelir. Öğrendiğin kelimelerin tekrarı hangi
 seviyeden olursa olsun sürer. Seri ve 10 dakika sınırı ortaktır; günde en fazla 5 yeni kelime,

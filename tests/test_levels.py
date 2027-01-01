@@ -33,7 +33,7 @@ class Lists(unittest.TestCase):
     def test_no_bad_rows_and_enough_of_everything(self):
         for level in self.each():
             self.assertEqual(level.problems, [])
-            self.assertGreaterEqual(len(level.words), 150)
+            self.assertGreaterEqual(len(level.words), 250)
             self.assertGreaterEqual(len(level.sentences), 79)
             self.assertGreaterEqual(len(level.phrases), 50)
             self.assertEqual(len(level.grammar), 10)
