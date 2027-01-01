@@ -186,12 +186,12 @@ class Lessons(unittest.TestCase):
 
     def test_intervals(self):
         day, gaps = DAY, []
-        for _ in range(7):
+        for _ in range(9):
             self.store.grade(WORD, "1", True, day)
             due = self.store.cards(WORD)["1"].due
             gaps.append((due - day).days)
             day = due
-        self.assertEqual(gaps, [1, 3, 7, 14, 30, 60, 60])
+        self.assertEqual(gaps, [1, 3, 7, 14, 30, 60, 120, 240, 240])
         self.store.grade(WORD, "1", False, day)
         self.assertEqual(self.store.cards(WORD)["1"].box, 0)
 

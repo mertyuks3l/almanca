@@ -96,7 +96,7 @@ exec-once = ~/.local/bin/almanca
 2. Günü gelen eski kelimeler sorulur.
 3. Cümleler kurulur: ilk seferde kelimeleri sıralayarak, sonra yazarak.
 
-Doğru bildiğin kelime sırasıyla 1, 3, 7, 14, 30 ve 60 gün sonra yine gelir. Yanlış bildiğin
+Doğru bildiğin kelime sırasıyla 1, 3, 7, 14, 30, 60, 120 ve 240 gün sonra yine gelir. Yanlış bildiğin
 kelime başa döner, aynı derste bir kez daha ve ertesi gün yine sorulur.
 
 - **Süre:** 8. dakikada kelimeler kesilip cümlelere geçilir, 10. dakikada ders biter.
@@ -112,10 +112,10 @@ kelime başa döner, aynı derste bir kez daha ve ertesi gün yine sorulur.
 
 | | Kelime | Cümle | Tabir | Dilbilgisi | Diyalog |
 | --- | --- | --- | --- | --- | --- |
-| **A1** | 472 | 83 | 94 | 10 konu, 80 soru | 15 |
-| **A2** | 254 | 79 | 50 | 10 konu, 80 soru | 10 |
-| **B1** | 240 | 86 | 50 | 10 konu, 80 soru | 10 |
-| **B2** | 315 | 80 | 50 | 10 konu, 80 soru | 10 |
+| **A1** | 476 | 83 | 94 | 10 konu, 80 soru | 15 |
+| **A2** | 266 | 79 | 50 | 10 konu, 80 soru | 10 |
+| **B1** | 371 | 86 | 50 | 10 konu, 80 soru | 10 |
+| **B2** | 168 | 80 | 50 | 10 konu, 80 soru | 10 |
 
 Yeni kelimeler ve serbest çalışma seçtiğin seviyeden gelir. Öğrendiğin kelimelerin tekrarı hangi
 seviyeden olursa olsun sürer. Seri ve 10 dakika sınırı ortaktır; günde en fazla 5 yeni kelime,
@@ -131,7 +131,7 @@ bir sözlükten ya da sınav listesinden kopyalanmadı.
 | Ne | Neyle karşılaştırıldı |
 | --- | --- |
 | A1, A2, B1 kelimelerinin seviyesi | Goethe-Institut'un A1, A2 ve B1 sınav kelime listeleri |
-| B2 kelimelerinin seviyesi | Karşılaştırılmadı, tahmin. Bildiğimiz bir Goethe B2 listesi yok |
+| B2 kelimelerinin seviyesi | Tahmin. A1, A2 ve B1 listelerinde geçenler o seviyelere taşındı; bildiğimiz bir Goethe B2 listesi yok |
 | Artikeller ve çoğullar | Almanca Wiktionary |
 | Almanca cümleler | LanguageTool (dilbilgisi denetleyicisi) |
 | Türkçe çeviriler, açıklamalar, yanlış seçenekler | **Kontrol edilmedi** |

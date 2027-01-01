@@ -5,7 +5,8 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 
 # Days until the next review after 1, 2, 3... right answers in a row
-INTERVALS = (1, 3, 7, 14, 30, 60)
+# (the long ones keep room for new words under the daily review limit)
+INTERVALS = (1, 3, 7, 14, 30, 60, 120, 240)
 
 WORD, SENTENCE = "kelime", "cumle"
 
@@ -13,7 +14,7 @@ SCHEMA = """
 CREATE TABLE IF NOT EXISTS kartlar (
     tur     TEXT NOT NULL,            -- kelime / cumle
     numara  TEXT NOT NULL,            -- the number in the CSV file
-    kutu    INTEGER NOT NULL,         -- 0..6, see INTERVALS
+    kutu    INTEGER NOT NULL,         -- 0..8, see INTERVALS
     sonraki TEXT NOT NULL,            -- next review, YYYY-MM-DD
     ilk     TEXT NOT NULL,
     son     TEXT NOT NULL,

@@ -33,7 +33,7 @@ class Lists(unittest.TestCase):
     def test_no_bad_rows_and_enough_of_everything(self):
         for level in self.each():
             self.assertEqual(level.problems, [])
-            self.assertGreaterEqual(len(level.words), 200)
+            self.assertGreaterEqual(len(level.words), 150)
             self.assertGreaterEqual(len(level.sentences), 79)
             self.assertGreaterEqual(len(level.phrases), 50)
             self.assertEqual(len(level.grammar), 10)
@@ -137,6 +137,17 @@ class Mixing(unittest.TestCase):
         tomorrow = self.lesson(self.a1, self.a2, DAY + timedelta(1))
         self.assertEqual(tomorrow.new, self.a1.words[8:13])
         self.assertLessEqual(set(self.a2.words[:5]), set(tomorrow.reviews))
+
+    def test_cards_from_the_shorter_schedule_go_on(self):
+        """Box 6 used to be the last one; such a card moves on to 120 days."""
+        day = DAY
+        for _ in range(6):
+            self.store.grade(WORD, "1", True, day)
+            day = self.store.cards(WORD)["1"].due
+        self.assertEqual(self.store.cards(WORD)["1"].box, 6)
+        self.store.grade(WORD, "1", True, day)
+        card = self.store.cards(WORD)["1"]
+        self.assertEqual((card.box, (card.due - day).days), (7, 120))
 
     def test_borrowed_words_dont_hold_a_sentence_back(self):
         """Starting with A2, a sentence made of A1 words can come at once."""
