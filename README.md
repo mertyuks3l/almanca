@@ -1,0 +1,152 @@
+# Almanca
+
+Günde en fazla 10 dakikalık Almanca dersi veren masaüstü uygulaması. A1 seviyesi için.
+Python ve GTK4 ile yazıldı, internetsiz çalışır.
+
+- Her gün 5 yeni kelime, en fazla 20 tekrar ve 4 cümle
+- İsimler hep artikeliyle sorulur: der, die, das
+- İngilizce benzerler gösterilir (Haus, house), yanıltıcı olanlar ayrıca işaretlenir (bekommen, "become" değil)
+- Güncel ve en uzun seri
+- Seçtiğin saatte bildirim; uygulama kapalıyken de gelir, ders bittiyse gelmez
+
+## Gerekenler
+
+Arch Linux / CachyOS:
+
+```bash
+sudo pacman -S --needed python python-gobject gtk4 libadwaita
+```
+
+libadwaita en az 1.7 olmalı. Bildirimin görünmesi için bir bildirim servisi çalışmalı.
+Noctalia bunu kendisi yapar, başka bir şey kurma. Noctalia kullanmıyorsan `mako` ya da
+`dunst` yeterli.
+
+## Kurulum
+
+```bash
+./kur.sh
+```
+
+Root istemez. Güncellemek için yeniden çalıştır; kelime listelerine ve ilerlemene dokunmaz.
+
+### Açılışta başlatma (Hyprland)
+
+`~/.config/hypr/autostart.lua` içinde, `hl.on("hyprland.start", function()` bloğuna:
+
+```lua
+hl.exec_cmd("~/.local/bin/almanca")
+```
+
+Hyprland'i eski `hyprland.conf` biçimiyle kullanıyorsan:
+
+```
+exec-once = ~/.local/bin/almanca
+```
+
+## Ders nasıl işler
+
+1. Yeni kelimeler gösterilir, sonra sorulur.
+2. Günü gelen eski kelimeler sorulur.
+3. Cümleler kurulur: ilk seferde kelimeleri sıralayarak, sonra yazarak.
+
+Doğru bildiğin kelime sırasıyla 1, 3, 7, 14, 30 ve 60 gün sonra yine gelir. Yanlış bildiğin
+kelime başa döner, aynı derste bir kez daha ve ertesi gün yine sorulur.
+
+- **Süre:** 8. dakikada kelimeler kesilip cümlelere geçilir, 10. dakikada ders biter.
+  Ekran başından kalkarsan bir soru en fazla 1 dakika sayılır.
+- **Birikme:** Günü gelen kelime 20'yi geçerse o gün 2 yeni kelime gelir, 40'ı geçerse hiç gelmez.
+- **Yazım:** `ä ö ü ß` için ekranda buton var; `ae oe ue ss` de kabul edilir. Tek harflik
+  hatada bir hak daha verilir.
+- **Yarıda kapatırsan** ders kaldığın yerden devam eder. Seri, ders tamamlanınca sayılır.
+- **Cümlede** doğru cevabın listede yoksa "Benim cevabım da doğru" de.
+
+## Hatırlatma
+
+Saati ana ekrandan seç. Uçbirimden de olur:
+
+```bash
+almanca --hatirlatma 20:30
+```
+
+```bash
+almanca --hatirlatma kapat
+```
+
+Bildirimi denemek için:
+
+```bash
+almanca --hatirlat --simdi
+```
+
+Bilgisayar o saatte kapalıysa bildirim, aynı gün açtığında gelir. Ertesi gün açarsan eski
+bildirim gelmez, o günün saati beklenir.
+
+Gelmiyorsa sırayla bak: Noctalia'nın rahatsız etme modu kapalı mı, timer kurulu mu, hata var mı?
+
+```bash
+systemctl --user list-timers almanca-hatirlat.timer
+```
+
+```bash
+journalctl --user -u almanca-hatirlat.service -n 20
+```
+
+## Kelimeleri düzenleme
+
+Her şey `~/.local/share/almanca/` klasöründe:
+
+| Dosya | İçinde |
+| --- | --- |
+| `kelimeler.csv` | kelimeler |
+| `cumleler.csv` | cümleler |
+| `ilerleme.db` | ilerleme, seri ve ayarlar (SQLite) |
+
+CSV dosyalarını uygulamanın menüsünden, LibreOffice ile ya da bir metin editörüyle aç.
+Hatalı satır atlanır ve ana ekranda satır numarasıyla gösterilir.
+
+`kelimeler.csv`:
+
+| Sütun | Anlamı |
+| --- | --- |
+| `numara` | Kelimenin kimliği. Değiştirirsen o kelimenin ilerlemesi sıfırlanır. Yeni kelimede boş bırakabilirsin. |
+| `tur` | isim, fiil, sıfat ... `isim` ise artikel zorunlu |
+| `artikel` | der, die, das ya da boş |
+| `almanca` | Kelime. Birden fazla doğru yazım varsa `\|` ile ayır: `bezahlen\|zahlen` |
+| `cogul` | Çoğulu, artikelsiz |
+| `turkce` | Anlamı. Anlamları ` / ` ile ayır, notu paranteze yaz |
+| `ingilizce` | İngilizce anlamı |
+| `benzer` | İngilizce benzeri, yoksa boş |
+| `yaniltici` | Yanıltıcı benzer uyarısı, yoksa boş |
+
+`cumleler.csv`: `numara`, `turkce`, `almanca` (doğru cevaplar `|` ile ayrılır, ilki gösterilir),
+`kelimeler` (cümlede geçen kelimeler, boşlukla; hepsini gördüğünde cümle sorulur) ve `aciklama`.
+
+Yeni kelimeler dosyadaki sırayla gelir. Virgül içeren metni tırnak içine al.
+
+## Kaldırma
+
+```bash
+./kaldir.sh
+```
+
+Uygulamayı, timer'ı ve menü kaydını siler. Kelime listelerin ve ilerlemen durur. Onları da
+silmek için (önce sorar, geri alınamaz):
+
+```bash
+./kaldir.sh --hepsi
+```
+
+Sonra autostart satırını `~/.config/hypr/autostart.lua` dosyasından elle sil.
+
+## Testler
+
+```bash
+python3 -m unittest
+```
+
+Arayüz testi gerçek pencereyi görünmez bir ekranda baştan sona kullanır ve resimlerini
+verdiğin klasöre kaydeder (`kwin` gerekir):
+
+```bash
+tests/hidden.sh /tmp/almanca-resimler --dark
+```
