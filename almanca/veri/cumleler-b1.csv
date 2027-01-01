@@ -1,0 +1,81 @@
+numara,turkce,almanca,kelimeler,aciklama
+1,Çevreyi korumalıyız.,Wir müssen die Umwelt schützen.|Wir sollten die Umwelt schützen.,Umwelt schützen,"müssen = -meliyiz, sollten = -sek iyi olur"
+2,Elektrik tasarrufu yapmaya çalışıyorum.,"Ich versuche, Strom zu sparen.",Strom sparen,versuchen ardından zu + mastar gelir.
+3,Çöpü ayırmak önemli.,"Es ist wichtig, den Müll zu trennen.",trennen,"Es ist wichtig, ... zu + mastar"
+4,Pek çok insan çok fazla enerji tüketiyor.,Viele Menschen verbrauchen zu viel Energie.,verbrauchen Energie,zu viel = çok fazla (gereğinden çok)
+5,Benim görüşüme göre bu doğru değil.,Meiner Meinung nach ist das nicht richtig.|Meiner Meinung nach stimmt das nicht.,Meinung,nach burada isimden sonra gelir: meiner Meinung nach.
+6,Bu kelime ne anlama geliyor?,Was bedeutet dieses Wort?|Was bedeutet das Wort?,bedeuten,
+7,Onu ikna edemedim.,Ich konnte ihn nicht überzeugen.|Ich konnte sie nicht überzeugen.|Ich habe ihn nicht überzeugt.,überzeugen,Modal fiilin geçmişi: konnte + mastar
+8,Bunun avantajları ve dezavantajları var.,Das hat Vorteile und Nachteile.|Das hat Vor- und Nachteile.,Vorteil Nachteil,Yazıda kısaltılabilir: Vor- und Nachteile.
+9,Bir çözüm bulmamız lazım.,Wir müssen eine Lösung finden.,Lösung,"die Lösung = sorunun çözümü, lösen = çözmek"
+10,Karar vermek zor.,"Es ist schwer, sich zu entscheiden.|Es ist schwierig, sich zu entscheiden.",entscheiden,Mastarda sich durur: sich entscheiden.
+11,Yağmur yağmasına rağmen yürüyüşe çıkıyoruz.,"Obwohl es regnet, gehen wir spazieren.|Wir gehen spazieren, obwohl es regnet.",obwohl,obwohl cümlesinde fiil sonda.
+12,Almanya'da çalışabilmek için Almanca öğreniyorum.,"Ich lerne Deutsch, um in Deutschland arbeiten zu können.|Ich lerne Deutsch, damit ich in Deutschland arbeiten kann.",damit,"Özne aynıysa um ... zu, farklıysa damit kullanılır."
+13,Yemek yedikten sonra dişlerimi fırçaladım.,"Nachdem ich gegessen hatte, habe ich mir die Zähne geputzt.|Nachdem ich gegessen hatte, putzte ich mir die Zähne.",nachdem,nachdem: önce olan iş bir basamak daha geçmişte (gegessen hatte).
+14,Gitmeden önce seni arıyorum.,"Bevor ich gehe, rufe ich dich an.|Ich rufe dich an, bevor ich gehe.",bevor,bevor cümlesinde fiil sonda.
+15,O yemek yaparken ben masayı hazırlıyorum.,"Während sie kocht, decke ich den Tisch.|Während er kocht, decke ich den Tisch.|Ich decke den Tisch, während sie kocht.|Ich decke den Tisch, während er kocht.",während,den Tisch decken = sofrayı kurmak
+16,Varır varmaz sana yazarım.,"Sobald ich ankomme, schreibe ich dir.|Ich schreibe dir, sobald ich ankomme.",sobald,Yan cümlede ayrılan fiil birleşir: ankomme.
+17,Çocukken köyde yaşıyordum.,"Als ich ein Kind war, habe ich in einem Dorf gewohnt.|Als Kind habe ich in einem Dorf gewohnt.|Als ich ein Kind war, wohnte ich in einem Dorf.|Als Kind wohnte ich in einem Dorf.|Als Kind habe ich auf dem Dorf gewohnt.",als,"Geçmişte tek bir dönem → als, wenn değil."
+18,Gelip gelmeyeceğini bilmiyorum.,"Ich weiß nicht, ob er kommt.|Ich weiß nicht, ob sie kommt.",ob,ob = -ip -mediğini. Evet/hayır sorusunu yan cümle yapar.
+19,"Bugün değil, yarın geliyor.","Er kommt nicht heute, sondern morgen.|Sie kommt nicht heute, sondern morgen.",sondern,"nicht ... sondern = ... değil, ..."
+20,Aslında evde kalmak istiyordum.,Eigentlich wollte ich zu Hause bleiben.|Ich wollte eigentlich zu Hause bleiben.,eigentlich,
+21,Muhtemelen haklısın.,Du hast wahrscheinlich recht.|Wahrscheinlich hast du recht.,wahrscheinlich,recht haben = haklı olmak
+22,Birden ışık söndü.,Plötzlich ging das Licht aus.|Plötzlich ist das Licht ausgegangen.,plötzlich,"ausgehen = sönmek, dışarı çıkmak"
+23,O zamanlar daha gençtim.,Damals war ich jünger.|Ich war damals jünger.|Damals war ich noch jung.,damals,
+24,Onu neredeyse hiç görmüyorum.,Ich sehe ihn kaum.|Ich sehe sie kaum.,kaum,kaum = neredeyse hiç. Yanına nicht gelmez.
+25,Yolculuk en az üç saat sürüyor.,Die Reise dauert mindestens drei Stunden.|Die Fahrt dauert mindestens drei Stunden.,mindestens dauern,"mindestens = en az, höchstens = en fazla"
+26,Başvurumu dün gönderdim.,Ich habe meine Bewerbung gestern abgeschickt.|Ich habe gestern meine Bewerbung abgeschickt.|Gestern habe ich meine Bewerbung abgeschickt.|Ich habe meine Bewerbung gestern geschickt.|Ich habe gestern meine Bewerbung geschickt.,Bewerbung,abschicken = yollamak
+27,Yarın bir iş görüşmem var.,Ich habe morgen ein Vorstellungsgespräch.|Morgen habe ich ein Vorstellungsgespräch.,Vorstellungsgespräch,
+28,İşinden istifa etti.,Er hat seine Stelle gekündigt.|Sie hat ihre Stelle gekündigt.|Er hat gekündigt.|Sie hat gekündigt.,kündigen,İşveren çıkarırsa: Ihm wurde gekündigt.
+29,Bu projeden ben sorumluyum.,Ich bin für dieses Projekt verantwortlich.|Ich bin verantwortlich für dieses Projekt.,verantwortlich,verantwortlich für + Akkusativ
+30,Kursa on beş kişi katılıyor.,An dem Kurs nehmen fünfzehn Personen teil.|Fünfzehn Personen nehmen an dem Kurs teil.|Am Kurs nehmen fünfzehn Personen teil.|Fünfzehn Personen nehmen am Kurs teil.,teilnehmen,teilnehmen an + Dativ
+31,Sınava hazırlanıyorum.,Ich bereite mich auf die Prüfung vor.,vorbereiten,sich vorbereiten auf + Akkusativ
+32,Hedefime ulaştım.,Ich habe mein Ziel erreicht.,Ziel erreichen,er- varsa ge- yok: erreicht
+33,Vazgeçme!,Gib nicht auf!,aufgeben,aufgeben → gib ... auf
+34,Ailem beni destekliyor.,Meine Familie unterstützt mich.|Meine Eltern unterstützen mich.,unterstützen,"unterstützen Akkusativ ister, helfen Dativ: hilft mir."
+35,Dosyayı kaydetmeyi unuttum.,"Ich habe vergessen, die Datei zu speichern.",Datei speichern,"vergessen, ... zu + mastar"
+36,Parolamı değiştirmem lazım.,Ich muss mein Passwort ändern.|Ich muss mein Passwort wechseln.,Passwort,ändern = bir şeyi değiştirmek
+37,İnternet bağlantısı kötü.,Die Internetverbindung ist schlecht.|Die Verbindung zum Internet ist schlecht.,Verbindung,"İki isim birleşir, artikeli sonuncusu belirler: die Internetverbindung."
+38,Reklamlar beni sinirlendiriyor.,Die Werbung nervt mich.|Werbung nervt mich.,Werbung,die Werbung tekil kullanılır. nerven = sinir etmek
+39,Bugün gazetede ilginç bir makale okudum.,Ich habe heute in der Zeitung einen interessanten Artikel gelesen.|Heute habe ich in der Zeitung einen interessanten Artikel gelesen.|Ich habe heute einen interessanten Artikel in der Zeitung gelesen.,Artikel,
+40,Hükûmet yeni bir yasa planlıyor.,Die Regierung plant ein neues Gesetz.,Regierung planen Gesetz,
+41,Herkesin aynı hakları var.,Alle haben die gleichen Rechte.|Alle haben dieselben Rechte.,Recht,
+42,Yurt dışında yaşamak istiyorum.,Ich möchte im Ausland leben.|Ich will im Ausland leben.,Ausland,"im Ausland = yurt dışında, ins Ausland = yurt dışına"
+43,Yeni şehre alıştım.,Ich habe mich an die neue Stadt gewöhnt.,gewöhnen,sich gewöhnen an + Akkusativ
+44,Ailemi özlüyorum.,Ich vermisse meine Familie.,vermissen,
+45,İki şehir arasındaki fark büyük.,Der Unterschied zwischen den beiden Städten ist groß.|Der Unterschied zwischen den zwei Städten ist groß.,Unterschied,zwischen + Dativ: den beiden Städten
+46,Kız kardeşin sana benziyor.,Deine Schwester ist dir ähnlich.|Deine Schwester sieht dir ähnlich.|Deine Schwester ähnelt dir.,ähnlich,ähnlich Dativ ister: dir ähnlich.
+47,Komşusuyla kavga etti.,Er hat sich mit seinem Nachbarn gestritten.|Sie hat sich mit ihrem Nachbarn gestritten.|Er hat mit seinem Nachbarn gestritten.|Sie hat mit ihrem Nachbarn gestritten.|Sie hat sich mit ihrer Nachbarin gestritten.|Er hat sich mit seiner Nachbarin gestritten.,streiten,der Nachbar zayıf isimdir: mit dem Nachbarn.
+48,Geciktiğim için özür dilerim.,Ich entschuldige mich für die Verspätung.|Ich entschuldige mich für meine Verspätung.|Entschuldigung für die Verspätung.,entschuldigen,sich entschuldigen für + Akkusativ
+49,Bana doğruyu söyle!,Sag mir die Wahrheit!|Sage mir die Wahrheit!,Wahrheit,
+50,Yarın geleceğine söz verdi.,"Er hat versprochen, morgen zu kommen.|Sie hat versprochen, morgen zu kommen.|Er hat versprochen, dass er morgen kommt.|Sie hat versprochen, dass sie morgen kommt.",versprechen,"versprechen, ... zu + mastar"
+51,Uçmaktan korkuyorum.,Ich habe Angst vor dem Fliegen.|Ich habe Angst zu fliegen.,Angst,Angst vor + Dativ. Fiil isim olunca das alır: das Fliegen.
+52,Yakında iyileşeceğini umuyorum.,"Ich hoffe, dass du bald wieder gesund wirst.|Ich hoffe, du wirst bald wieder gesund.|Ich hoffe, dass du bald gesund wirst.",hoffen,gesund werden = iyileşmek
+53,Bugün keyfi yerinde değil.,Er hat heute schlechte Laune.|Sie hat heute schlechte Laune.|Heute hat er schlechte Laune.|Heute hat sie schlechte Laune.,Laune,gute / schlechte Laune haben
+54,Seni şaşırtmak istedim.,Ich wollte dich überraschen.,überraschen,
+55,Kızıyla gurur duyuyor.,Er ist stolz auf seine Tochter.|Sie ist stolz auf ihre Tochter.,stolz,stolz auf + Akkusativ
+56,Biraz daha sabırlı olmalısın.,Du solltest etwas geduldiger sein.|Du solltest ein bisschen geduldiger sein.|Du musst etwas geduldiger sein.,geduldig,"solltest öğüt verir, musst zorunluluk bildirir."
+57,Çok fazla para harcadık.,Wir haben zu viel Geld ausgegeben.,ausgeben,ausgeben → ausgegeben
+58,Bana kalemini ödünç verir misin?,Kannst du mir deinen Stift leihen?|Leihst du mir deinen Stift?|Könntest du mir deinen Stift leihen?,leihen,"Önce kişi (Dativ), sonra eşya (Akkusativ)."
+59,Otelden şikâyet etmek istiyorum.,Ich möchte mich über das Hotel beschweren.,beschweren,sich beschweren über + Akkusativ
+60,Paket yarın teslim edilecek.,Das Paket wird morgen geliefert.,liefern,Edilgen: werden + fiilin 3. hali.
+61,İki kilo verdim.,Ich habe zwei Kilo abgenommen.,abnehmen,Almancada Kilo çoğulda değişmez.
+62,İlacın yan etkileri var mı?,Hat das Medikament Nebenwirkungen?,Nebenwirkung,
+63,Hafta sonu dinlenip toparlandım.,Ich habe mich am Wochenende gut erholt.|Ich habe mich am Wochenende erholt.|Am Wochenende habe ich mich gut erholt.|Am Wochenende habe ich mich erholt.,erholen,
+64,Daha çok hareket etmelisin.,Du solltest dich mehr bewegen.|Du musst dich mehr bewegen.,bewegen,
+65,İlk okul gününü hatırlıyor musun?,Erinnerst du dich an deinen ersten Schultag?|Kannst du dich an deinen ersten Schultag erinnern?,erinnern,sich erinnern an + Akkusativ
+66,Burada odaklanamıyorum.,Ich kann mich hier nicht konzentrieren.|Hier kann ich mich nicht konzentrieren.,konzentrieren,
+67,Telefonu kim icat etti?,Wer hat das Telefon erfunden?,erfinden,erfinden → erfunden
+68,Sonuç bizi şaşırttı.,Das Ergebnis hat uns überrascht.,Ergebnis überraschen,
+69,Elektrik on dokuzuncu yüzyılda şehirleri değiştirdi.,Im 19. Jahrhundert hat der Strom die Städte verändert.|Der Strom hat im 19. Jahrhundert die Städte verändert.|Der Strom hat die Städte im 19. Jahrhundert verändert.,Jahrhundert Strom verändern,im 19. Jahrhundert: im neunzehnten Jahrhundert diye okunur.
+70,Dedem geçen yıl öldü.,Mein Großvater ist letztes Jahr gestorben.|Letztes Jahr ist mein Großvater gestorben.|Mein Opa ist letztes Jahr gestorben.,sterben,sterben durum değişmesi → sein: ist gestorben.
+71,Ne oldu?,Was ist passiert?|Was ist geschehen?|Was ist los?,passieren geschehen,
+72,Toplantıyı cumaya ertelemek zorundayız.,Wir müssen die Besprechung auf Freitag verschieben.|Wir müssen das Meeting auf Freitag verschieben.,verschieben,verschieben auf + Akkusativ
+73,Konser cumartesi günü yapılıyor.,Das Konzert findet am Samstag statt.|Am Samstag findet das Konzert statt.,stattfinden,stattfinden → findet ... statt
+74,Acele etmeliyiz!,Wir müssen uns beeilen!,beeilen,
+75,Fiyatlar yükselmeye devam ediyor.,Die Preise steigen weiter.|Die Preise steigen immer weiter.,steigen,weiter + fiil = -meye devam etmek
+76,Bu bina yüz yıl önce inşa edildi.,Dieses Gebäude wurde vor hundert Jahren gebaut.|Das Gebäude wurde vor hundert Jahren gebaut.,Gebäude bauen,Geçmişte edilgen: wurde + gebaut
+77,Burada sigara içmek yasak.,"Hier ist Rauchen verboten.|Rauchen ist hier verboten.|Es ist verboten, hier zu rauchen.",verbieten,verbieten → verboten
+78,Bisikletim çalındı.,Mein Fahrrad wurde gestohlen.|Mein Fahrrad ist gestohlen worden.,stehlen,"stehlen → gestohlen, edilgen: wurde gestohlen"
+79,Zengin olsaydım dünyayı gezerdim.,"Wenn ich reich wäre, würde ich um die Welt reisen.|Ich würde um die Welt reisen, wenn ich reich wäre.",reich,Gerçek olmayan şart: wäre ... würde + mastar.
+80,Bana yardım eden kadın çok sabırlıydı.,"Die Frau, die mir geholfen hat, war sehr geduldig.|Die Frau, die mir half, war sehr geduldig.",geduldig,"İlgi cümlesi isimden sonra gelir, fiili sonda: die mir geholfen hat."

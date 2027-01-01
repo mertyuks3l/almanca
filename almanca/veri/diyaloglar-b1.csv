@@ -1,0 +1,72 @@
+numara,diyalog,kisi,almanca,turkce,yanlis,aciklama
+1,İş görüşmesi,Chefin,Erzählen Sie bitte etwas über sich.,Lütfen biraz kendinizden bahsedin.,,
+2,İş görüşmesi,ben,Ich habe eine Ausbildung als Koch gemacht und drei Jahre in einem Hotel gearbeitet.|Ich habe drei Jahre in einem Hotel als Koch gearbeitet.,Aşçılık eğitimi aldım ve üç yıl bir otelde çalıştım.,Ich möchte nicht über Sie sprechen.|Ich werde drei Jahre im Hotel schlafen.,"als + meslek: artikelsiz, als Koch."
+3,İş görüşmesi,Chefin,Warum möchten Sie bei uns arbeiten?,Neden bizde çalışmak istiyorsunuz?,,
+4,İş görüşmesi,ben,Weil ich mich weiterentwickeln möchte.|Ich möchte mich weiterentwickeln.,Kendimi geliştirmek istediğim için.,Weil mein Chef langweilig ist.|Weil ich möchte mich entwickeln.,weil cümlesinde fiil sonda: möchte.
+5,İş görüşmesi,Chefin,Was sind Ihre Stärken?,Güçlü yanlarınız neler?,,
+6,İş görüşmesi,ben,Ich bin zuverlässig und arbeite gern im Team.|Ich bin zuverlässig und teamfähig.,Güvenilirim ve ekip içinde çalışmayı severim.,Ich bin stark und kann schwere Sachen tragen.|Ich bin eifersüchtig und komme oft zu spät.,"die Stärke = güçlü yan, die Schwäche = zayıf yan"
+7,İş görüşmesi,Chefin,Haben Sie noch Fragen?,Sorunuz var mı?,,
+8,İş görüşmesi,ben,"Ja, ab wann könnte ich anfangen?|Ja, wann könnte ich anfangen?","Evet, ne zaman başlayabilirim?","Nein, ich habe schon gegessen.|Ja, wann hören Sie auf?",könnte kibar soru yapar.
+9,Kiralık evde sorun,ben,"Guten Tag, hier ist Deniz aus dem zweiten Stock. Die Heizung funktioniert nicht.|Guten Tag, die Heizung funktioniert nicht.","İyi günler, ikinci kattan Deniz ben. Kalorifer çalışmıyor.","Guten Tag, ich heize gern im zweiten Stock.|Guten Tag, ich bin die Heizung.",
+10,Kiralık evde sorun,Vermieter,"Oh, seit wann denn?","Öyle mi, ne zamandan beri?",,
+11,Kiralık evde sorun,ben,Seit gestern Abend. Es ist sehr kalt in der Wohnung.|Seit gestern Abend. In der Wohnung ist es sehr kalt.,Dün akşamdan beri. Ev çok soğuk.,Bis morgen Abend. Mir ist heiß.|Vor gestern Abend. Ich bin sehr kalt.,"""Üşüyorum"" = Mir ist kalt. ""Ich bin kalt"" denmez."
+12,Kiralık evde sorun,Vermieter,Ich rufe den Handwerker an. Sind Sie morgen zu Hause?,Ustayı arıyorum. Yarın evde misiniz?,,
+13,Kiralık evde sorun,ben,"Ja, ab 16 Uhr. Könnte er dann kommen?|Ab 16 Uhr. Könnte er dann kommen?","Evet, 16'dan itibaren. O zaman gelebilir mi?","Ja, ich war um 16 Uhr dort.|Nein, mein Haus kommt später.",
+14,Kiralık evde sorun,Vermieter,Das sollte klappen. Ich gebe Ihnen Bescheid.,Olur sanırım. Size haber veririm.,,
+15,Kiralık evde sorun,ben,Vielen Dank! Ich warte auf Ihren Anruf.|Danke! Ich warte auf Ihren Anruf.,Çok teşekkürler! Aramanızı bekliyorum.,"Vielen Dank! Ich warte für Ihren Anruf.|Danke, ich rufe den Koch.",warten auf + Akkusativ
+16,Görüş ayrılığı,Mia,"Ich finde, Handys sollten in der Schule verboten sein.",Bence telefonlar okulda yasak olmalı.,,
+17,Görüş ayrılığı,ben,Da bin ich anderer Meinung. Man kann damit auch lernen.|Ich bin anderer Meinung. Man kann damit auch lernen.,Ben öyle düşünmüyorum. Onunla öğrenmek de mümkün.,Da hast du die Meinung. Ich lerne das Handy.|Ich verbiete dir die Schule.,damit = onunla (eşya için)
+18,Görüş ayrılığı,Mia,Aber viele Schüler spielen nur damit.,Ama çoğu öğrenci onunla yalnızca oyun oynuyor.,,
+19,Görüş ayrılığı,ben,"Das stimmt, trotzdem finde ich ein Verbot übertrieben.|Das stimmt, aber ein Verbot finde ich übertrieben.","Doğru, yine de yasağı abartılı buluyorum.","Das stimmt, deshalb bin ich ein Handy.|Das stimmt, obwohl ich spiele.",trotzdem ardından hemen fiil: finde ich.
+20,Görüş ayrılığı,Mia,Was würdest du denn vorschlagen?,Peki sen ne önerirdin?,,
+21,Görüş ayrılığı,ben,Man könnte sie nur in den Pausen erlauben.|Man könnte Handys nur in den Pausen erlauben.,Yalnızca teneffüslerde izin verilebilir.,Man könnte die Pausen verbieten.|Ich würde gern eine Pause essen.,"könnte = -ebilirdi, öneri için"
+22,Görüş ayrılığı,Mia,Das wäre ein guter Kompromiss.,Bu iyi bir orta yol olurdu.,,
+23,Görüş ayrılığı,ben,"Genau, dann sind alle zufrieden.|Dann sind alle zufrieden.","Aynen, o zaman herkes memnun olur.","Genau, dann sind alle verboten.|Nein, ich bin ein Kompromiss.",
+24,Polise hırsızlık bildirme,Polizist,"Guten Tag, was ist passiert?","İyi günler, ne oldu?",,
+25,Polise hırsızlık bildirme,ben,Mir wurde in der U-Bahn die Tasche gestohlen.|In der U-Bahn wurde mir die Tasche gestohlen.,Metroda çantam çalındı.,Ich habe in der U-Bahn eine Tasche gestohlen.|Mir wurde in der U-Bahn die Tasche gekauft.,Edilgen: Mir wurde ... gestohlen. Çalınan kişi Dativ.
+26,Polise hırsızlık bildirme,Polizist,Wann haben Sie es bemerkt?,Ne zaman fark ettiniz?,,
+27,Polise hırsızlık bildirme,ben,"Als ich ausgestiegen bin, war sie weg.|Als ich ausstieg, war sie weg.",İndiğimde yoktu.,"Wenn ich aussteige, ist sie da.|Als ich eingeschlafen bin, war ich weg.",Geçmişte bir kez → als
+28,Polise hırsızlık bildirme,Polizist,Was war in der Tasche?,Çantada ne vardı?,,
+29,Polise hırsızlık bildirme,ben,"Mein Ausweis, mein Handy und etwa fünfzig Euro.|Mein Handy, mein Ausweis und etwa fünfzig Euro.","Kimliğim, telefonum ve yaklaşık elli avro.","Die U-Bahn, der Dieb und ich.|Mein Ausweis ist fünfzig Jahre alt.",etwa = yaklaşık
+30,Polise hırsızlık bildirme,Polizist,Bitte füllen Sie dieses Formular aus.,Lütfen bu formu doldurun.,,
+31,Polise hırsızlık bildirme,ben,Könnten Sie mir dabei helfen?|Können Sie mir dabei helfen?,Bu konuda bana yardım edebilir misiniz?,Könnten Sie mich dabei füllen?|Wo ist das Formular gestohlen?,helfen + Dativ: mir
+32,Randevu erteleme,Praxis,"Praxis Doktor Weber, guten Morgen.","Doktor Weber muayenehanesi, günaydın.",,
+33,Randevu erteleme,ben,Guten Morgen! Ich müsste meinen Termin leider verschieben.|Guten Morgen! Ich muss meinen Termin leider verschieben.,Günaydın! Maalesef randevumu ertelemem gerekiyor.,Guten Morgen! Ich müsste den Doktor verschieben.|Guten Morgen! Mein Termin verschiebt mich.,müsste ile rica yumuşar.
+34,Randevu erteleme,Praxis,Kein Problem. Wann war Ihr Termin?,Sorun değil. Randevunuz ne zamandı?,,
+35,Randevu erteleme,ben,Am Donnerstag um halb zehn.|Donnerstag um halb zehn.,Perşembe dokuz buçukta.,Im Donnerstag um halb neun.|Am Donnerstag bin ich halb zehn.,"halb zehn = 9.30, onun yarısı diye düşün."
+36,Randevu erteleme,Praxis,Würde Ihnen nächsten Dienstag um elf passen?,Gelecek salı on birde size uyar mı?,,
+37,Randevu erteleme,ben,"Ja, das passt mir gut.|Ja, das passt mir sehr gut.|Das passt mir gut.","Evet, bana uyar.","Ja, das passt mich gut.|Nein, die Hose ist zu klein.",passen + Dativ: mir
+38,Otel şikâyeti,Rezeption,"Guten Abend, was kann ich für Sie tun?","İyi akşamlar, sizin için ne yapabilirim?",,
+39,Otel şikâyeti,ben,Ich möchte mich beschweren. Mein Zimmer ist nicht sauber.|Mein Zimmer ist nicht sauber. Ich möchte mich beschweren.,Şikâyetim var. Odam temiz değil.,Ich möchte mich bedanken. Mein Zimmer ist schmutzig.|Ich möchte mein Zimmer sein.,sich beschweren über + Akkusativ
+40,Otel şikâyeti,Rezeption,Das tut mir sehr leid. Ich schicke sofort jemanden.,Çok özür dilerim. Hemen birini gönderiyorum.,,
+41,Otel şikâyeti,ben,Außerdem ist es sehr laut. Hätten Sie ein ruhigeres Zimmer?|Es ist auch sehr laut. Hätten Sie ein ruhigeres Zimmer?,Ayrıca çok gürültülü. Daha sakin bir odanız var mı?,Außerdem bin ich sehr laut. Haben Sie Ruhe?|Außerdem hätte ich gern mehr Lärm.,Hätten Sie ...? çok kibar sorudur.
+42,Otel şikâyeti,Rezeption,"Ja, im vierten Stock ist noch eins frei.","Evet, dördüncü katta bir tane daha boş.",,
+43,Otel şikâyeti,ben,"Das wäre sehr nett, danke.|Das wäre sehr nett, vielen Dank.","Çok iyi olur, teşekkürler.","Das war sehr Nacht, danke.|Nein, ich nehme den Aufzug mit.",wäre = olurdu
+44,Arkadaşa öğüt,Tom,Ich schlafe seit Wochen schlecht.,Haftalardır kötü uyuyorum.,,
+45,Arkadaşa öğüt,ben,Oh je. Hast du viel Stress bei der Arbeit?|Hast du viel Stress bei der Arbeit?,Vah vah. İşte çok mu stresin var?,Oh je. Hast du viel Arbeit im Bett?|Wie schön für dich!,bei der Arbeit = işte
+46,Arkadaşa öğüt,Tom,"Ja, und abends schaue ich immer lange aufs Handy.","Evet, akşamları da hep uzun uzun telefona bakıyorum.",,
+47,Arkadaşa öğüt,ben,An deiner Stelle würde ich das Handy früher weglegen.|Ich würde an deiner Stelle das Handy früher weglegen.,Yerinde olsam telefonu daha erken bırakırdım.,An deiner Stelle war ich ein Handy.|An meiner Stelle würdest du mehr arbeiten.,an deiner Stelle + würde: öğüt verir.
+48,Arkadaşa öğüt,Tom,Und wenn das nicht hilft?,Peki bu işe yaramazsa?,,
+49,Arkadaşa öğüt,ben,Dann solltest du mit einem Arzt sprechen.|Dann solltest du zu einem Arzt gehen.,O zaman bir doktorla konuşmalısın.,Dann solltest du den Arzt wecken.|Dann hast du den Arzt geholfen.,solltest = -sen iyi olur
+50,Arkadaşa öğüt,Tom,Du hast recht. Danke!,Haklısın. Teşekkürler!,,
+51,Arkadaşa öğüt,ben,Gern geschehen. Pass auf dich auf!|Gerne. Pass auf dich auf!,Rica ederim. Kendine dikkat et!,"Gern gestorben. Pass auf!|Bitte, schlaf nicht!",aufpassen auf + Akkusativ
+52,Çevre üzerine,Lehrer,Was macht ihr persönlich für die Umwelt?,Siz kişisel olarak çevre için ne yapıyorsunuz?,,
+53,Çevre üzerine,ben,"Ich fahre mit dem Rad, statt das Auto zu nehmen.|Statt das Auto zu nehmen, fahre ich mit dem Rad.",Arabayı almak yerine bisikletle gidiyorum.,"Ich nehme das Auto, statt Rad zu fahren.|Ich werfe das Rad weg, um zu sparen.",statt ... zu = -mek yerine
+54,Çevre üzerine,Lehrer,Sehr gut. Und was noch?,Çok iyi. Başka?,,
+55,Çevre üzerine,ben,"Wir trennen den Müll und versuchen, weniger Strom zu verbrauchen.|Wir trennen den Müll und verbrauchen weniger Strom.",Çöpü ayırıyoruz ve daha az elektrik tüketmeye çalışıyoruz.,"Wir trennen uns und verbrauchen den Müll.|Wir versuchen, mehr Abfall zu kaufen.","versuchen, ... zu + mastar"
+56,Çevre üzerine,Lehrer,"Glaubst du, dass das wirklich etwas ändert?",Bunun gerçekten bir şeyi değiştirdiğine inanıyor musun?,,
+57,Çevre üzerine,ben,"Ja, wenn alle mitmachen, können wir viel erreichen.|Wenn alle mitmachen, können wir viel erreichen.","Evet, herkes katılırsa çok şey başarabiliriz.","Ja, wenn alle mitkommen, wird der Bus voll.|Nein, ich glaube nicht an Busse.",mitmachen = katılmak
+58,Çocukluk anıları,Oma,"Weißt du noch, wie wir früher am See waren?",Eskiden göle gittiğimizi hatırlıyor musun?,,
+59,Çocukluk anıları,ben,"Ja, daran erinnere ich mich gern.|Ja, ich erinnere mich gern daran.","Evet, bunu severek hatırlıyorum.","Ja, davon erinnere ich mich nicht.|Nein, der See hat mich vergessen.",sich erinnern an → daran
+60,Çocukluk anıları,Oma,Du wolltest nie aus dem Wasser kommen.,Sudan hiç çıkmak istemezdin.,,
+61,Çocukluk anıları,ben,Stimmt! Und du hast uns immer Kuchen mitgebracht.|Du hast uns immer Kuchen mitgebracht.,Doğru! Sen de bize hep kek getirirdin.,"Stimmt! Und du hast den Kuchen geschwommen.|Nein, ich war der Kuchen.",mitbringen → mitgebracht
+62,Çocukluk anıları,Oma,Sollen wir im Sommer wieder hinfahren?,Yazın yine gidelim mi?,,
+63,Çocukluk anıları,ben,Das wäre schön! Ich freue mich schon darauf.|Das wäre schön! Ich freue mich darauf.,Güzel olur! Şimdiden sabırsızlanıyorum.,Das war schön! Ich freue mich gestern.|Das wäre schade! Ich bleibe im See.,sich freuen auf → darauf
+64,İnternet bağlantısı,Hotline,"Technischer Kundendienst, wie kann ich helfen?","Teknik müşteri hizmetleri, nasıl yardımcı olabilirim?",,
+65,İnternet bağlantısı,ben,Seit heute Morgen habe ich kein Internet mehr.|Ich habe seit heute Morgen kein Internet mehr.,Bu sabahtan beri internetim yok.,Seit heute Morgen habe ich viel Internet gegessen.|Ich suche im Internet den Morgen.,kein ... mehr = artık yok
+66,İnternet bağlantısı,Hotline,Haben Sie das Gerät schon neu gestartet?,Cihazı yeniden başlattınız mı?,,
+67,İnternet bağlantısı,ben,"Ja, zweimal, aber es hat nichts gebracht.|Ja, aber es hat nichts gebracht.","Evet, iki kez, ama bir işe yaramadı.","Ja, es hat mir Kaffee gebracht.|Nein, das Gerät ist zu jung.",Es bringt nichts. = Bir işe yaramaz.
+68,İnternet bağlantısı,Hotline,Dann schicke ich Ihnen einen Techniker. Passt Ihnen Freitag?,O zaman size bir teknisyen gönderiyorum. Cuma uyar mı?,,
+69,İnternet bağlantısı,ben,Ginge es auch früher? Ich arbeite von zu Hause.|Geht es auch früher? Ich arbeite von zu Hause aus.,Daha erken olabilir mi? Evden çalışıyorum.,"Ginge ich auch früher? Ich habe keine Arbeit.|Freitag passt mir nicht, er ist zu eng.","ginge = olur muydu, gehen fiilinin kibar hali"
+70,İnternet bağlantısı,Hotline,"Moment ... Ja, morgen um neun.","Bir dakika ... Evet, yarın dokuzda.",,
+71,İnternet bağlantısı,ben,"Perfekt, vielen Dank für Ihre Hilfe!|Vielen Dank für Ihre Hilfe!","Harika, yardımınız için çok teşekkürler!","Perfekt, vielen Dank um Ihre Hilfe!|Schade, auf Wiedersehen gestern!",danke für + Akkusativ

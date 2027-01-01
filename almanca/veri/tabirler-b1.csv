@@ -1,0 +1,51 @@
+numara,konu,almanca,kelimesi,turkce,benzer,aciklama
+1,Görüş bildirme,"Ich bin der Meinung, dass das falsch ist.",bunun yanlış olduğu görüşündeyim,Bunun yanlış olduğu görüşündeyim.,,der Meinung sein + dass
+2,Görüş bildirme,Da hast du recht.|Du hast recht.,orada hakkın var,Haklısın.,You're right,
+3,Görüş bildirme,Da bin ich anderer Meinung.|Ich bin anderer Meinung.,orada başka görüşteyim,Ben başka düşünüyorum.,,Kibarca karşı çıkmak için.
+4,Görüş bildirme,Meinetwegen.,benim yüzümden,Bana göre hava hoş.,,
+5,Görüş bildirme,"Ehrlich gesagt, nein.","dürüst söylenmiş, hayır",Açıkçası hayır.,"Honestly, no",
+6,Görüş bildirme,Das kommt nicht infrage.|Das kommt nicht in Frage.,bu soruya gelmiyor,Söz konusu bile olamaz.,Out of the question,
+7,Görüş bildirme,Auf jeden Fall!,her durumda,Kesinlikle!,,Tersi: Auf keinen Fall! = Asla!
+8,Görüş bildirme,"Einerseits ja, andererseits nein.","bir yandan evet, öte yandan hayır","Bir yandan evet, bir yandan hayır.",,
+9,Görüş bildirme,"Soweit ich weiß, ja.","bildiğim kadar, evet",Bildiğim kadarıyla evet.,As far as I know,
+10,Görüş bildirme,Das sehe ich auch so.,bunu ben de öyle görüyorum,Ben de aynı fikirdeyim.,That's how I see it too,
+11,Günlük konuşma,Das ist nicht so schlimm.,bu o kadar kötü değil,O kadar da önemli değil.,,
+12,Günlük konuşma,Was ist los?,ne çözük,"Ne oldu, ne var?",,"los = gevşek, çözülmüş"
+13,Günlük konuşma,Ich habe es eilig.,onu aceleli bulunduruyorum,Acelem var.,,
+14,Günlük konuşma,Lass dir Zeit!,kendine zaman bırak,Acele etme!,Take your time,
+15,Günlük konuşma,Das geht dich nichts an.,bu sana hiç dokunmaz,Bu seni ilgilendirmez.,,Sert bir ifade.
+16,Günlük konuşma,Ich kann nichts dafür.,bunun için bir şey yapamam,Benim suçum değil.,,
+17,Günlük konuşma,Das lohnt sich.,bu kendini ödüllendiriyor,Buna değer.,,
+18,Günlük konuşma,Wie gesagt.,söylendiği gibi,Dediğim gibi.,As I said,
+19,Günlük konuşma,"Übrigens, hast du Zeit?","bu arada, zamanın var mı","Bu arada, zamanın var mı?",,übrigens konuyu değiştirir.
+20,Günlük konuşma,Das kann doch nicht wahr sein!,bu doğru olamaz ki,"Şaka mı bu, olamaz!",That can't be true,
+21,İş ve resmî konuşma,Mit freundlichen Grüßen,dostça selamlarla,Saygılarımla,,Resmî mektup ve e-postanın sonuna yazılır.
+22,İş ve resmî konuşma,Sehr geehrte Damen und Herren,çok sayın bayanlar ve baylar,Sayın yetkililer,,"Resmî yazının başına, isim bilinmiyorsa."
+23,İş ve resmî konuşma,Ich hätte eine Frage.,bir sorum olurdu,Bir sorum olacaktı.,I have a question,hätte ile daha kibar.
+24,İş ve resmî konuşma,Könnten Sie mir Bescheid geben?,bana bilgi verebilir miydiniz,Bana haber verir misiniz?,,Bescheid geben = haber vermek
+25,İş ve resmî konuşma,Ich freue mich auf Ihre Antwort.,cevabınıza seviniyorum,Cevabınızı bekliyorum.,I look forward to your answer,
+26,İş ve resmî konuşma,Da sind Sie bei mir richtig.,orada bende doğrusunuz,Doğru kişiye geldiniz.,,
+27,İş ve resmî konuşma,Ich kümmere mich darum.,onunla ilgileniyorum,Ben hallederim.,,sich kümmern um + Akkusativ
+28,İş ve resmî konuşma,Im Anhang finden Sie meinen Lebenslauf.,ekte özgeçmişimi bulursunuz,Özgeçmişimi ekte bulabilirsiniz.,,der Anhang = e-posta eki
+29,İş ve resmî konuşma,Vielen Dank im Voraus.,önceden çok teşekkür,Şimdiden çok teşekkürler.,Thanks in advance,
+30,İş ve resmî konuşma,Bleiben Sie bitte am Apparat.,cihazda kalın lütfen,Lütfen hatta kalın.,,Telefonda söylenir.
+31,Duygular,Ich bin total gestresst.,tamamen stresliyim,Çok stresliyim.,I'm totally stressed,
+32,Duygular,Das macht mich verrückt.,bu beni deli yapıyor,Bu beni deli ediyor.,It drives me crazy,
+33,Duygular,Mir fehlen die Worte.,bana kelimeler eksik,Söyleyecek söz bulamıyorum.,I'm lost for words,
+34,Duygular,Du fehlst mir.,bana eksiksin,Seni özledim.,,"Özne ""sen"", özleyen kişi Dativ: mir."
+35,Duygular,Reg dich nicht auf!,kendini heyecanlandırma,Sinirlenme!,,sich aufregen = sinirlenmek
+36,Duygular,Ich habe schlechte Laune.,kötü keyfim var,Keyfim yok.,,
+37,Duygular,Mir fällt ein Stein vom Herzen.,kalbimden bir taş düşüyor,Yüreğime su serpildi.,That's a weight off my mind,
+38,Duygular,Das hat mir gerade noch gefehlt!,bu bana tam da eksikti,Bir bu eksikti!,That's all I needed,
+39,Duygular,Ich halte das nicht mehr aus.,buna artık dayanmıyorum,Artık dayanamıyorum.,,aushalten = dayanmak
+40,Duygular,"Hauptsache, du bist gesund.","ana konu, sağlıklısın",Önemli olan sağlıklı olman.,,
+41,Deyimler,Das ist nicht mein Ding.,bu benim şeyim değil,Bu bana göre değil.,That's not my thing,
+42,Deyimler,Ich stehe auf dem Schlauch.,hortumun üstünde duruyorum,Jetonum düşmüyor.,,Bir şeyi hemen kavrayamayınca.
+43,Deyimler,Jetzt haben wir den Salat.,şimdi salatamız var,Al başına belayı.,,
+44,Deyimler,Das ist Schnee von gestern.,bu dünün karı,O eski hikâye artık.,That's old news,
+45,Deyimler,Er hat Schmetterlinge im Bauch.,karnında kelebekler var,"Âşık, içi pır pır ediyor.",Butterflies in the stomach,
+46,Deyimler,Mal den Teufel nicht an die Wand!,şeytanı duvara çizme,Ağzını hayra aç!,,
+47,Deyimler,Der Apfel fällt nicht weit vom Stamm.,elma gövdeden uzağa düşmez,Armut dibine düşer.,The apple doesn't fall far from the tree,
+48,Deyimler,Ich muss in den sauren Apfel beißen.,ekşi elmayı ısırmam lazım,İstemesem de katlanacağım.,Bite the bullet,
+49,Deyimler,Es ist noch kein Meister vom Himmel gefallen.,henüz gökten usta düşmedi,Kimse anasından usta doğmaz.,,
+50,Deyimler,Wir sitzen alle im selben Boot.,hepimiz aynı teknede oturuyoruz,Hepimiz aynı gemideyiz.,We're all in the same boat,

@@ -1,0 +1,108 @@
+numara,konu,soru,cevap,yanlis,turkce,aciklama
+1,Präteritum: yazılı geçmiş,,,,,"Kitap, haber ve hikâyede geçmiş zaman Präteritum ile yazılır. Düzenli fiil: kök + -te: machen → ich machte, du machtest, er machte, wir machten."
+2,Präteritum: yazılı geçmiş,,,,,"Düzensiz fiilde ünlü değişir, ich ve er ek almaz: gehen → ich ging, kommen → ich kam, geben → ich gab, sehen → ich sah."
+3,Präteritum: yazılı geçmiş,Er ___ gestern nach Hause. (gehen),ging,gehte|gang,Dün eve gitti.,gehen → ging
+4,Präteritum: yazılı geçmiş,Wir ___ einen neuen Tisch. (kaufen),kauften,kaufen|gekauft,Yeni bir masa satın aldık.,wir kauften: -ten
+5,Präteritum: yazılı geçmiş,Sie ___ spät am Abend an. (kommen),kam,kamte|komm,Akşam geç vardı.,ankommen → kam ... an
+6,Präteritum: yazılı geçmiş,Es ___ einmal ein König. (sein),war,wurde|wart,"Bir varmış bir yokmuş, bir kral varmış.",Masalların başlangıcı: Es war einmal ...
+7,Präteritum: yazılı geçmiş,Der Mann ___ mir den Schlüssel. (geben),gab,gebte|gib,Adam bana anahtarı verdi.,geben → gab
+8,Präteritum: yazılı geçmiş,Ich ___ sie im Park. (sehen),sah,sehte|seh,Onu parkta gördüm.,sehen → sah
+9,Präteritum: yazılı geçmiş,Die Kinder ___ im Garten. (spielen),spielten,spielte|spielen,Çocuklar bahçede oynadı.,Çoğul: -ten
+10,Präteritum: yazılı geçmiş,Er ___ einen Brief und ging. (schreiben),schrieb,schreibte|schreib,Bir mektup yazdı ve gitti.,schreiben → schrieb
+11,İlgi cümlesi (Relativsatz),,,,,"""-en, -an, -dığı"" anlamı ismin ardından gelen yan cümleyle kurulur: der Mann, der dort steht = orada duran adam. Fiil en sonda, önünde virgül."
+12,İlgi cümlesi (Relativsatz),,,,,"Zamirin cinsi isimden, hali kendi cümlesindeki görevden gelir: der Mann, den ich kenne (Akkusativ), der Mann, dem ich helfe (Dativ)."
+13,İlgi cümlesi (Relativsatz),,,,,"Dativ çoğulda denen olur. ""-nin"" anlamı için: der ve das → dessen, die ve çoğul → deren."
+14,İlgi cümlesi (Relativsatz),"Das ist der Mann, ___ hier wohnt.",der,den|das,Burada oturan adam bu.,"Özne, der Mann → der"
+15,İlgi cümlesi (Relativsatz),"Das ist der Film, ___ ich gesehen habe.",den,der|dem,İzlediğim film bu.,"Nesne (Akkusativ), der → den"
+16,İlgi cümlesi (Relativsatz),"Die Frau, ___ ich geholfen habe, ist nett.",der,die|dem,Yardım ettiğim kadın nazik.,helfen + Dativ: die → der
+17,İlgi cümlesi (Relativsatz),"Das Buch, ___ auf dem Tisch liegt, ist neu.",das,der|dem,Masanın üzerindeki kitap yeni.,"Özne, das Buch → das"
+18,İlgi cümlesi (Relativsatz),"Die Leute, mit ___ ich arbeite, sind jung.",denen,den|die,Birlikte çalıştığım insanlar genç.,mit + Dativ çoğul: denen
+19,İlgi cümlesi (Relativsatz),"Der Kollege, mit ___ ich spreche, heißt Tom.",dem,den|der,Konuştuğum iş arkadaşının adı Tom.,mit + Dativ: der → dem
+20,İlgi cümlesi (Relativsatz),"Die Stadt, in ___ ich wohne, ist klein.",der,die|dem,Oturduğum şehir küçük.,Nerede? → Dativ: die → der
+21,İlgi cümlesi (Relativsatz),"Das ist die Frau, ___ Sohn Arzt ist.",deren,dessen|die,Oğlu doktor olan kadın bu.,Kadının oğlu → deren
+22,Konjunktiv II: dilek ve kibarlık,,,,,Gerçek olmayan durum ve kibar rica: würde + mastar. Ich würde gern reisen = Gezmek isterdim.
+23,Konjunktiv II: dilek ve kibarlık,,,,,"Sık fiillerin kendi biçimi var: sein → wäre, haben → hätte, können → könnte, müssen → müsste, dürfen → dürfte, sollen → sollte."
+24,Konjunktiv II: dilek ve kibarlık,,,,,"Gerçek olmayan şart: Wenn ich Zeit hätte, würde ich kommen = Zamanım olsa gelirdim."
+25,Konjunktiv II: dilek ve kibarlık,"Wenn ich Zeit ___, würde ich kommen. (haben)",hätte,habe|hatte,Zamanım olsa gelirdim.,Gerçek olmayan şart → hätte
+26,Konjunktiv II: dilek ve kibarlık,"Wenn ich reich ___, würde ich reisen. (sein)",wäre,war|bin,Zengin olsam gezerdim.,war → wäre
+27,Konjunktiv II: dilek ve kibarlık,Ich ___ gern in Wien wohnen.,würde,werde|wurde,Viyana'da oturmak isterdim.,würde + mastar
+28,Konjunktiv II: dilek ve kibarlık,___ Sie mir bitte helfen? (können),Könnten,Konnten|Können würden,Bana yardım edebilir misiniz?,Kibar rica: Könnten Sie ...?
+29,Konjunktiv II: dilek ve kibarlık,An deiner Stelle ___ ich mehr schlafen.,würde,wäre|hätte,Yerinde olsam daha çok uyurdum.,an deiner Stelle = senin yerinde
+30,Konjunktiv II: dilek ve kibarlık,Was würdest du ___? (machen),machen,machst|gemacht,Sen ne yapardın?,würde ardından mastar gelir
+31,Konjunktiv II: dilek ve kibarlık,"Du ___ zum Arzt gehen. (sollen, öğüt)",solltest,sollte|solltet,Doktora gitsen iyi olur.,Öğüt: du solltest
+32,Konjunktiv II: dilek ve kibarlık,"Es ___ schön, wenn du kommen könntest. (sein)",wäre,würde|ist,Gelebilsen güzel olurdu.,"Es wäre schön, wenn ..."
+33,Passiv: edilgen,,,,,İşi yapan önemli değilse: werden + Partizip II. Das Haus wird gebaut = Ev inşa ediliyor.
+34,Passiv: edilgen,,,,,Geçmişte wurde: Das Haus wurde gebaut. Modal fiille: Das Haus muss gebaut werden.
+35,Passiv: edilgen,,,,,İşi yapan von + Dativ ile söylenir: Das Buch wurde von einer Ärztin geschrieben.
+36,Passiv: edilgen,Das Auto ___ gerade repariert.,wird,ist|hat,Araba şu an tamir ediliyor.,Şimdiki edilgen: wird + repariert
+37,Passiv: edilgen,Hier ___ Deutsch gesprochen.,wird,werden|ist,Burada Almanca konuşulur.,Öznesiz edilgen tekildir: wird
+38,Passiv: edilgen,Die Häuser ___ 1990 gebaut.,wurden,wurde|waren,Evler 1990'da inşa edildi.,"Geçmiş, çoğul: wurden"
+39,Passiv: edilgen,Das Fenster muss ___ werden. (putzen),geputzt,putzen|geputzen,Pencerenin silinmesi lazım.,Modal + Partizip II + werden
+40,Passiv: edilgen,Das Buch wurde ___ einer Ärztin geschrieben.,von,bei|mit,Kitap bir doktor tarafından yazıldı.,tarafından = von + Dativ
+41,Passiv: edilgen,Die Rechnung ist schon bezahlt ___.,worden,geworden|werden,Hesap çoktan ödendi.,Perfekt edilgen: ist ... worden (ge- yok)
+42,Passiv: edilgen,Mir ___ gestern das Handy gestohlen.,wurde,wurden|war,Dün telefonum çalındı.,das Handy tekil → wurde
+43,Passiv: edilgen,Die Pakete ___ morgen geliefert.,werden,wird|wurden,Paketler yarın teslim ediliyor.,Çoğul: werden
+44,"zu + mastar, um ... zu",,,,,"İki fiil zu ile bağlanır: Ich versuche, pünktlich zu sein. Ayrılan fiilde zu araya girer: aufzustehen, anzurufen."
+45,"zu + mastar, um ... zu",,,,,"Modal fiiller, sehen, hören, lassen ve gehen zu almaz: Ich muss gehen."
+46,"zu + mastar, um ... zu",,,,,"Amaç: um ... zu (-mek için). Özneler farklıysa damit: Ich rufe an, damit du nicht wartest. ohne ... zu = -meden."
+47,"zu + mastar, um ... zu",Ich habe keine Lust ___ kochen.,zu,um|für,Canım yemek yapmak istemiyor.,"Lust haben, ... zu + mastar"
+48,"zu + mastar, um ... zu",Ich muss heute lange ___. (arbeiten),arbeiten,zu arbeiten|arbeite,Bugün uzun çalışmam lazım.,Modal fiilde zu yok
+49,"zu + mastar, um ... zu","Vergiss nicht, mich ___! (anrufen)",anzurufen,zu anrufen|anrufen zu,Beni aramayı unutma!,Ayrılan fiilde zu araya girer: an-zu-rufen
+50,"zu + mastar, um ... zu","Ich spare Geld, ___ ein Auto zu kaufen.",um,für|damit,Araba almak için para biriktiriyorum.,"Amaç, aynı özne → um ... zu"
+51,"zu + mastar, um ... zu","Ich spreche langsam, ___ du mich verstehst.",damit,um|dass,Beni anlayasın diye yavaş konuşuyorum.,Özneler farklı → damit
+52,"zu + mastar, um ... zu","Er ging, ___ etwas zu sagen.",ohne,um|statt dass,Bir şey söylemeden gitti.,ohne ... zu = -meden
+53,"zu + mastar, um ... zu","Es ist schwer, früh ___. (aufstehen)",aufzustehen,zu aufstehen|aufstehen,Erken kalkmak zor.,auf-zu-stehen
+54,"zu + mastar, um ... zu",Ich höre ihn ___. (singen),singen,zu singen|gesungen,Onun şarkı söylediğini duyuyorum.,"hören, sehen ardından zu gelmez"
+55,Zaman bağlaçları,,,,,als: geçmişte bir kez (Als ich klein war ...). wenn: her seferinde ya da gelecekte (Wenn ich Zeit habe ...).
+56,Zaman bağlaçları,,,,,"nachdem: önce olan iş bir basamak geride: Nachdem ich gegessen hatte, ging ich. bevor = -meden önce, während = -ken, seitdem = -eli, bis = -ene kadar."
+57,Zaman bağlaçları,"___ ich klein war, hatte ich einen Hund.",Als,Wenn|Wann,Küçükken bir köpeğim vardı.,Geçmişte tek dönem → als
+58,Zaman bağlaçları,"Immer ___ ich ihn sah, lachte er.",wenn,als|wann,Onu her gördüğümde gülerdi.,Her seferinde → wenn
+59,Zaman bağlaçları,"Weißt du, ___ der Zug kommt?",wann,wenn|als,Trenin ne zaman geldiğini biliyor musun?,Soru: ne zaman? → wann
+60,Zaman bağlaçları,"___ er gegessen hatte, schlief er ein.",Nachdem,Bevor|Während,Yemek yedikten sonra uyuyakaldı.,Önce olan iş → nachdem + hatte
+61,Zaman bağlaçları,"Putz dir die Zähne, ___ du ins Bett gehst.",bevor,nachdem|seitdem,Yatmadan önce dişlerini fırçala.,-meden önce → bevor
+62,Zaman bağlaçları,"Warte hier, ___ ich zurückkomme.",bis,seit|als,Ben dönene kadar burada bekle.,-ene kadar → bis
+63,Zaman bağlaçları,"___ sie in Berlin wohnt, ist sie glücklich.",Seitdem,Bis|Bevor,Berlin'de oturalı beri mutlu.,-eli beri → seitdem
+64,Zaman bağlaçları,"Er hört Musik, ___ er arbeitet.",während,bis|nachdem,Çalışırken müzik dinliyor.,-ken → während
+65,Genitiv: -nin,,,,,"Aitlik: der/das → des, isim -s ya da -es alır: das Auto des Mannes. die ve çoğul → der: die Tasche der Frau, die Zimmer der Kinder."
+66,Genitiv: -nin,,,,,"Genitiv isteyen edatlar: wegen (yüzünden), trotz (-e rağmen), während (sırasında), statt (yerine)."
+67,Genitiv: -nin,,,,,Günlük konuşmada çoğu kez von + Dativ: das Auto von meinem Vater. Özel isim yalnızca -s alır: Annas Buch.
+68,Genitiv: -nin,Das ist das Auto ___ Mannes. (der),des,der|dem,"Bu, adamın arabası.","der → des, isim -es alır"
+69,Genitiv: -nin,Die Farbe ___ Tasche gefällt mir. (die),der,des|die,Çantanın rengi hoşuma gidiyor.,die → der
+70,Genitiv: -nin,"Das Zimmer der ___ ist klein. (das Kind, çoğul)",Kinder,Kindes|Kindern,Çocukların odası küçük.,Çoğul Genitiv: der Kinder
+71,Genitiv: -nin,___ des Regens bleiben wir zu Hause.,Wegen,Trotz|Während,Yağmur yüzünden evde kalıyoruz.,wegen = yüzünden
+72,Genitiv: -nin,___ des Regens gehen wir spazieren.,Trotz,Wegen|Statt,Yağmura rağmen yürüyüşe çıkıyoruz.,trotz = -e rağmen
+73,Genitiv: -nin,Während ___ Films hat er geschlafen. (der),des,dem|der,Film sırasında uyudu.,während + Genitiv
+74,Genitiv: -nin,Das ist ___ Fahrrad. (Peter),Peters,Peter|des Peter,"Bu, Peter'in bisikleti.","Özel isim + s, kesme işareti yok"
+75,Genitiv: -nin,Am Ende ___ Jahres fahren wir weg. (das),des,der|dem,Yılın sonunda bir yere gidiyoruz.,das Jahr → des Jahres
+76,Fiil + edat,,,,,"Birçok fiilin sabit edatı vardır, fiille birlikte öğrenilir: warten auf + Akk., denken an + Akk., träumen von + Dat., sich interessieren für + Akk."
+77,Fiil + edat,,,,,Eşya için soru wo(r)- + edat: Worauf wartest du? Cevap da(r)- + edat: Ich warte darauf. Kişi için: Auf wen wartest du?
+78,Fiil + edat,Ich warte ___ den Bus.,auf,für|an,Otobüsü bekliyorum.,warten auf + Akkusativ
+79,Fiil + edat,Sie denkt oft ___ ihre Familie.,an,auf|über,Sık sık ailesini düşünüyor.,denken an + Akkusativ
+80,Fiil + edat,Ich interessiere mich ___ Musik.,für,an|mit,Müziğe ilgi duyuyorum.,sich interessieren für + Akkusativ
+81,Fiil + edat,Wir freuen uns ___ die Ferien.,auf,für|an,Tatili dört gözle bekliyoruz.,Gelecek → sich freuen auf
+82,Fiil + edat,Er träumt ___ einem Haus am Meer.,von,über|an,Deniz kenarında bir ev hayal ediyor.,träumen von + Dativ
+83,Fiil + edat,___ wartest du? (bir şeyi),Worauf,Auf was für|Woran,Neyi bekliyorsun?,auf → worauf
+84,Fiil + edat,"Ich erinnere mich nicht ___. (ona, o olaya)",daran,darauf|davon,Onu hatırlamıyorum.,sich erinnern an → daran
+85,Fiil + edat,Kümmerst du dich ___ die Kinder?,um,für|auf,Çocuklarla sen mi ilgileniyorsun?,sich kümmern um + Akkusativ
+86,Plusquamperfekt ve Futur,,,,,Geçmişten de önce: hatte / war + Partizip II. Der Zug war schon abgefahren = Tren çoktan kalkmıştı.
+87,Plusquamperfekt ve Futur,,,,,Gelecek: werden + mastar: Ich werde dich anrufen. Zaman sözcüğü varsa çoğu kez şimdiki zaman yeter: Ich rufe dich morgen an.
+88,Plusquamperfekt ve Futur,,,,,werden + wohl tahmin bildirir: Er wird wohl krank sein = Herhâlde hasta.
+89,Plusquamperfekt ve Futur,"Als ich ankam, ___ der Zug schon abgefahren.",war,hatte|ist,Vardığımda tren çoktan kalkmıştı.,abfahren sein ister → war abgefahren
+90,Plusquamperfekt ve Futur,"Ich ging schlafen, nachdem ich ___ hatte. (essen)",gegessen,geessen|essen,Yemek yedikten sonra uyumaya gittim.,essen → gegessen
+91,Plusquamperfekt ve Futur,"Sie war müde, weil sie viel gearbeitet ___.",hatte,hat|war,Çok çalıştığı için yorgundu.,Daha önce olmuş → hatte
+92,Plusquamperfekt ve Futur,Ich ___ dich nie vergessen.,werde,wird|würde,Seni hiç unutmayacağım.,Gelecek: ich werde + mastar
+93,Plusquamperfekt ve Futur,Nächstes Jahr ___ wir umziehen.,werden,wurden|wird,Gelecek yıl taşınacağız.,wir werden
+94,Plusquamperfekt ve Futur,Er ___ wohl im Stau stehen.,wird,werde|wurde,Herhâlde trafikte kalmıştır.,Tahmin: wird wohl
+95,Plusquamperfekt ve Futur,"Wir ___ schon gegangen, als er kam.",waren,hatten|wären,O geldiğinde biz çoktan gitmiştik.,gehen sein ister → waren gegangen
+96,Plusquamperfekt ve Futur,Du ___ das schaffen!,wirst,wird|werdest,Bunu başaracaksın!,du wirst
+97,Kelime sırası ve ikili bağlaçlar,,,,,"Yan yana gelen bilgilerin sırası: zaman, sebep, biçim, yer: Ich fahre morgen mit dem Zug nach Köln."
+98,Kelime sırası ve ikili bağlaçlar,,,,,"nicht nur ... sondern auch = yalnızca değil, aynı zamanda. entweder ... oder = ya ... ya. weder ... noch = ne ... ne. sowohl ... als auch = hem ... hem."
+99,Kelime sırası ve ikili bağlaçlar,,,,,"deshalb, trotzdem, dann fiili hemen arkasına alır. Dolaylı soruda fiil sonda: Ich weiß nicht, wo er wohnt."
+100,Kelime sırası ve ikili bağlaçlar,"Er spricht nicht nur Deutsch, ___ auch Türkisch.",sondern,aber|oder,"Yalnızca Almanca değil, Türkçe de konuşuyor.",nicht nur ... sondern auch
+101,Kelime sırası ve ikili bağlaçlar,Wir fahren ___ heute oder morgen.,entweder,weder|sowohl,Ya bugün ya yarın gidiyoruz.,entweder ... oder
+102,Kelime sırası ve ikili bağlaçlar,Ich habe ___ Zeit noch Geld.,weder,entweder|nicht,Ne zamanım var ne param.,weder ... noch
+103,Kelime sırası ve ikili bağlaçlar,Sie mag sowohl Tee ___ auch Kaffee.,als,wie dass|und,Hem çayı hem kahveyi sever.,sowohl ... als auch
+104,Kelime sırası ve ikili bağlaçlar,"Es regnet, ___ gehen wir raus.",trotzdem,obwohl|weil,"Yağmur yağıyor, yine de dışarı çıkıyoruz.",Fiil hemen ardından geliyor → trotzdem
+105,Kelime sırası ve ikili bağlaçlar,"___ es regnet, gehen wir raus.",Obwohl,Trotzdem|Deshalb,Yağmur yağmasına rağmen dışarı çıkıyoruz.,Fiil sonda → obwohl
+106,Kelime sırası ve ikili bağlaçlar,"Ich weiß nicht, wo er ___. (wohnen)",wohnt,wohnen|wohne,Nerede oturduğunu bilmiyorum.,Dolaylı soruda çekimli fiil sonda
+107,Kelime sırası ve ikili bağlaçlar,"Je mehr ich lerne, ___ besser verstehe ich.",desto,als|so,Ne kadar çok öğrenirsem o kadar iyi anlıyorum.,je ... desto
