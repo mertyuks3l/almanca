@@ -17,6 +17,7 @@ from .store import SENTENCE, WORD
 QUESTION = "question"
 PHRASE = "tabir"
 GRAMMAR = "dilbilgisi"
+DIALOGUE = "diyalog"
 ROUND = 10
 NEW_WORDS = 5
 
@@ -36,6 +37,7 @@ class Question:
     word: object = None             # shows this word's details afterwards
     shuffle: bool = True
     open_answer: bool = False       # "my answer is right too" makes sense
+    context: tuple = ()             # the dialogue lines before it
 
 
 @dataclass(frozen=True)
@@ -45,13 +47,15 @@ class Info:
     heading: str
     text: str = ""
     note: str = ""
+    context: tuple = ()
 
 
 class Round:
     """Same face as Lesson, so the lesson screen can show both."""
 
-    def __init__(self, title, steps, store, today):
+    def __init__(self, title, steps, store, today, repeat=True):
         self.title, self.store, self.today = title, store, today
+        self.repeat = repeat  # ask a missed one again at the end
         self.queue = deque(steps)
         self.current = None
         self.seconds = self.steps_done = self.asked = self.right = 0
@@ -77,6 +81,7 @@ class Round:
         self._record(step, right)
         if not right:
             self.missed.append(step.item)
+        if not right and self.repeat:
             self.queue.append(Step(step.kind, step.item, step.new, again=True,
                                    typed=step.typed, deck=step.deck))
 
@@ -101,14 +106,15 @@ class Studio:
         self.store, self.rng = store, rng
         self.asked = Counter()
         self.words, self.sentences, self.phrases = [], [], []
+        self.dialogues = {}
         self.gaps, self.grammar = [], {}  # questions, and the text of each topic
 
-    def _round(self, title, steps):
+    def _round(self, title, steps, repeat=True):
         for step in steps:
             if step.kind != SHOW:
                 item = getattr(step.item, "word", None) or step.item
                 self.asked[step.deck, item.id] += 1
-        return Round(title, steps, self.store, date.today())
+        return Round(title, steps, self.store, date.today(), repeat)
 
     def _pick(self, deck, items, count, key=lambda item: 0):
         """Least asked first, then by key, otherwise at random."""
@@ -242,3 +248,25 @@ class Studio:
                 solution=gap.solution, turkish=gap.turkish),
                 typed=typed, new=gap in new, deck=GRAMMAR))
         return self._round(topic, steps)
+
+    # --- dialogues ---
+
+    def dialogue_round(self, title):
+        """Your lines in order: chosen the first time, typed later. Ends with
+        the whole conversation."""
+        lines = self.dialogues[title]
+        cards = self.store.cards(DIALOGUE)
+        steps = []
+        for number, line in enumerate(lines):
+            if not line.mine:
+                continue
+            typed = line.id in cards and cards[line.id].box > 0
+            steps.append(Step(QUESTION, Question(
+                id=line.id, title="Almancasını yaz" if typed else "Ne dersin?",
+                prompt=line.turkish if typed else "", answers=line.answers,
+                options=(line.answers[0], *line.wrong), note=line.note, turkish=line.turkish,
+                open_answer=True, context=tuple(lines[max(0, number - 3):number])),
+                typed=typed, new=line.id not in cards, deck=DIALOGUE))
+        steps.append(Step(SHOW, Info("Konuşmanın tamamı", title, context=tuple(lines)),
+                          deck=DIALOGUE))
+        return self._round(title, steps, repeat=False)

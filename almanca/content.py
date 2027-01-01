@@ -86,6 +86,22 @@ class Gap:
         return re.sub(r"\s*\([^)]*\)$", "", self.question).replace(GAP, self.answers[0])
 
 
+@dataclass(frozen=True)
+class Line:
+    """One line of a dialogue. The learner speaks the lines of "ben"."""
+    id: str
+    dialogue: str
+    speaker: str
+    answers: tuple[str, ...]
+    turkish: str
+    wrong: tuple[str, ...]
+    note: str
+
+    @property
+    def mine(self) -> bool:
+        return self.speaker.casefold() == "ben"
+
+
 def _rows(path, required, problems):
     try:
         # utf-8-sig: LibreOffice and Excel may add a BOM
@@ -172,6 +188,20 @@ def load_grammar(path):
             gaps.append(Gap(key, row["konu"], question, answers, wrong,
                             row.get("turkce", ""), row.get("aciklama", "")))
     return gaps, {t: "\n\n".join(lines) for t, lines in topics.items()}, problems
+
+
+def load_dialogues(path):
+    """{title: lines}, in file order."""
+    dialogues, problems = {}, []
+    for number, key, answers, row in _numbered(
+            path, ("diyalog", "kisi", "almanca", "turkce"), "almanca", problems):
+        line = Line(key, row["diyalog"], row["kisi"], answers, row["turkce"],
+                    _split(row.get("yanlis", ""), "|"), row.get("aciklama", ""))
+        if line.mine and not line.wrong:
+            problems.append(f"{path.name}, satır {number}: yanlis boş")
+            continue
+        dialogues.setdefault(line.dialogue, []).append(line)
+    return dialogues, problems
 
 
 def load_words(path):

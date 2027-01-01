@@ -25,6 +25,10 @@
 .option { font-size: 1.15rem; padding: 10px 14px; }
 .option.chosen-wrong { background: alpha(#e01b24, .30); }
 
+.bubble { border-radius: 16px; padding: 8px 14px; background: alpha(currentColor, .08); }
+.bubble.theirs { border-bottom-left-radius: 4px; }
+.bubble.mine { border-bottom-right-radius: 4px; background: alpha(#3584e4, .22); }
+
 .slots { min-height: 52px; padding: 8px; border-radius: 12px; border: 2px dashed alpha(currentColor, .25); }
 .tile { font-size: 1.1rem; padding: 6px 14px; }
 

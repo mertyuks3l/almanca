@@ -11,17 +11,19 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk  # noqa: E402
 
 from . import APP_ID, paths, reminder  # noqa: E402
-from .content import load_grammar, load_phrases, load_sentences, load_words  # noqa: E402
+from .content import (load_dialogues, load_grammar, load_phrases,  # noqa: E402
+                      load_sentences, load_words)
 from .lesson import Lesson  # noqa: E402
 from .lesson_page import LessonPage, box, clear, german_label, label  # noqa: E402
-from .practice import GRAMMAR, PHRASE, Studio  # noqa: E402
+from .practice import DIALOGUE, GRAMMAR, PHRASE, Studio  # noqa: E402
 from .store import WORD, Store  # noqa: E402
 from .streak import streak  # noqa: E402
 
 LISTS = (("Kelime listesini düzenle", "kelimeler"),
          ("Cümle listesini düzenle", "cumleler"),
          ("Tabir listesini düzenle", "tabirler"),
-         ("Dilbilgisi listesini düzenle", "dilbilgisi"))
+         ("Dilbilgisi listesini düzenle", "dilbilgisi"),
+         ("Diyalog listesini düzenle", "diyaloglar"))
 WEEKDAYS = ("Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz")
 
 
@@ -247,6 +249,8 @@ class Window(Adw.ApplicationWindow):
         self.studio.gaps, self.studio.grammar, more = load_grammar(
             paths.data_dir() / "dilbilgisi.csv")
         self.problems += more
+        self.studio.dialogues, more = load_dialogues(paths.data_dir() / "diyaloglar.csv")
+        self.problems += more
 
     def refresh_streak(self, today):
         days = self.store.finished_days()
@@ -305,6 +309,8 @@ class Window(Adw.ApplicationWindow):
              self.word_section),
             ("Tabirler", "Kalıplar ve deyimler, konu konu", self.phrase_section),
             ("Dilbilgisi", "Kısa anlatım, ardından boşluk doldurma", self.grammar_section),
+            ("Diyaloglar", "Kafede, doktorda, trende: sıra sana gelince konuş",
+             self.dialogue_section),
         )
 
     def show_section(self, section):
@@ -363,6 +369,16 @@ class Window(Adw.ApplicationWindow):
                                  self.start_round(lambda: studio.grammar_round(topic)),
                                  bool(items)))
         return "Dilbilgisi", "Kolaydan zora. İlk turda seçersin, sonra yazarsın.", rows
+
+    def dialogue_section(self):
+        studio = self.studio
+        rows = []
+        for title, lines in studio.dialogues.items():
+            mine = [line for line in lines if line.mine]
+            rows.append(list_row(title, self.count_text(DIALOGUE, mine), lambda title=title:
+                                 self.start_round(lambda: studio.dialogue_round(title)),
+                                 bool(mine)))
+        return "Diyaloglar", "İlk seferde uygun cevabı seçersin, sonra kendin yazarsın.", rows
 
     def start_round(self, build):
         self.round = build

@@ -5,15 +5,17 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from almanca import check, paths
-from almanca.content import load_grammar, load_phrases, load_sentences, load_words
+from almanca.content import (load_dialogues, load_grammar, load_phrases,
+                             load_sentences, load_words)
 from almanca.lesson import Lesson
-from almanca.practice import GRAMMAR, PHRASE, Studio
+from almanca.practice import DIALOGUE, GRAMMAR, PHRASE, Studio
 from almanca.store import SENTENCE, WORD, Store
 
 WORDS = load_words(paths.SEED / "kelimeler.csv")[0]
 SENTENCES = load_sentences(paths.SEED / "cumleler.csv")[0]
 PHRASES, PHRASE_PROBLEMS = load_phrases(paths.SEED / "tabirler.csv")
 GAPS, GRAMMAR_TEXT, GRAMMAR_PROBLEMS = load_grammar(paths.SEED / "dilbilgisi.csv")
+DIALOGUES, DIALOGUE_PROBLEMS = load_dialogues(paths.SEED / "diyaloglar.csv")
 TODAY = date.today()
 TOMORROW = TODAY + timedelta(1)
 
@@ -33,6 +35,7 @@ class Base(unittest.TestCase):
         self.studio = Studio(self.store, random.Random(3))
         self.studio.words, self.studio.sentences = WORDS, SENTENCES
         self.studio.phrases = PHRASES
+        self.studio.dialogues = DIALOGUES
         self.studio.gaps, self.studio.grammar = GAPS, GRAMMAR_TEXT
 
     def know(self, count, box=1, last=TODAY - timedelta(1)):
@@ -178,6 +181,31 @@ class Grammar(Base):
             gaps, text, problems = load_grammar(file)
         self.assertEqual(([g.id for g in gaps], text, len(problems)),
                          (["5"], {"A": "anlatım"}, 4))
+
+
+class Dialogues(Base):
+    def test_starter_file(self):
+        self.assertEqual(DIALOGUE_PROBLEMS, [])
+        self.assertEqual(len(DIALOGUES), 15)
+        for title, lines in DIALOGUES.items():
+            self.assertTrue(3 <= sum(l.mine for l in lines) <= 4, title)
+            for before, line in zip(lines, lines[1:]):
+                self.assertNotEqual(before.mine, line.mine, line)
+            for line in lines:
+                for a in line.answers:
+                    self.assertEqual(check.check_sentence(line, a).status, "right")
+                for w in line.wrong:
+                    self.assertNotEqual(check.check_sentence(line, w).status, "right", line)
+
+    def test_choose_then_type(self):
+        title = next(iter(DIALOGUES))
+        steps = play(self.studio.dialogue_round(title), lambda s: s.item.turkish != "Adım Deniz."
+                     if s.kind != "show" else True)
+        self.assertEqual([s.kind for s in steps], ["question"] * 4 + ["show"])  # no repeats
+        self.assertEqual([len(s.item.context) for s in steps], [1, 3, 3, 3, 8])
+        again = play(self.studio.dialogue_round(title))
+        self.assertEqual([s.typed for s in again], [False, True, True, True, True])
+        self.assertEqual(len(self.store.cards(DIALOGUE)), 4)
 
 
 if __name__ == "__main__":

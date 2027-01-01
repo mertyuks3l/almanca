@@ -1,6 +1,6 @@
 #!/bin/sh
 # Runs the interface test inside KWin's virtual display: nothing appears on screen.
-# Usage: tests/hidden.sh <folder for the pictures> [--dark]
+# Usage: tests/hidden.sh <folder for the pictures> [--dark] [--serbest]
 set -eu
 if [ "${1:-}" = --inside ]; then
     cd "$ALMANCA_REPO"
@@ -13,7 +13,8 @@ if [ "${1:-}" = --inside ]; then
 fi
 ALMANCA_REPO=$(cd "$(dirname "$0")/.." && pwd)
 ALMANCA_SHOTS=$(realpath -m "$1")
-ALMANCA_ARGS=${2:-}
+shift
+ALMANCA_ARGS="$*"
 ALMANCA_TMP=$(mktemp -d)
 ALMANCA_SOCKET=almanca-test-$$
 export ALMANCA_SOCKET ALMANCA_REPO ALMANCA_SHOTS ALMANCA_ARGS ALMANCA_TMP

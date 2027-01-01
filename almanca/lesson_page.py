@@ -43,6 +43,24 @@ def german_label(word, size, center=False):
     return row
 
 
+def conversation(lines):
+    """Speech bubbles: the other one on the left, you on the right."""
+    talk = box(spacing=8)
+    for line in lines:
+        bubble = box(label(line.answers[0], "heading"), label(line.turkish, "dim-label"),
+                     spacing=2, halign=Gtk.Align.END if line.mine else Gtk.Align.START)
+        if not line.mine:
+            bubble.prepend(label(line.speaker, "caption", "dim-label"))
+        if line.mine:
+            bubble.set_margin_start(48)
+        else:
+            bubble.set_margin_end(48)
+        bubble.add_css_class("bubble")
+        bubble.add_css_class("mine" if line.mine else "theirs")
+        talk.append(bubble)
+    return talk
+
+
 def word_notes(word):
     """English lookalike and false friend, each with its own mark."""
     notes = []
@@ -139,6 +157,8 @@ class LessonPage(Gtk.Box):
                                 (word.note, "body")):
                 if text:
                     self.body.append(label(text, style))
+            if word.context:
+                self.body.append(conversation(word.context))
             self.main.grab_focus()
             return
         self.phase.set_label("Yeni kelime")
@@ -199,7 +219,10 @@ class LessonPage(Gtk.Box):
     def _ask_question(self):
         question = self.step.item
         self.phase.set_label(question.title)
-        self.body.append(label(question.prompt, "prompt"))
+        if question.context:
+            self.body.append(conversation(question.context))
+        if question.prompt:
+            self.body.append(label(question.prompt, "prompt"))
         if question.hint:
             self.body.append(label(question.hint, "title-4"))
         if self.step.typed:

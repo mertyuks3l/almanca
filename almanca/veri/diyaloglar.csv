@@ -1,0 +1,105 @@
+numara,diyalog,kisi,almanca,turkce,yanlis,aciklama
+1,Tanışma,Anna,Hallo! Ich bin Anna. Wie heißt du?,Merhaba! Ben Anna. Adın ne?,,
+2,Tanışma,ben,Ich heiße Deniz.|Ich bin Deniz.|Mein Name ist Deniz.,Adım Deniz.,Ich bin müde.|Mir geht's gut.,Wie heißt du? sorusuna en doğal cevap: Ich heiße ... ya da Ich bin ...
+3,Tanışma,Anna,Freut mich! Woher kommst du?,Memnun oldum! Nerelisin?,,
+4,Tanışma,ben,Ich komme aus der Türkei.|Aus der Türkei.,Türkiye'den geliyorum.,Ich gehe nach Hause.|Ich komme um acht.,"woher = nereden, cevabı aus ile başlar."
+5,Tanışma,Anna,Und wo wohnst du?,Peki nerede oturuyorsun?,,
+6,Tanışma,ben,Ich wohne in Ankara.|In Ankara.,Ankara'da oturuyorum.,Ich fahre nach Ankara.|Das ist Ankara.,wo = nerede → in. nach = (bir yere) doğru.
+7,Tanışma,Anna,Schön! Bis später!,Güzel! Sonra görüşürüz!,,
+8,Tanışma,ben,Tschüss! Bis später!|Bis später!|Tschüss!,Bay bay! Sonra görüşürüz!,Guten Appetit!|Guten Morgen!,
+9,Nasılsın?,Tom,Hallo! Wie geht's?,Merhaba! Nasılsın?,,
+10,Nasılsın?,ben,"Mir geht's gut, danke.|Mir geht es gut, danke.|Gut, danke.|Danke, gut.","İyiyim, teşekkürler.",Ich heiße Deniz.|Bis morgen!,"""Ich bin gut"" bu anlamda kullanılmaz."
+11,Nasılsın?,Tom,Mir geht's nicht so gut. Ich bin krank.,Pek iyi değilim. Hastayım.,,
+12,Nasılsın?,ben,"Gute Besserung!|Oh, gute Besserung!",Geçmiş olsun!,Guten Appetit!|Viel Spaß!,"besser = daha iyi, Besserung = iyileşme."
+13,Nasılsın?,Tom,Danke! Was machst du heute?,Teşekkürler! Bugün ne yapıyorsun?,,
+14,Nasılsın?,ben,Ich lerne Deutsch.|Ich lerne heute Deutsch.|Heute lerne ich Deutsch.,Almanca çalışıyorum.,Ich komme aus Berlin.|Das ist mein Bruder.,
+15,Kafede,Kellner,Guten Tag! Was möchten Sie?,İyi günler! Ne arzu edersiniz?,,
+16,Kafede,ben,"Ich hätte gern einen Kaffee.|Ich hätte gerne einen Kaffee.|Ich möchte einen Kaffee.|Ich möchte einen Kaffee, bitte.|Einen Kaffee, bitte.",Bir kahve rica ediyorum.,Ich bin satt.|Ich bin ein Kaffee.,Ich hätte gern ... sipariş vermenin en kibar yolu.
+17,Kafede,Kellner,Mit Milch und Zucker?,Süt ve şekerle mi?,,
+18,Kafede,ben,"Nur mit Milch, bitte.|Mit Milch, bitte.","Sadece sütle, lütfen.","Nur mit Auto, bitte.|Nein, ich komme nicht.",nur = sadece.
+19,Kafede,Kellner,Möchten Sie auch Kuchen?,Kek de ister misiniz?,,
+20,Kafede,ben,"Nein, danke.","Hayır, teşekkürler.",Auf Wiedersehen!|Gute Nacht!,
+21,Kafede,Kellner,Das macht drei Euro.,Üç euro tutuyor.,,
+22,Kafede,ben,"Stimmt so.|Hier, stimmt so.",Üstü kalsın.,Mir ist kalt.|Ich nehme den Bus.,
+23,Restoranda,Kellnerin,Guten Abend! Haben Sie reserviert?,İyi akşamlar! Rezervasyonunuz var mı?,,
+24,Restoranda,ben,Nein. Haben Sie einen Tisch frei?|Haben Sie einen Tisch frei?,Hayır. Boş masanız var mı?,"Ja, ich bin der Tisch.|Nein. Der Tisch ist blau.",
+25,Restoranda,Kellnerin,"Ja, hier bitte. Was möchten Sie trinken?","Evet, buyurun. Ne içmek istersiniz?",,
+26,Restoranda,ben,"Ein Glas Wasser, bitte.|Ein Wasser, bitte.|Ich möchte ein Glas Wasser.","Bir bardak su, lütfen.","Ein Brot, bitte.|Einen Salat, bitte.",trinken = içmek. Brot ve Salat içilmez.
+27,Restoranda,Kellnerin,Und was möchten Sie essen?,Peki ne yemek istersiniz?,,
+28,Restoranda,ben,"Ich nehme die Suppe.|Die Suppe, bitte.|Ich nehme die Suppe, bitte.",Çorbayı alıyorum.,Ich nehme den Zug.|Ich trinke einen Tee.,nehmen sipariş verirken de kullanılır.
+29,Restoranda,Kellnerin,Hat es geschmeckt?,Beğendiniz mi? (yemek),,
+30,Restoranda,ben,"Ja, sehr gut! Die Rechnung, bitte.|Ja, sehr gut! Zahlen, bitte.","Evet, çok iyi! Hesap, lütfen.","Ja, ich schmecke gut.|Nein, ich heiße Deniz.",
+31,Yol sorma,ben,"Entschuldigung, wo ist der Bahnhof?|Entschuldigung, wie komme ich zum Bahnhof?","Affedersiniz, tren garı nerede?","Entschuldigung, wer ist der Bahnhof?|Entschuldigung, wann ist der Bahnhof?","wo = nerede, wer = kim, wann = ne zaman."
+32,Yol sorma,Frau,Gehen Sie geradeaus und dann links.,"Düz gidin, sonra sola.",,
+33,Yol sorma,ben,Ist das weit?|Ist es weit?,Uzak mı?,Ist das teuer?|Ist das kalt?,
+34,Yol sorma,Frau,"Nein, nur fünf Minuten.","Hayır, sadece beş dakika.",,
+35,Yol sorma,ben,Vielen Dank!|Danke!|Danke schön!|Danke sehr!,Çok teşekkürler!,Gute Besserung!|Herzlich willkommen!,
+36,Tren bileti,Verkäufer,Guten Tag! Wohin möchten Sie?,İyi günler! Nereye gitmek istiyorsunuz?,,
+37,Tren bileti,ben,"Nach Berlin, bitte.|Einmal nach Berlin, bitte.|Ich möchte nach Berlin.","Berlin'e, lütfen.","Aus Berlin, bitte.|In Berlin, danke.",wohin = nereye → nach.
+38,Tren bileti,Verkäufer,Einfach oder hin und zurück?,"Tek yön mü, gidiş dönüş mü?",,
+39,Tren bileti,ben,"Hin und zurück, bitte.|Hin und zurück.","Gidiş dönüş, lütfen.","Links und rechts, bitte.|Heute und morgen, bitte.",
+40,Tren bileti,Verkäufer,Das macht vierzig Euro.,Kırk euro tutuyor.,,
+41,Tren bileti,ben,Kann ich mit Karte zahlen?|Kann ich mit Karte bezahlen?,Kartla ödeyebilir miyim?,Kann ich mit dem Bus fahren?|Kann ich hier schlafen?,
+42,Tren bileti,Verkäufer,"Ja, natürlich. Gute Reise!","Evet, tabii. İyi yolculuklar!",,
+43,Tren bileti,ben,Danke! Auf Wiedersehen!|Auf Wiedersehen!|Vielen Dank! Auf Wiedersehen!,Teşekkürler! Hoşça kalın!,Guten Appetit!|Gute Besserung!,
+44,Mağazada,Verkäuferin,Kann ich Ihnen helfen?,Size yardım edebilir miyim?,,
+45,Mağazada,ben,"Ja, ich suche eine Jacke.|Ich suche eine Jacke.","Evet, bir ceket arıyorum.","Ja, ich esse eine Jacke.|Ja, ich bin eine Jacke.",
+46,Mağazada,Verkäuferin,Welche Farbe?,Hangi renk?,,
+47,Mağazada,ben,"Schwarz oder blau.|Schwarz oder blau, bitte.",Siyah ya da mavi.,Groß oder klein.|Heute oder morgen.,
+48,Mağazada,Verkäuferin,Diese hier kostet achtzig Euro.,Bu seksen euro.,,
+49,Mağazada,ben,Das ist zu teuer.|Das ist mir zu teuer.|Die ist zu teuer.,Bu fazla pahalı.,Das ist zu spät.|Das ist zu laut.,
+50,Mağazada,Verkäuferin,Und diese für vierzig Euro?,Peki kırk euroya bu?,,
+51,Mağazada,ben,"Ja, ich nehme sie.|Ich nehme sie.|Ja, die nehme ich.","Evet, onu alıyorum.","Ja, ich nehme ihn.|Ja, ich trinke sie.","die Jacke olduğu için sie. ihn, der isimler içindir."
+52,Doktorda,Ärztin,Guten Tag! Was fehlt Ihnen?,İyi günler! Neyiniz var?,,
+53,Doktorda,ben,Ich habe Fieber.,Ateşim var.,Ich habe Hunger.|Ich habe Zeit.,
+54,Doktorda,Ärztin,Haben Sie auch Kopfschmerzen?,Baş ağrınız da var mı?,,
+55,Doktorda,ben,"Ja, mein Kopf tut weh.|Ja, ich habe Kopfschmerzen.","Evet, başım ağrıyor.","Ja, mein Kopf ist groß.|Nein, mein Hund ist krank.",
+56,Doktorda,Ärztin,Seit wann?,Ne zamandan beri?,,
+57,Doktorda,ben,Seit zwei Tagen.,İki gündür.,Um zwei Uhr.|In zwei Tagen.,seit Dativ ister: die Tage → seit zwei Tagen. In zwei Tagen = iki gün sonra.
+58,Doktorda,Ärztin,Nehmen Sie diese Tabletten. Gute Besserung!,Bu hapları alın. Geçmiş olsun!,,
+59,Doktorda,ben,Vielen Dank! Auf Wiedersehen!|Danke! Auf Wiedersehen!|Vielen Dank!,Çok teşekkürler! Hoşça kalın!,Guten Morgen! Herzlich willkommen!|Prost!,
+60,Telefonda randevu,Praxis,"Praxis Doktor Weber, guten Tag!","Doktor Weber muayenehanesi, iyi günler!",,
+61,Telefonda randevu,ben,Guten Tag! Ich möchte einen Termin.|Guten Tag! Ich hätte gern einen Termin.|Guten Tag! Ich brauche einen Termin.,İyi günler! Bir randevu istiyorum.,Guten Tag! Ich möchte einen Kaffee.|Gute Nacht! Ich bin ein Termin.,der Termin → einen Termin (Akkusativ).
+62,Telefonda randevu,Praxis,Geht es am Montag um zehn Uhr?,Pazartesi saat onda olur mu?,,
+63,Telefonda randevu,ben,"Nein, am Montag arbeite ich.|Nein, ich arbeite am Montag.","Hayır, pazartesi çalışıyorum.","Nein, am Montag heiße ich Deniz.|Nein, der Montag ist blau.",
+64,Telefonda randevu,Praxis,Und am Dienstag?,Ya salı?,,
+65,Telefonda randevu,ben,"Ja, das geht.|Ja, das passt.|Ja, das passt gut.","Evet, olur.","Ja, das regnet.|Ja, das schmeckt.","Das geht = olur, uyar."
+66,Telefonda randevu,Praxis,"Gut, bis Dienstag!","Tamam, salı günü görüşürüz!",,
+67,Telefonda randevu,ben,Danke! Auf Wiederhören!|Auf Wiederhören!|Vielen Dank! Auf Wiederhören!,Teşekkürler! Hoşça kalın! (telefonda),Danke! Guten Appetit!|Danke! Gute Besserung!,Telefonda görüşmediğiniz için Wiedersehen değil Wiederhören (yeniden duymak).
+68,Plan yapma,Lena,Hast du am Samstag Zeit?,Cumartesi zamanın var mı?,,
+69,Plan yapma,ben,"Ja, ich habe Zeit.|Ja, am Samstag habe ich Zeit.|Ja, ich habe am Samstag Zeit.","Evet, zamanım var.","Ja, es ist acht Uhr.|Nein, ich bin Samstag.",
+70,Plan yapma,Lena,Gehen wir ins Kino?,Sinemaya gidelim mi?,,
+71,Plan yapma,ben,"Ja, gern! Um wie viel Uhr?|Ja, gerne! Um wie viel Uhr?|Ja, gern! Wann?|Ja, gerne! Wann?","Evet, seve seve! Saat kaçta?","Ja, gern! Wie alt ist die Uhr?|Ja, gern! Wer ist das Kino?",um wie viel Uhr = saat kaçta.
+72,Plan yapma,Lena,Um acht Uhr.,Saat sekizde.,,
+73,Plan yapma,ben,"Alles klar, bis Samstag!|Okay, bis Samstag!|Gut, bis Samstag!","Tamam, cumartesi görüşürüz!","Alles klar, bis gestern!|Keine Ahnung, gute Nacht!",gestern = dün.
+74,Market kasası,Kassiererin,Guten Tag! Möchten Sie eine Tüte?,İyi günler! Poşet ister misiniz?,,
+75,Market kasası,ben,"Ja, bitte.","Evet, lütfen.","Ja, gute Nacht.|Nein, ich bin neu.",
+76,Market kasası,Kassiererin,Das macht zwölf Euro. Bar oder mit Karte?,"On iki euro tutuyor. Nakit mi, kartla mı?",,
+77,Market kasası,ben,"Mit Karte, bitte.|Mit Karte.","Kartla, lütfen.","Mit Milch, bitte.|Mit dem Bus, bitte.",bar = nakit.
+78,Market kasası,Kassiererin,Schönen Tag noch!,İyi günler dilerim!,,
+79,Market kasası,ben,"Danke, gleichfalls!|Danke, ebenfalls!|Danke, Ihnen auch!","Teşekkürler, size de!","Danke, ich auch!|Danke, gute Besserung!","İyi dileğe karşılık ""ich auch"" değil ""gleichfalls"" denir."
+80,Telefonda arkadaşla,Paul,Hallo! Wo bist du?,Merhaba! Neredesin?,,
+81,Telefonda arkadaşla,ben,Ich bin zu Hause.|Ich bin noch zu Hause.|Zu Hause.,Evdeyim.,Ich bin nach Hause.|Ich bin das Haus.,"zu Hause = evde, nach Hause = eve."
+82,Telefonda arkadaşla,Paul,Kommst du heute?,Bugün geliyor musun?,,
+83,Telefonda arkadaşla,ben,"Nein, ich muss arbeiten.|Nein, ich muss heute arbeiten.|Nein, heute muss ich arbeiten.","Hayır, çalışmam gerek.","Nein, ich muss arbeite.|Nein, ich muss arbeitet.","müssen'den sonra mastar gelir, en sonda."
+84,Telefonda arkadaşla,Paul,Schade! Und morgen?,Ne yazık! Ya yarın?,,
+85,Telefonda arkadaşla,ben,"Morgen habe ich Zeit.|Ich habe morgen Zeit.|Ja, morgen habe ich Zeit.",Yarın zamanım var.,Morgen ich habe Zeit.|Morgen bin ich Zeit.,Morgen başta olunca fiil 2. sırada: Morgen habe ich ...
+86,Trende,ben,"Entschuldigung, ist hier frei?|Entschuldigung, ist der Platz frei?|Entschuldigung, ist hier noch frei?|Entschuldigung, ist dieser Platz frei?","Affedersiniz, burası boş mu?","Entschuldigung, bin ich frei?|Entschuldigung, ist hier teuer?",
+87,Trende,Mann,"Ja, bitte! Sprechen Sie Deutsch?","Evet, buyurun! Almanca konuşuyor musunuz?",,
+88,Trende,ben,"Ja, aber nur ein bisschen.|Ja, ein bisschen.|Nur ein bisschen.|Ja, aber nur ein wenig.",Evet ama sadece biraz.,"Ja, aber nur ein Tisch.|Ja, aber nur am Montag.",ein bisschen = biraz.
+89,Trende,Mann,Sie sprechen sehr gut! Wohin fahren Sie?,Çok iyi konuşuyorsunuz! Nereye gidiyorsunuz?,,
+90,Trende,ben,Ich fahre nach München.|Nach München.,Münih'e gidiyorum.,Ich fahre mit München.|Ich wohne nach München.,
+91,Trende,Mann,Gute Reise!,İyi yolculuklar!,,
+92,Trende,ben,"Danke, gleichfalls!|Danke, ebenfalls!|Danke, Ihnen auch!","Teşekkürler, size de!","Danke, guten Appetit!|Gesundheit!",
+93,Derste anlamayınca,Lehrerin,Öffnen Sie bitte das Buch auf Seite zehn.,Lütfen kitabın onuncu sayfasını açın.,,
+94,Derste anlamayınca,ben,"Entschuldigung, ich verstehe nicht.|Entschuldigung, ich verstehe das nicht.","Affedersiniz, anlamıyorum.","Entschuldigung, ich esse nicht.|Entschuldigung, ich bin kein Buch.",
+95,Derste anlamayınca,Lehrerin,"Das Buch, Seite zehn.","Kitap, onuncu sayfa.",,
+96,Derste anlamayınca,ben,Was bedeutet Seite?|Was heißt Seite?,Seite ne demek?,Wer ist Seite?|Wo wohnt Seite?,bedeuten = anlamına gelmek.
+97,Derste anlamayınca,Lehrerin,Seite ist page auf Englisch.,"Seite, İngilizce page demek.",,
+98,Derste anlamayınca,ben,Ach so! Danke!|Ach so! Vielen Dank!,"Ha, şimdi anladım! Teşekkürler!",Ach so! Prost!|Schade! Tschüss!,
+99,Doğum günü,Mia,Hallo! Komm rein!,Merhaba! İçeri gel!,,
+100,Doğum günü,ben,Alles Gute zum Geburtstag!|Herzlichen Glückwunsch zum Geburtstag!,Doğum günün kutlu olsun!,Gute Besserung!|Frohe Weihnachten!,Frohe Weihnachten = mutlu Noeller.
+101,Doğum günü,Mia,Danke! Ist das für mich?,Teşekkürler! Bu benim için mi?,,
+102,Doğum günü,ben,"Ja, das ist ein Geschenk für dich.|Ja, das ist für dich.","Evet, bu senin için bir hediye.","Ja, das ist Gift für dich.|Ja, das bin ich.",Dikkat: das Gift = zehir! Hediye = das Geschenk.
+103,Doğum günü,Mia,Wie schön! Möchtest du Kuchen?,Ne güzel! Pasta ister misin?,,
+104,Doğum günü,ben,"Ja, gern!|Ja, gerne!|Ja, bitte!","Evet, seve seve!","Ja, gestern!|Nein, ich bin Kuchen.",

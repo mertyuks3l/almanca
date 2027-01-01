@@ -1,6 +1,8 @@
 """Drives the real window through a lesson and saves pictures of it.
 
-    python -m tests.ui_run <folder for the pictures> [--dark]
+    python -m tests.ui_run <folder for the pictures> [--dark] [--serbest]
+
+--serbest plays free practice instead of the daily lesson.
 
 Uses a temporary data folder, never your own progress. tests/hidden.sh runs it
 without showing a window (needs kwin).
@@ -166,6 +168,20 @@ def practice(window):
     assert window.streak_number.get_label() == "4"
 
 
+def drive_practice(window):
+    """Only free practice, as on the day after a first lesson."""
+    Gtk.Settings.get_default().set_property("gtk-enable-animations", False)
+    today = date.today()
+    for word in window.words[:5]:
+        window.store.grade("kelime", word.id, True, today - timedelta(days=1))
+    for back in range(4):
+        window.store.save_day(today - timedelta(days=back), 400, 4, True)
+    window.refresh_home()
+    practice(window)
+    window.close()
+    print("arayüz testi tamam (serbest çalışma)")
+
+
 def drive(window):
     for back in (1, 2, 3, 5, 6):
         window.store.save_day(date.today() - timedelta(days=back), 400, 4, True)
@@ -234,9 +250,6 @@ def drive(window):
     assert not window.start.get_visible()
     shot(window, "9-home-done")
 
-    practice(window)
-    window.show_home()
-
     # Letter buttons: at the cursor, capital at the start of a noun
     p.step = Step(ASK, next(w for w in window.words if w.is_noun))
     p._ask_word()
@@ -250,13 +263,14 @@ def drive(window):
     assert p.entry.get_text() == "Tü r"
     p.step = None
     window.close()
-    print("arayüz testi tamam")
+    print("arayüz testi tamam (günlük ders)")
 
 
 def activate(app):
     def run():
         try:
-            drive(app.get_active_window())
+            run_part = drive_practice if "--serbest" in sys.argv else drive
+            run_part(app.get_active_window())
         except BaseException:
             import traceback
             traceback.print_exc()
