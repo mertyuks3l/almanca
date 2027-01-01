@@ -8,7 +8,7 @@ import re
 from dataclasses import dataclass, replace
 
 ARTICLES = ("der", "die", "das")
-LEVELS = ("A1", "A2", "B1")
+LEVELS = ("A1", "A2", "B1", "B2")
 
 
 @dataclass(frozen=True)

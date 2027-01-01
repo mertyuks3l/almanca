@@ -1,0 +1,106 @@
+numara,konu,soru,cevap,yanlis,turkce,aciklama
+1,Konjunktiv I: dolaylı anlatım,,,,,"Haberlerde başkasının sözü Konjunktiv I ile aktarılır: Er sagt, er sei krank = Hasta olduğunu söylüyor. Aktaran, doğruluğunu üstlenmez."
+2,Konjunktiv I: dolaylı anlatım,,,,,"Yapılışı: mastar kökü + -e: er habe, er komme, er könne, er wisse. sein düzensizdir: er sei, sie seien."
+3,Konjunktiv I: dolaylı anlatım,,,,,"Biçim şimdiki zamanla aynı kalırsa Konjunktiv II kullanılır: Sie sagen, sie hätten keine Zeit (haben değil)."
+4,Konjunktiv I: dolaylı anlatım,"Er sagt, er ___ krank. (sein)",sei,seist|seien,Hasta olduğunu söylüyor.,sein → er sei
+5,Konjunktiv I: dolaylı anlatım,"Die Ministerin erklärte, sie ___ keine Zeit. (haben)",habe,habt|haben,"Bakan, zamanı olmadığını açıkladı.",haben → sie habe
+6,Konjunktiv I: dolaylı anlatım,"Er behauptet, er ___ nichts davon. (wissen)",wisse,wissen|weiße,Bundan haberi olmadığını iddia ediyor.,wissen → er wisse
+7,Konjunktiv I: dolaylı anlatım,"Sie sagte, sie ___ morgen. (kommen)",komme,kommst|kommen,Yarın geleceğini söyledi.,kommen → sie komme
+8,Konjunktiv I: dolaylı anlatım,"Der Arzt meint, man ___ mehr schlafen. (müssen)",müsse,müssen|musst,"Doktor, daha çok uyumak gerektiğini söylüyor.",müssen → man müsse
+9,Konjunktiv I: dolaylı anlatım,"Die Zeugen sagen, sie ___ nichts gesehen. (haben)",hätten,habt|hatte,Tanıklar hiçbir şey görmediklerini söylüyor.,"""sie haben"" ayırt edilmez → hätten"
+10,Konjunktiv I: dolaylı anlatım,"Er fragte, ob das möglich ___. (sein)",sei,seien|sein,Bunun mümkün olup olmadığını sordu.,ob + Konjunktiv I: sei
+11,Konjunktiv I: dolaylı anlatım,"Die Polizei teilte mit, der Täter ___ geflohen. (sein)",sei,seien|habe,"Polis, failin kaçtığını bildirdi.",fliehen sein ister: er sei geflohen
+12,Konjunktiv II: geçmişte olmayan,,,,,Olmamış geçmiş: hätte / wäre + Partizip II. Ich hätte angerufen = Arardım. Ich wäre gekommen = Gelirdim.
+13,Konjunktiv II: geçmişte olmayan,,,,,Modal fiille çift mastar: Ich hätte anrufen sollen = Aramalıydım. Er hätte kommen können = Gelebilirdi.
+14,Konjunktiv II: geçmişte olmayan,,,,,"als ob = -mış gibi: Er tut so, als ob er schliefe = Uyuyormuş gibi yapıyor."
+15,Konjunktiv II: geçmişte olmayan,"Wenn ich das gewusst ___, wäre ich gekommen.",hätte,wäre|habe,Bunu bilseydim gelirdim.,wissen haben alır → hätte gewusst
+16,Konjunktiv II: geçmişte olmayan,Ohne dich ___ ich zu spät gekommen.,wäre,hätte|würde,Sen olmasan geç kalırdım.,kommen sein alır → wäre gekommen
+17,Konjunktiv II: geçmişte olmayan,Du hättest mich ___ sollen. (anrufen),anrufen,angerufen|anzurufen,Beni aramalıydın.,Çift mastar: anrufen sollen
+18,Konjunktiv II: geçmişte olmayan,"Er tut so, als ob er alles ___. (wissen)",wüsste,wisst|wissen,Her şeyi biliyormuş gibi yapıyor.,als ob + Konjunktiv II
+19,Konjunktiv II: geçmişte olmayan,Beinahe ___ ich den Zug verpasst.,hätte,wäre|würde,Az kalsın treni kaçırıyordum.,beinahe + hätte: az kalsın
+20,Konjunktiv II: geçmişte olmayan,An deiner Stelle ___ ich das nicht gesagt.,hätte,wäre|würde,Yerinde olsam bunu söylemezdim (söylememiş olurdum).,Geçmişe öğüt: hätte + Partizip II
+21,Konjunktiv II: geçmişte olmayan,Wir hätten früher losfahren ___. (können),können,gekonnt|konnten,Daha erken yola çıkabilirdik.,Çift mastar: losfahren können
+22,Konjunktiv II: geçmişte olmayan,___ ich doch mehr gelernt!,Hätte,Wäre|Habe,Keşke daha çok çalışsaydım!,Dilek: fiil başta + doch
+23,Edilgenin başka yolları,,,,,sein + zu + mastar = -ilmeli ya da -ilebilir: Das ist zu erledigen = Halledilmeli. Das ist leicht zu verstehen = Kolay anlaşılır.
+24,Edilgenin başka yolları,,,,,sich lassen + mastar = -ilebilir: Das lässt sich ändern = Değiştirilebilir. -bar eki de aynı: machbar = yapılabilir.
+25,Edilgenin başka yolları,Das Problem ist leicht ___ lösen.,zu,um|für,Sorun kolayca çözülebilir.,sein + zu + mastar
+26,Edilgenin başka yolları,Das lässt ___ nicht vermeiden.,sich,es|ihn,Bundan kaçınılamaz.,sich lassen + mastar
+27,Edilgenin başka yolları,Die Tür ___ sich nicht öffnen. (lassen),lässt,lasst|lassen,Kapı açılmıyor.,lassen → sie lässt
+28,Edilgenin başka yolları,Dieses Wasser ist nicht ___. (trinken),trinkbar,trinkend|trinklich,Bu su içilmez.,trinken + -bar = içilebilir
+29,Edilgenin başka yolları,Die Formulare ___ bis Montag abzugeben. (sein),sind,werden|haben,Formlar pazartesiye kadar verilecek.,"sein + zu: zorunluluk, çoğul sind"
+30,Edilgenin başka yolları,Der Text ist kaum zu ___. (verstehen),verstehen,verstanden|versteht,Metin neredeyse anlaşılmıyor.,zu ardından mastar
+31,Edilgenin başka yolları,Hier wird nicht ___! (rauchen),geraucht,rauchen|gerauchen,Burada sigara içilmez!,Öznesiz edilgen emir gibi kullanılır
+32,Edilgenin başka yolları,Das Gerät ___ sofort repariert werden. (müssen),muss,müsst|musst,Cihazın hemen tamir edilmesi lazım.,Modal + Partizip II + werden
+33,Sıfat olan fiiller (Partizip),,,,,Partizip I: mastar + d + sıfat eki. Sürmekte olan iş: das schlafende Kind = uyuyan çocuk.
+34,Sıfat olan fiiller (Partizip),,,,,Partizip II + sıfat eki. Bitmiş ya da edilgen iş: das geschlossene Fenster = kapatılmış pencere.
+35,Sıfat olan fiiller (Partizip),,,,,Araya bilgi girebilir: die gestern gekaufte Tasche = dün alınan çanta.
+36,Sıfat olan fiiller (Partizip),"das ___ Kind (schlafen, şu an)",schlafende,geschlafene|schlafene,uyuyan çocuk,Sürüyor → schlafen + d + e
+37,Sıfat olan fiiller (Partizip),"die ___ Tür (schließen, bitmiş)",geschlossene,schließende|geschließte,kapatılmış kapı,Bitmiş iş → geschlossen + e
+38,Sıfat olan fiiller (Partizip),"mit ___ Preisen (steigen, sürüyor)",steigenden,gestiegene|steigende,yükselen fiyatlarla,mit + Dativ çoğul → steigenden
+39,Sıfat olan fiiller (Partizip),"ein ___ Ei (kochen, bitmiş)",gekochtes,kochendes|gekochter,haşlanmış yumurta,das Ei → ein gekochtes Ei
+40,Sıfat olan fiiller (Partizip),"die ___ Kosten (wachsen, sürüyor)",wachsenden,gewachsene|wachsende,artan maliyetler,Çoğulda die ardından -en
+41,Sıfat olan fiiller (Partizip),"ein vor Jahren ___ Buch (schreiben, bitmiş)",geschriebenes,schreibendes|geschriebene,yıllar önce yazılmış bir kitap,das Buch → ein geschriebenes Buch
+42,Sıfat olan fiiller (Partizip),"der ___ Zug (ankommen, şu an)",ankommende,angekommen|ankommend,gelmekte olan tren,ankommen + d + e
+43,Sıfat olan fiiller (Partizip),"das gestern ___ Auto (reparieren, bitmiş)",reparierte,reparierende|repariertes,dün tamir edilen araba,"das + -e, -ieren ge- almaz"
+44,İsim-fiil kalıpları,,,,,"Yazı dilinde basit fiil yerine kalıp kullanılır: entscheiden = eine Entscheidung treffen, helfen = Hilfe leisten."
+45,İsim-fiil kalıpları,,,,,"Bu kalıplarda fiil sabittir, Türkçesine göre seçilemez: eine Frage stellen (soru sormak), Kritik üben (eleştirmek)."
+46,İsim-fiil kalıpları,Wir müssen eine Entscheidung ___.,treffen,geben|stellen,Bir karar vermemiz lazım.,eine Entscheidung treffen
+47,İsim-fiil kalıpları,Darf ich eine Frage ___?,stellen,fragen|geben,Bir soru sorabilir miyim?,eine Frage stellen
+48,İsim-fiil kalıpları,Er hat scharfe Kritik an dem Plan ___. (Partizip),geübt,gestellt|getroffen,Planı sert biçimde eleştirdi.,Kritik üben an + Dativ
+49,İsim-fiil kalıpları,Ich ___ dir zur Verfügung.,stehe,bin|stelle,Yardıma hazırım.,zur Verfügung stehen = hazır bulunmak
+50,İsim-fiil kalıpları,Das ___ eine große Rolle.,spielt,macht|nimmt,Bu büyük rol oynuyor.,eine Rolle spielen
+51,İsim-fiil kalıpları,Die neue Regel tritt morgen in ___.,Kraft,Macht|Stärke,Yeni kural yarın yürürlüğe giriyor.,in Kraft treten = yürürlüğe girmek
+52,İsim-fiil kalıpları,Das müssen wir in Betracht ___.,ziehen,nehmen|stellen,Bunu göz önüne almalıyız.,in Betracht ziehen
+53,İsim-fiil kalıpları,Sie hat großen Wert auf Pünktlichkeit ___. (Partizip),gelegt,gestellt|gegeben,Dakikliğe çok önem verdi.,Wert legen auf + Akkusativ
+54,Edatlı isim ve sıfatlar,,,,,"İsim ve sıfatların da sabit edatı vardır: abhängig von + Dat., stolz auf + Akk., zufrieden mit + Dat., Interesse an + Dat."
+55,Edatlı isim ve sıfatlar,,,,,"Fiil, isim ve sıfatta edat farklı olabilir: sich interessieren für, ama Interesse an."
+56,Edatlı isim ve sıfatlar,Er ist abhängig ___ seinen Eltern.,von,an|auf,Anne babasına bağımlı.,abhängig von + Dativ
+57,Edatlı isim ve sıfatlar,Ich habe großes Interesse ___ dieser Stelle.,an,für|auf,Bu işle çok ilgileniyorum.,"Interesse an + Dativ, ama sich interessieren für"
+58,Edatlı isim ve sıfatlar,Sie ist zufrieden ___ ihrem Gehalt.,mit,über|von,Maaşından memnun.,zufrieden mit + Dativ
+59,Edatlı isim ve sıfatlar,Der Bedarf ___ Pflegekräften wächst.,an,für|auf,Bakım elemanı ihtiyacı artıyor.,Bedarf an + Dativ
+60,Edatlı isim ve sıfatlar,Wir sind ___ deine Hilfe angewiesen.,auf,an|für,Senin yardımına muhtacız.,angewiesen auf + Akkusativ
+61,Edatlı isim ve sıfatlar,Die Reaktion ___ den Artikel war positiv.,auf,an|für,Makaleye tepki olumluydu.,Reaktion auf + Akkusativ
+62,Edatlı isim ve sıfatlar,Er ist verantwortlich ___ das Projekt.,für,über|von,Projeden o sorumlu.,verantwortlich für + Akkusativ
+63,Edatlı isim ve sıfatlar,"Ich bin ___ überzeugt, dass es klappt.",davon,darauf|daran,Olacağına eminim.,"überzeugt von → davon, dass ..."
+64,Yan cümle yerine edat,,,,,"Yazı dili yan cümleyi isme çevirir: weil es regnet → wegen des Regens, obwohl es regnet → trotz des Regens."
+65,Yan cümle yerine edat,,,,,"wenn / als → bei + Dativ, nachdem → nach + Dativ, bevor → vor + Dativ, während → während + Genitiv, um ... zu → zu + Dativ."
+66,Yan cümle yerine edat,"Weil es regnete, blieben wir. = ___ des Regens blieben wir.",Wegen,Trotz|Während,Yağmur yüzünden kaldık.,weil → wegen + Genitiv
+67,Yan cümle yerine edat,"Obwohl er krank war, kam er. = ___ seiner Krankheit kam er.",Trotz,Wegen|Bei,Hastalığına rağmen geldi.,obwohl → trotz + Genitiv
+68,Yan cümle yerine edat,"Wenn es schneit, fahre ich nicht. = ___ Schnee fahre ich nicht.",Bei,Trotz|Nach,Karda araba kullanmam.,wenn → bei + Dativ
+69,Yan cümle yerine edat,"Nachdem wir gegessen hatten, gingen wir. = ___ dem Essen gingen wir.",Nach,Vor|Bei,Yemekten sonra gittik.,nachdem → nach + Dativ
+70,Yan cümle yerine edat,"Bevor er abfuhr, rief er an. = ___ seiner Abfahrt rief er an.",Vor,Nach|Seit,Hareket etmeden önce aradı.,bevor → vor + Dativ
+71,Yan cümle yerine edat,"Während sie studierte, jobbte sie. = Während ___ Studiums jobbte sie. (ihr)",ihres,ihrem|ihr,Üniversite sırasında çalıştı.,während + Genitiv: ihres Studiums
+72,Yan cümle yerine edat,"Um sich zu erholen, fuhr er weg. = ___ Erholung fuhr er weg.",Zur,Bei|Um,Dinlenmek için gitti.,um ... zu → zu + Dativ: zu der = zur
+73,Yan cümle yerine edat,"Seit er umgezogen ist, ist er froh. = Seit seinem ___ ist er froh. (umziehen)",Umzug,Umziehe|Umgezogen,Taşındığından beri mutlu.,umziehen → der Umzug
+74,İleri bağlaçlar,,,,,"indem = -erek (yöntem), sodass = öyle ki (sonuç), je ... desto = ne kadar ... o kadar, je nachdem = duruma göre."
+75,İleri bağlaçlar,,,,,"statt dass / ohne dass: özneler farklıysa zu + mastar yerine. es sei denn = meğerki, -medikçe. zwar ... aber = gerçi ... ama."
+76,İleri bağlaçlar,"Man lernt, ___ man Fehler macht.",indem,sodass|damit,İnsan hata yaparak öğrenir.,Yöntem: -erek → indem
+77,İleri bağlaçlar,"Er sprach leise, ___ niemand ihn hörte.",sodass,indem|sofern,"Alçak sesle konuştu, öyle ki kimse duymadı.",Sonuç → sodass
+78,İleri bağlaçlar,"Je länger ich warte, ___ nervöser werde ich.",desto,so|als,Ne kadar beklersem o kadar geriliyorum.,"je + karşılaştırma, desto + karşılaştırma"
+79,İleri bağlaçlar,"Das ist ___ teuer, aber sehr gut.",zwar,weder|sowohl,"Gerçi pahalı, ama çok iyi.",zwar ... aber
+80,İleri bağlaçlar,"Ich komme, es sei ___, ich bin krank.",denn,dass|dann,Hasta olmadıkça gelirim.,es sei denn = meğerki
+81,İleri bağlaçlar,"Er ging, ohne ___ ich es bemerkte.",dass,zu|ob,Ben fark etmeden gitti.,Özneler farklı → ohne dass
+82,İleri bağlaçlar,"Je ___, wie das Wetter wird, fahren wir ans Meer.",nachdem,desto|bevor,Havanın nasıl olacağına göre denize gideriz.,"je nachdem, wie ... = duruma göre"
+83,İleri bağlaçlar,"___ du Hilfe brauchst, ruf mich an.",Falls,Indem|Sodass,Yardıma ihtiyacın olursa beni ara.,Şart → falls
+84,Modal fiillerle tahmin,,,,,Modal fiiller tahmin de bildirir: Er muss krank sein = Hasta olmalı (eminim). Er dürfte zu Hause sein = Büyük olasılıkla evde. Er könnte recht haben = Haklı olabilir.
+85,Modal fiillerle tahmin,,,,,sollen = söylenti: Er soll reich sein = Zenginmiş. wollen = kendi iddiası: Er will es nicht gesehen haben = Görmediğini iddia ediyor.
+86,Modal fiillerle tahmin,,,,,Geçmiş için sona Partizip II + haben / sein gelir: Er muss geschlafen haben = Uyumuş olmalı.
+87,Modal fiillerle tahmin,"Das Licht ist an, er ___ zu Hause sein. (eminim)",muss,soll|will,"Işık yanıyor, evde olmalı.",Güçlü tahmin → muss
+88,Modal fiillerle tahmin,Der neue Chef ___ sehr streng sein. (söylenti),soll,will|muss,Yeni patron çok sertmiş.,Başkalarından duyulan → soll
+89,Modal fiillerle tahmin,Er ___ nichts davon gewusst haben. (kendi iddiası),will,soll|darf,Bundan haberi olmadığını iddia ediyor.,Kendi iddiası → will
+90,Modal fiillerle tahmin,"Sie hat geweint, sie muss traurig gewesen ___.",sein,haben|werden,"Ağlamış, üzgün olmalı.",gewesen sein alır
+91,Modal fiillerle tahmin,"Das ___ nicht stimmen, ich war ja dabei. (imkânsız)",kann,muss|soll,"Bu doğru olamaz, ben oradaydım.",İmkânsız → kann nicht
+92,Modal fiillerle tahmin,Es ___ morgen regnen. (olabilir),könnte,konnte|müsse,Yarın yağmur yağabilir.,Zayıf tahmin → könnte
+93,Modal fiillerle tahmin,Er muss den Zug verpasst ___.,haben,sein|werden,Treni kaçırmış olmalı.,verpassen haben alır
+94,Modal fiillerle tahmin,Sie ___ inzwischen angekommen sein. (büyük olasılık),dürfte,durfte|darf,Şimdiye kadar varmış olsa gerek.,Büyük olasılık → dürfte
+95,"lassen, brauchen, scheinen",,,,,lassen + mastar = -tirmek ya da bırakmak: Ich lasse mein Auto reparieren = Arabamı tamir ettiriyorum. Lass mich schlafen! = Bırak uyuyayım!
+96,"lassen, brauchen, scheinen",,,,,nicht brauchen + zu = gerekmemek: Du brauchst nicht zu kommen = Gelmene gerek yok. scheinen + zu = gibi görünmek.
+97,"lassen, brauchen, scheinen",,,,,Perfekt'te çift mastar: Ich habe mein Auto reparieren lassen.
+98,"lassen, brauchen, scheinen",Ich ___ mir die Haare schneiden. (lassen),lasse,lassen|mache,Saçımı kestiriyorum.,Başkasına yaptırmak → lassen
+99,"lassen, brauchen, scheinen",Du brauchst nicht ___ warten.,zu,um|für,Beklemene gerek yok.,nicht brauchen + zu + mastar
+100,"lassen, brauchen, scheinen",Er scheint müde ___ sein.,zu,wie|als,Yorgun görünüyor.,scheinen + zu + mastar
+101,"lassen, brauchen, scheinen",Sie hat ihr Fahrrad reparieren ___. (Perfekt),lassen,gelassen|lässt,Bisikletini tamir ettirdi.,Çift mastar: reparieren lassen
+102,"lassen, brauchen, scheinen",___ uns ins Kino gehen! (du),Lass,Lasst|Lassen,Hadi sinemaya gidelim!,Lass uns + mastar = hadi ...-elim
+103,"lassen, brauchen, scheinen",Meine Eltern ___ mich nicht allein reisen. (izin vermek),lassen,machen|lässt,Ailem yalnız gezmeme izin vermiyor.,lassen = izin vermek
+104,"lassen, brauchen, scheinen",Ich ließ die Tür offen ___. (stehen),stehen,gestanden|zu stehen,Kapıyı açık bıraktım.,offen stehen lassen
+105,"lassen, brauchen, scheinen","Du ___ nur anzurufen, und ich komme. (brauchen)",brauchst,brauchen|gebraucht,"Araman yeter, gelirim.",nur brauchen + zu = -mek yeter
