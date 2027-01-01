@@ -19,7 +19,7 @@ rm -f "$HOME/.local/bin/almanca" \
 echo "Almanca kaldırıldı."
 
 if [ "${1:-}" = --hepsi ]; then
-    printf '%s silinecek (kelime listelerin ve ilerlemen). Geri alınamaz. Emin misin? [e/H] ' "$data"
+    printf '%s silinecek (kelime listelerin, ilerlemen ve varsa kendi ses dosyaların). Geri alınamaz. Emin misin? [e/H] ' "$data"
     read -r answer
     if [ "$answer" = e ] || [ "$answer" = E ]; then
         rm -rf "$data"

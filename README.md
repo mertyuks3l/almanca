@@ -3,7 +3,8 @@
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
 *A native GTK4 desktop app for Turkish speakers learning German (A1 to B2): a daily lesson of at most
-10 minutes with spaced repetition, streaks and reminders. Works offline. The interface is Turkish.*
+10 minutes with spaced repetition, streaks and reminders. Works offline, optionally reads German aloud.
+The interface is Turkish.*
 
 Günde en fazla 10 dakikalık Almanca dersi veren masaüstü uygulaması. A1, A2, B1 ve B2 seviyeleri var.
 Python ve GTK4 ile yazıldı, internetsiz çalışır.
@@ -13,6 +14,7 @@ Python ve GTK4 ile yazıldı, internetsiz çalışır.
 - İsimler hep artikeliyle sorulur: der, die, das
 - İngilizce benzerler gösterilir (Haus, house), yanıltıcı olanlar ayrıca işaretlenir (bekommen, "become" değil)
 - Serbest çalışma: tabirler, diyaloglar, dilbilgisi, ek kelime ve cümle; istediğin kadar
+- İstersen kelimeleri ve cümleleri sesli okur, yavaş da dinleyebilirsin
 - Güncel ve en uzun seri
 - Seçtiğin saatte bildirim; uygulama kapalıyken de gelir, ders bittiyse gelmez
 
@@ -69,6 +71,22 @@ cd almanca && ./kur.sh
 
 Root istemez. Güncellemek için `git pull` yapıp `./kur.sh` komutunu yeniden çalıştır; kelime
 listelerine ve ilerlemene dokunmaz.
+
+### Sesli okuma
+
+İsteğe bağlı. Almanca sesi de kurmak için:
+
+```bash
+./kur.sh --ses
+```
+
+Yaklaşık 130 MB indirir, diskte 205 MB tutar; `curl` gerekir. İndirme yarıda kalırsa aynı
+komutu yeniden çalıştır. Debian / Ubuntu'da önce `sudo apt install python3-venv` gerekebilir. Python'un yeni bir
+sürümüne geçtikten sonra ses susarsa komutu yeniden çalıştır.
+
+Kurulumdan sonra internet gerekmez. Sesi [Piper](https://github.com/OHF-Voice/piper1-gpl) üretir
+(GPL-3.0, ayrı bir program olarak çalışır), okuyan ses Kerstin'dir (CC0). Yapay bir sestir, telaffuzu
+her kelimede kusursuz olmayabilir. Kullanımı: [Dinleme](#dinleme).
 
 ### Açılışta başlatma
 
@@ -156,6 +174,32 @@ Burada doğru bildiğin kelimenin tekrar aralığı uzamaz; yanlış bildiğin e
 gelir. Tabirler, dilbilgisi ve diyaloglar kendi tekrar sırasını tutar ve günlük derste sorulmaz.
 Ek yeni kelimeler önümüzdeki günlerin tekrarını artırır.
 
+## Dinleme
+
+Ses kuruluysa ([Sesli okuma](#sesli-okuma)):
+
+- Yeni kelimeler ve tabirler, sorularda da verdiğin cevaptan sonra doğrusu kendiliğinden okunur.
+  Ana ekrandaki **Otomatik okuma** ile kapatabilirsin.
+- Hoparlöre ya da `Ctrl+R` tuşlarına basınca yeniden, **Yavaş** düğmesine ya da `Ctrl+Shift+R`
+  tuşlarına basınca yavaş okur.
+- Soru açıkken cevabı ele verecek bir şey okunmaz.
+
+### Kendi ses dosyaların
+
+Bir metin için kendi kaydın varsa Piper yerine o çalınır. Dosyaları `~/.local/share/almanca/sesler/`
+klasörüne, aynı adla yavaş hallerini `sesler/yavas/` içine koy (yavaşı yoksa onu Piper okur) ve
+`sesler/liste.json` ile metinlere bağla:
+
+```json
+{
+  "das Wasser.": "wasser.ogg",
+  "Wie geht es dir?": "wie-geht-es-dir.ogg"
+}
+```
+
+Metin uygulamada okunduğu gibi, sonunda noktasıyla yazılır; isimlerde artikel de bulunur. Değişiklik
+uygulama yeniden açılınca geçerli olur. Bunun için de sesin kurulu olması gerekir.
+
 ## Hatırlatma
 
 Saati ana ekrandan seç. Uçbirimden de olur:
@@ -199,6 +243,7 @@ Her şey `~/.local/share/almanca/` klasöründe:
 | `dilbilgisi.csv` | konu anlatımları ve boşluk doldurma soruları |
 | `diyaloglar.csv` | diyaloglar |
 | `ilerleme.db` | ilerleme, seri ve ayarlar (SQLite) |
+| `sesler/` | varsa [kendi ses dosyaların](#kendi-ses-dosyaların) |
 
 Bunlar A1 listeleri. Öbür seviyelerinkiler adının sonunda seviyeyi taşır: `kelimeler-a2.csv`,
 `tabirler-b1.csv` gibi. Menü, seçili seviyenin dosyasını açar.
@@ -244,8 +289,9 @@ Yeni kelimeler dosyadaki sırayla gelir. Virgül içeren metni tırnak içine al
 ./kaldir.sh
 ```
 
-Uygulamayı, timer'ı, menü kaydını ve `~/.config/autostart` içindeki kaydı siler. Kelime listelerin ve ilerlemen durur. Onları da
-silmek için (önce sorar, geri alınamaz):
+Uygulamayı, `--ses` ile kurulan sesi, timer'ı, menü kaydını ve `~/.config/autostart` içindeki kaydı
+siler. Kelime listelerin, ilerlemen ve kendi ses dosyaların durur. Onları da silmek için (önce sorar,
+geri alınamaz):
 
 ```bash
 ./kaldir.sh --hepsi
@@ -266,7 +312,8 @@ verdiğin klasöre kaydeder (`kwin` gerekir):
 tests/hidden.sh /tmp/almanca-resimler --dark
 ```
 
-Serbest çalışma için sonuna `--serbest`, başka bir seviye için `--seviye=B1` ekle.
+Serbest çalışma için sonuna `--serbest`, başka bir seviye için `--seviye=B1`, kurulu sesle denemek
+için `--ses` ekle; sesler üretilir ama çalınmaz.
 
 ## Lisans
 
